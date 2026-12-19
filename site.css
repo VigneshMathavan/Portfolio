@@ -30,7 +30,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -439,6 +439,7 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   padding: 94px var(--inset) 110px;
   display: grid; grid-template-columns: repeat(10, minmax(0, 1fr));
   column-gap: 0; row-gap: 43px; align-items: start;
+  overflow-x: clip;   /* the glow bleeds sideways; never let it widen the page */
 }
 .expertise-glow {
   inset: -340px -48px -180px;
@@ -544,6 +545,7 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   .site-nav {
     position: fixed; left: var(--margin); right: var(--margin); bottom: 16px;
     width: auto; height: 48px; padding: 0 12px; background: rgba(0,0,0,0.55);
+    justify-self: stretch;   /* the centring from the tablet rule shrank the bar to its text */
   }
   .site-nav a { font-size: 11px; letter-spacing: 0.03em; }
   .site-cta { height: 36px; padding: 0 18px; font-size: 14px; }
