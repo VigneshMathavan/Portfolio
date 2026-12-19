@@ -134,7 +134,7 @@ main > section > :not(.glow):not(.hero-stage),
 
 .transition-brand {
   position: absolute; top: 50%; left: 50%;
-  width: 92px; height: 40px; translate: -50% -50%;
+  width: 74px; height: 46px; translate: -50% -50%;
   color: var(--white); opacity: 0; scale: 0.92;
 }
 
@@ -197,7 +197,7 @@ a:hover .roll-l, a:focus-visible .roll-l, button:hover .roll-l { transform: tran
   padding: 25px var(--margin);
   display: grid; grid-template-columns: 1fr minmax(0, 443px) 1fr; align-items: center;
 }
-.site-logo { justify-self: start; display: block; width: 58px; color: var(--white); }
+.site-logo { justify-self: start; display: block; width: 48px; color: var(--white); }
 .site-logo svg { display: block; width: 100%; height: auto; }
 
 .site-nav {
@@ -536,7 +536,7 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   body { font-size: 16px; }
 
   .site-header { padding: 16px var(--margin); grid-template-columns: 1fr auto; }
-  .site-logo { width: 46px; }
+  .site-logo { width: 40px; }
   .site-nav {
     position: fixed; left: var(--margin); right: var(--margin); bottom: 16px;
     width: auto; height: 48px; padding: 0 12px; background: rgba(0,0,0,0.55);
