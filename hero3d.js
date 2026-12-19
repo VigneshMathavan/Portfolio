@@ -49,9 +49,10 @@ function init() {
   scene.environment = pmrem.fromScene(studio, 0.03).texture;
 
   /* ── Geometry: a single italic "M" ──
-        The outline is the capital M of Maximum Voltage Italic (Darrell Flood),
-        traced from the font and normalised to a height of 1 around its own
-        centre. Only this one outline is embedded; the font file is not shipped. */
+        The outline is the capital M of Rush Driver Italic, the face used for
+        the Apex logo, traced from the font and normalised to a height of 1
+        around its own centre. Only this one outline is embedded; the font
+        file is not shipped. */
   const shape = pts => {
     const s = new THREE.Shape();
     pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
@@ -59,12 +60,13 @@ function init() {
     return s;
   };
   const M = shape([
-    [-0.3420,  0.5000], [-0.0353, -0.1166], [ 0.5309,  0.4858], [ 0.3453, -0.3905],
-    [ 0.1262, -0.3905], [ 0.1722, -0.1714], [-0.1164, -0.5000], [-0.2659, -0.1714],
-    [-0.3119, -0.3905], [-0.5309, -0.3905], [-0.3798,  0.3215],
+    [-0.7983, -0.5000], [-0.3839, -0.5000], [-0.4590, -0.3136], [-0.3853, -0.3860], [-0.2545, -0.0243],
+    [-0.2378, -0.5000], [-0.1252, -0.5000], [ 0.2309, -0.0382], [ 0.0626, -0.5000], [ 0.4771, -0.5000],
+    [ 0.4019, -0.3136], [ 0.4757, -0.3860], [ 0.7983,  0.5000], [ 0.3866,  0.5000], [-0.0542, -0.0396],
+    [ 0.0584,  0.1370], [-0.0209,  0.5000], [-0.4771,  0.5000], [-0.4019,  0.3136], [-0.4757,  0.3860],
   ]);
 
-  const DEPTH = 0.34;
+  const DEPTH = 0.3;
   const extrude = { depth: DEPTH, bevelEnabled: true, bevelThickness: 0.028, bevelSize: 0.02, bevelSegments: 6, curveSegments: 2 };
 
   // faces catch the cyan; the sides are near-black chrome
@@ -82,7 +84,7 @@ function init() {
   const rig   = new THREE.Group();     // scroll-driven pose
   pivot.add(mono);
   rig.add(pivot);
-  rig.scale.setScalar(0.92);
+  rig.scale.setScalar(0.82);
   scene.add(rig);
 
   const key = new THREE.DirectionalLight(0x9be4ff, 2.2);
@@ -92,14 +94,14 @@ function init() {
   scene.add(key, rim, new THREE.AmbientLight(0x0c477f, 0.6));
 
   /* ── Sizing ── */
-  let W = 0, H = 0, baseScale = 0.92;
+  let W = 0, H = 0, baseScale = 0.82;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     // ~19% of the viewport height, as on the reference (4.82 world units are visible)
-    baseScale = W < 800 ? 0.74 : 0.92;
+    baseScale = W < 800 ? 0.56 : 0.82;   // this M is 1.6x as wide as it is tall
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
