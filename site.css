@@ -262,7 +262,9 @@ h1 em, h2 em { font-size: 1.36em; line-height: 0.8; letter-spacing: -0.015em; pa
 }
 
 .home-glow {
-  inset: 0 0 -70% 0;
+  /* bleeds 48px past every edge: the glow drifts with the pointer, and at
+     its natural size that drift exposed black bars along the edges */
+  inset: -48px -48px -70% -48px;
   background: linear-gradient(239deg,
     #000 0%, #00050a 16%, #021222 29%, #05233f 41%, #093660 52%,
     var(--blue) 62%, #0e62a4 73%, #1184cf 84%, #14a6ea 93%, var(--cyan) 100%);
@@ -439,7 +441,7 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   column-gap: 0; row-gap: 43px; align-items: start;
 }
 .expertise-glow {
-  inset: -340px 0 -180px;
+  inset: -340px -48px -180px;
   background: radial-gradient(at 115% 50%,
     var(--cyan) 0%, #1290d6 18%, #0f68a8 34%, var(--blue) 50%, #072a4c 66%, #031425 82%, #000 100%);
   opacity: 0.5;
@@ -487,7 +489,7 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   display: flex; flex-direction: column; gap: 40px;
 }
 .footer-glow {
-  inset: 0;
+  inset: -48px;
   background: linear-gradient(28deg,
     var(--cyan) -22%, #1186cf -6%, #0e62a4 10%, var(--blue) 26%, #072a4c 44%, #031425 60%, #000 78%);
   opacity: 0.85;
