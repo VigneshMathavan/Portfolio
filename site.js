@@ -127,7 +127,30 @@
       const target = id === '#top' ? document.body : document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      const y = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      const getY = () => id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+
+      // Header navigation behaves like a page change: tiles cover the screen,
+      // the page jumps to the section underneath, tiles lift away.
+      if (a.closest('.site-header') && !reduceMotion) {
+        if (root.classList.contains('pt-leave')) return;
+        root.classList.remove('pt-enter');
+        void root.offsetWidth;
+        root.classList.add('pt-leave');
+        setTimeout(() => {
+          const y = getY();
+          if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo(0, y);
+          if (hasGsap) ScrollTrigger.update();
+          setTimeout(() => {
+            root.classList.remove('pt-leave');
+            void root.offsetWidth;
+            root.classList.add('pt-enter');
+          }, 180);
+        }, 1150);
+        return;
+      }
+
+      const y = getY();
       if (lenis) lenis.scrollTo(y, { duration: 1.4 });
       else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
       if (a.classList.contains('skip-link')) target.focus({ preventScroll: true });
