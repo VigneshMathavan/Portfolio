@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
-   hero3d.js — the "VM" monogram
-   An extruded, glossy 3D monogram that the hero scroll story moves and
+   hero3d.js — the 3D "M"
+   An extruded, glossy italic M that the hero scroll story moves and
    turns. site.js writes the target pose to window.__heroObj; this module
    eases toward it every frame. Drag to spin it by hand.
 ───────────────────────────────────────────── */
@@ -48,18 +48,24 @@ function init() {
   card(0xffffff, 3.0, 1.2, 5, [-3, 0, 7]);     // narrow front highlight
   scene.environment = pmrem.fromScene(studio, 0.03).texture;
 
-  /* ── Geometry: V and M drawn as outlines, then extruded ── */
+  /* ── Geometry: a single italic "M" ──
+        The outline is the capital M of Maximum Voltage Italic (Darrell Flood),
+        traced from the font and normalised to a height of 1 around its own
+        centre. Only this one outline is embedded; the font file is not shipped. */
   const shape = pts => {
     const s = new THREE.Shape();
     pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
     s.closePath();
     return s;
   };
-  const V = shape([[0, 2], [0.56, 2], [1, 0.74], [1.44, 2], [2, 2], [1.3, 0], [0.7, 0]]);
-  const M = shape([[0, 0], [0, 2], [0.5, 2], [1.1, 0.95], [1.7, 2], [2.2, 2], [2.2, 0],
-                   [1.72, 0], [1.72, 1.2], [1.28, 0.42], [0.92, 0.42], [0.48, 1.2], [0.48, 0]]);
+  const M = shape([
+    [-0.3420,  0.5000], [-0.0353, -0.1166], [ 0.5309,  0.4858], [ 0.3453, -0.3905],
+    [ 0.1262, -0.3905], [ 0.1722, -0.1714], [-0.1164, -0.5000], [-0.2659, -0.1714],
+    [-0.3119, -0.3905], [-0.5309, -0.3905], [-0.3798,  0.3215],
+  ]);
 
-  const extrude = { depth: 0.44, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.05, bevelSegments: 6, curveSegments: 2 };
+  const DEPTH = 0.34;
+  const extrude = { depth: DEPTH, bevelEnabled: true, bevelThickness: 0.028, bevelSize: 0.02, bevelSegments: 6, curveSegments: 2 };
 
   // faces catch the cyan; the sides are near-black chrome
   const faceMat = new THREE.MeshPhysicalMaterial({
@@ -69,19 +75,14 @@ function init() {
     color: 0x05080d, metalness: 1, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
   });
 
-  const mono = new THREE.Group();
-  const vMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(V, extrude), [faceMat, sideMat]);
-  const mMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(M, extrude), [faceMat, sideMat]);
-  mMesh.position.x = 2.26;
-  mono.add(vMesh, mMesh);
-  // centre the monogram on its own origin (total width 4.46, height 2, depth .62)
-  mono.position.set(-2.23, -1, -0.22);
+  const mono = new THREE.Mesh(new THREE.ExtrudeGeometry(M, extrude), [faceMat, sideMat]);
+  mono.position.z = -DEPTH / 2;          // centre the extrusion on the pivot
 
   const pivot = new THREE.Group();     // user drag rotation
   const rig   = new THREE.Group();     // scroll-driven pose
   pivot.add(mono);
   rig.add(pivot);
-  rig.scale.setScalar(0.34);
+  rig.scale.setScalar(0.92);
   scene.add(rig);
 
   const key = new THREE.DirectionalLight(0x9be4ff, 2.2);
@@ -91,13 +92,14 @@ function init() {
   scene.add(key, rim, new THREE.AmbientLight(0x0c477f, 0.6));
 
   /* ── Sizing ── */
-  let W = 0, H = 0, baseScale = 0.34;
+  let W = 0, H = 0, baseScale = 0.92;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
-    baseScale = W < 800 ? 0.24 : 0.34;
+    // ~19% of the viewport height, as on the reference (4.82 world units are visible)
+    baseScale = W < 800 ? 0.74 : 0.92;
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });

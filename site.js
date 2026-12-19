@@ -161,7 +161,7 @@
      One scrubbed timeline across the pinned stage. The 3D monogram reads its
      target pose from window.__heroObj every frame (see hero3d.js). */
   const TURN = Math.PI * 2;
-  const obj = window.__heroObj = { x: 0, y: -0.9, s: 0.72, o: 0, r: 0 };
+  const obj = window.__heroObj = { x: 0, y: -0.77, s: 0.72, o: 0, r: 0 };
 
   function buildHero() {
     if (!hasGsap) return;
@@ -176,7 +176,9 @@
     // poses: intro/ch1 centre-low, ch2 left, ch3 right, ch4 top
     const P = mobile
       ? [{ x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }]
-      : [{ x: 0, y: -0.9 }, { x: -1.95, y: 0.1 }, { x: 1.95, y: 0.1 }, { x: 0, y: 1.05 }];
+      // measured from the reference at 1440x900: centre-low (50%, 66%),
+      // left (29%, 48%), right (74%, 47%), top (51%, 32%) of the viewport
+      : [{ x: 0, y: -0.77 }, { x: -1.62, y: 0.1 }, { x: 1.85, y: 0.14 }, { x: 0.06, y: 0.87 }];
     Object.assign(obj, { x: P[0].x, y: P[0].y, s: 0.72, o: 0, r: 0 });
 
     const tl = gsap.timeline({
