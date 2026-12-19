@@ -14,7 +14,7 @@
       const ctx = c.getContext('2d');
       const img = ctx.createImageData(256, 256);
       for (let i = 0; i < img.data.length; i += 4) {
-        const v = (Math.random() * 255) | 0;
+        const v = 96 + ((Math.random() * 64) | 0);   // mid-greys only: soft, low-contrast grain
         img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
         img.data[i + 3] = 255;
       }
@@ -159,19 +159,19 @@
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+        trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1.2,
         onUpdate: self => objectEl.classList.toggle('is-live', self.progress > 0.1 && self.progress < 0.995),
       },
     });
 
     const blurIn  = (el, at) => tl.fromTo(el,
-      { autoAlpha: 0, filter: 'blur(18px)', y: 46 },
-      { autoAlpha: 1, filter: 'blur(0px)',  y: 0, duration: 0.9, ease: 'power2.out' }, at);
+      { autoAlpha: 0, filter: 'blur(9px)', y: 22 },
+      { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, ease: 'sine.out' }, at);
     const blurOut = (el, at) => tl.to(el,
-      { autoAlpha: 0, filter: 'blur(18px)', y: -46, duration: 0.7, ease: 'power2.in' }, at);
+      { autoAlpha: 0, filter: 'blur(9px)', y: -22, duration: 0.9, ease: 'sine.in' }, at);
 
     // 0 → 1 : intro hands over to the story
-    tl.to('.hero-copy',    { autoAlpha: 0, filter: 'blur(16px)', y: -50, duration: 0.8, ease: 'power2.in' }, 0)
+    tl.to('.hero-copy',    { autoAlpha: 0, filter: 'blur(9px)', y: -26, duration: 0.9, ease: 'sine.in' }, 0)
       .to('.hero-clients', { autoAlpha: 0, duration: 0.5 }, 0)
       .to('.home-glow',    { opacity: 0, duration: 1.1 }, 0)
       .to('.story-light',  { opacity: 1, duration: 1.1 }, 0.1)
@@ -180,22 +180,22 @@
       // Rotation: one full turn per chapter change, always coming to rest
       // near face-on, so the letters read "VM" whenever the object is still.
       .fromTo(obj, { r: 1.2 }, { r: -0.42, duration: 0.9, ease: 'power2.out' }, 0.35)
-      .to(obj, { r: TURN + 0.5,      duration: 0.9, ease: 'power2.inOut' }, 3.0)
-      .to(obj, { r: TURN * 2 - 0.5,  duration: 0.9, ease: 'power2.inOut' }, 5.3)
-      .to(obj, { r: TURN * 3 - 0.22, duration: 0.9, ease: 'power2.inOut' }, 7.6);
+      .to(obj, { r: TURN + 0.5,      duration: 0.9, ease: 'sine.inOut' }, 3.0)
+      .to(obj, { r: TURN * 2 - 0.5,  duration: 0.9, ease: 'sine.inOut' }, 5.3)
+      .to(obj, { r: TURN * 3 - 0.22, duration: 0.9, ease: 'sine.inOut' }, 7.6);
 
     blurIn(chapters[0], 0.9);  blurOut(chapters[0], 2.7);
 
-    tl.to(obj, { x: P[1].x, y: P[1].y, duration: 0.9, ease: 'power2.inOut' }, 3.0)
-      .to('.story-light', { xPercent: mobile ? 0 : -13, duration: 0.9, ease: 'power2.inOut' }, 3.0);
+    tl.to(obj, { x: P[1].x, y: P[1].y, duration: 0.9, ease: 'sine.inOut' }, 3.0)
+      .to('.story-light', { xPercent: mobile ? 0 : -13, duration: 0.9, ease: 'sine.inOut' }, 3.0);
     blurIn(chapters[1], 3.4);  blurOut(chapters[1], 5.0);
 
-    tl.to(obj, { x: P[2].x, y: P[2].y, duration: 0.9, ease: 'power2.inOut' }, 5.3)
-      .to('.story-light', { xPercent: mobile ? 0 : 13, duration: 0.9, ease: 'power2.inOut' }, 5.3);
+    tl.to(obj, { x: P[2].x, y: P[2].y, duration: 0.9, ease: 'sine.inOut' }, 5.3)
+      .to('.story-light', { xPercent: mobile ? 0 : 13, duration: 0.9, ease: 'sine.inOut' }, 5.3);
     blurIn(chapters[2], 5.7);  blurOut(chapters[2], 7.3);
 
-    tl.to(obj, { x: P[3].x, y: P[3].y, duration: 0.9, ease: 'power2.inOut' }, 7.6)
-      .to('.story-light', { xPercent: 0, duration: 0.9, ease: 'power2.inOut' }, 7.6);
+    tl.to(obj, { x: P[3].x, y: P[3].y, duration: 0.9, ease: 'sine.inOut' }, 7.6)
+      .to('.story-light', { xPercent: 0, duration: 0.9, ease: 'sine.inOut' }, 7.6);
     blurIn(chapters[3], 8.0);
     tl.to({}, { duration: 1.1 }, 8.9);   // hold the last chapter
 
@@ -229,7 +229,7 @@
     root.classList.remove('pt-enter');
     void root.offsetWidth;
     root.classList.add('pt-leave');
-    setTimeout(() => { location.href = a.href; }, 1000);
+    setTimeout(() => { location.href = a.href; }, 1150);
   });
 
   // Restored from the back/forward cache: the tiles are still covering the page.
