@@ -38,9 +38,9 @@
   --text-faint:   #2a2a2a;
   --border:       rgba(255, 255, 255, 0.06);
   --border-hover: rgba(255, 255, 255, 0.14);
-  --red:          #e8271a;
-  --red-bg:       rgba(232,39,26, 0.08);
-  --red-glow:     rgba(232,39,26, 0.16);
+  --red:          #17c1fe;
+  --red-bg:       rgba(23,193,254, 0.08);
+  --red-glow:     rgba(23,193,254, 0.16);
   --orange:       #e8a84c;
   --orange-bg:    rgba(232, 168, 76, 0.12);
   --nav-height:   64px;
@@ -60,7 +60,7 @@
   --text-faint:   #bbb;
   --border:       rgba(0,0,0,0.07);
   --border-hover: rgba(0,0,0,0.16);
-  --red-glow:     rgba(232,39,26,0.10);
+  --red-glow:     rgba(23,193,254,0.10);
 }
 
 /* ─────────────────────────────────────────────
@@ -195,7 +195,7 @@ body.cursor-hidden .cursor-ring { opacity: 0; }
   font-size: 22px;
   letter-spacing: 0.12em;
   color: var(--red);
-  text-shadow: 0 0 18px rgba(232,39,26,0.45);
+  text-shadow: 0 0 18px rgba(23,193,254,0.45);
 }
 
 .preloader-bar-wrap {
@@ -444,8 +444,8 @@ body.cursor-hidden .cursor-ring { opacity: 0; }
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 80% 65% at 50% -2%,
-    rgba(232,39,26,0.32) 0%,
-    rgba(180,20,10,0.16) 35%,
+    rgba(23,193,254,0.32) 0%,
+    rgba(12,71,127,0.16) 35%,
     rgba(120,10,5,0.06) 60%,
     transparent 75%);
   will-change: opacity;
@@ -457,7 +457,7 @@ body.cursor-hidden .cursor-ring { opacity: 0; }
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 44% 28% at 50% 0%,
-    rgba(232,39,26,0.14) 0%,
+    rgba(23,193,254,0.14) 0%,
     transparent 60%);
   will-change: opacity;
   animation: secondaryOrb 40s ease-in-out infinite alternate;
@@ -1078,7 +1078,7 @@ body.hero-passed .hero-corners { opacity: 0; pointer-events: none; }
   transition: border-color 0.22s, color 0.22s;
 }
 
-.project-card:hover .tag { border-color: rgba(232,39,26,0.35); color: var(--red); }
+.project-card:hover .tag { border-color: rgba(23,193,254,0.35); color: var(--red); }
 
 .project-metrics { display: flex; gap: 32px; margin-top: auto; padding-top: 26px; }
 
@@ -1191,7 +1191,7 @@ body.hero-passed .hero-corners { opacity: 0; pointer-events: none; }
 }
 
 .project-card:hover .project-link-arrow {
-  background: rgba(232,39,26,0.18);
+  background: rgba(23,193,254,0.18);
   border-color: var(--red);
   transform: translate(3px,-3px);
 }
@@ -1354,8 +1354,8 @@ body.hero-passed .hero-corners { opacity: 0; pointer-events: none; }
   bottom: -5%; right: -5%;
   width: 60%; height: 65%;
   background: radial-gradient(ellipse 60% 55% at 60% 60%,
-    rgba(232,39,26,0.10) 0%,
-    rgba(180,20,10,0.03) 55%,
+    rgba(23,193,254,0.10) 0%,
+    rgba(12,71,127,0.03) 55%,
     transparent 70%);
   pointer-events: none; z-index: 0;
   will-change: transform;
@@ -1991,7 +1991,7 @@ footer p { font-size: 12px; color: var(--text-muted); }
 }
 .hero-roleline-rule {
   width: clamp(28px, 4vw, 56px); height: 1px; flex-shrink: 0;
-  background: linear-gradient(90deg, var(--red), rgba(232,39,26,0.15));
+  background: linear-gradient(90deg, var(--red), rgba(23,193,254,0.15));
 }
 .hero-roles {
   position: relative; display: block;
@@ -2340,7 +2340,7 @@ footer a:focus-visible,
    after those, so equal specificity + source order lets it win. */
 .project-img {
   background:
-    linear-gradient(155deg, rgba(var(--mock-accent, 232,39,26), 0.05) 0%,
+    linear-gradient(155deg, rgba(var(--mock-accent, 23,193,254), 0.05) 0%,
                             rgba(0,0,0,0) 58%),
     linear-gradient(150deg, #0a0a0b 0%, #0d0d0f 55%, #111113 100%);
   box-shadow: inset 0 0 120px 22px rgba(0,0,0,0.5);
@@ -2365,12 +2365,12 @@ footer a:focus-visible,
 /* Per-card accent, used for a tight halo that hugs the artwork
    instead of a wide bloom that fills the panel. */
 .project-img--kadhaisolai  { --mock-accent: 245,158,11; }
-.project-img--battlepass   { --mock-accent: 232,39,26;  }
+.project-img--battlepass   { --mock-accent: 23,193,254;  }
 .project-img--steam        { --mock-accent: 59,130,246; }
 .project-img--guvi         { --mock-accent: 6,182,212;  }
 .project-img--customerlabs { --mock-accent: 139,92,246; }
 .project-img--roadmap      { --mock-accent: 16,185,129; }
-.project-img--quantedge    { --mock-accent: 232,39,26;  }
+.project-img--quantedge    { --mock-accent: 23,193,254;  }
 
 /* ::before carries the mock — lift it above the grid, ground it with a
    shadow, and give it a restrained accent halo. drop-shadow follows the
@@ -2379,7 +2379,7 @@ footer a:focus-visible,
   z-index: 1;
   filter:
     drop-shadow(0 16px 26px rgba(0,0,0,0.62))
-    drop-shadow(0 0 14px rgba(var(--mock-accent, 232,39,26), 0.11));
+    drop-shadow(0 0 14px rgba(var(--mock-accent, 23,193,254), 0.11));
   transition: transform 0.65s cubic-bezier(0.16,1,0.3,1);
 }
 

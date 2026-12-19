@@ -31,7 +31,7 @@ function init() {
         cube map so the chrome has something to reflect. ── */
   const pmrem  = new THREE.PMREMGenerator(renderer);
   const studio = new THREE.Scene();
-  studio.background = new THREE.Color(0x040101);
+  studio.background = new THREE.Color(0x010204);
   const card = (color, intensity, w, h, pos) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
@@ -41,10 +41,10 @@ function init() {
     m.lookAt(0, 0, 0);
     studio.add(m);
   };
-  card(0xff3b2a, 5.0, 7, 3,   [-6, 4, 3]);     // red key, upper left
-  card(0x7a120b, 8.0, 8, 8,   [7, -1, 2]);     // deep red fill, right
+  card(0x17c1fe, 6.0, 7, 3,   [-6, 4, 3]);     // cyan key, upper left
+  card(0x0c477f, 9.0, 8, 8,   [7, -1, 2]);     // deep blue fill, right
   card(0xffffff, 5.0, 2.2, 6, [0, 6, -4]);     // white strip, top back
-  card(0xff3b2a, 2.0, 10, 2,  [0, -6, 2]);     // red bounce, below
+  card(0x17c1fe, 2.5, 10, 2,  [0, -6, 2]);     // cyan bounce, below
   card(0xffffff, 3.0, 1.2, 5, [-3, 0, 7]);     // narrow front highlight
   scene.environment = pmrem.fromScene(studio, 0.03).texture;
 
@@ -61,12 +61,12 @@ function init() {
 
   const extrude = { depth: 0.44, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.05, bevelSegments: 6, curveSegments: 2 };
 
-  // faces catch the red; the sides are near-black chrome
+  // faces catch the cyan; the sides are near-black chrome
   const faceMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe8271a, metalness: 0.85, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.5,
+    color: 0x2fb4f5, metalness: 0.85, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.5,
   });
   const sideMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0a0504, metalness: 1, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
+    color: 0x05080d, metalness: 1, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
   });
 
   const mono = new THREE.Group();
@@ -84,11 +84,11 @@ function init() {
   rig.scale.setScalar(0.34);
   scene.add(rig);
 
-  const key = new THREE.DirectionalLight(0xffd9d2, 2.0);
+  const key = new THREE.DirectionalLight(0x9be4ff, 2.2);
   key.position.set(-4, 5, 6);
-  const rim = new THREE.DirectionalLight(0xff3b2a, 2.6);
+  const rim = new THREE.DirectionalLight(0x17c1fe, 3.0);
   rim.position.set(5, -2, -4);
-  scene.add(key, rim, new THREE.AmbientLight(0x5a0c08, 0.6));
+  scene.add(key, rim, new THREE.AmbientLight(0x0c477f, 0.6));
 
   /* ── Sizing ── */
   let W = 0, H = 0, baseScale = 0.34;

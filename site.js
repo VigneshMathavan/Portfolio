@@ -14,7 +14,7 @@
       const ctx = c.getContext('2d');
       const img = ctx.createImageData(256, 256);
       for (let i = 0; i < img.data.length; i += 4) {
-        const v = 96 + ((Math.random() * 64) | 0);   // mid-greys only: soft, low-contrast grain
+        const v = 40 + ((Math.random() * 176) | 0);  // wide range: visible grain that also dithers the glows
         img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
         img.data[i + 3] = 255;
       }
