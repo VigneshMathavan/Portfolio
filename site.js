@@ -1,0 +1,243 @@
+/* ─────────────────────────────────────────────
+   Vignesh Mathavan — site.js
+───────────────────────────────────────────── */
+(() => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = () => window.matchMedia('(max-width: 800px)').matches;
+
+  /* ── Film grain: a 256px noise tile generated once, tiled by CSS ── */
+  (function makeGrain() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(256, 256);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = (Math.random() * 255) | 0;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+        img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      root.style.setProperty('--grain', `url(${c.toDataURL('image/png')})`);
+    } catch (e) { /* no grain is an acceptable failure */ }
+  })();
+
+  /* ── Roll text: split a label into letters that roll up on hover ── */
+  document.querySelectorAll('[data-roll]').forEach(el => {
+    const text = el.textContent.trim();
+    const letters = [...text].map((ch, i) => {
+      const safe = ch === '"' ? '&quot;' : ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch;
+      return `<span class="roll-l" data-l="${safe}" style="--d:${i * 16}ms">${safe}</span>`;
+    }).join('');
+    el.innerHTML = `<span class="roll" aria-hidden="true">${letters}</span>`;
+    el.setAttribute('aria-label', text);
+    const host = el.closest('a, button');
+    if (host && !host.getAttribute('aria-label')) host.setAttribute('aria-label', host.textContent.trim() || text);
+  });
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  }
+
+  /* ── Pointer-following light + "View" pill on project images ── */
+  document.querySelectorAll('[data-interactive]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--px', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--py', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  });
+
+  /* ── Social rail steps aside for the footer, which it would otherwise sit on ── */
+  (function railVsFooter() {
+    const rail = document.querySelector('.social-rail');
+    const footer = document.querySelector('.site-footer');
+    if (!rail || !footer || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => rail.classList.toggle('is-hidden', es[0].isIntersecting),
+      { rootMargin: '0px 0px -35% 0px' }).observe(footer);
+  })();
+
+  /* ── Approach: three disciplines, one preview ── */
+  (function expertise() {
+    const items = [...document.querySelectorAll('.expertise-item')];
+    if (!items.length) return;
+    const frames  = [...document.querySelectorAll('.expertise-frame')];
+    const preview = document.querySelector('.expertise-preview');
+    const copy    = document.getElementById('expertiseCopy');
+    const title   = document.getElementById('expertiseTitle');
+    const year    = document.getElementById('expertiseYear');
+    const tag     = document.getElementById('expertiseTag');
+    let current = 0, swapTimer;
+
+    function activate(i) {
+      if (i === current) return;
+      current = i;
+      const d = items[i].dataset;
+      items.forEach((it, n) => {
+        it.classList.toggle('is-active', n === i);
+        it.setAttribute('aria-pressed', n === i ? 'true' : 'false');
+      });
+      frames.forEach((f, n) => f.classList.toggle('is-active', n === i));
+      preview.setAttribute('href', d.href);
+      title.textContent = d.title;
+      year.textContent  = d.year;
+      tag.textContent   = d.tag;
+      copy.classList.add('is-swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => { copy.textContent = d.copy; copy.classList.remove('is-swapping'); }, 260);
+    }
+    items.forEach((it, i) => {
+      it.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      it.addEventListener('click', () => activate(i));
+      it.addEventListener('mouseenter', () => activate(i));
+      it.addEventListener('focus', () => activate(i));
+    });
+  })();
+
+  /* ── Smooth scroll (Lenis) driven by the GSAP ticker ── */
+  const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  let lenis = null;
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (typeof Lenis !== 'undefined' && !reduceMotion) {
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    if (hasGsap) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  /* ── In-page anchors ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = id === '#top' ? document.body : document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const y = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+      else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (a.classList.contains('skip-link')) target.focus({ preventScroll: true });
+    });
+  });
+
+  /* ── Hero scroll story ──
+     One scrubbed timeline across the pinned stage. The 3D monogram reads its
+     target pose from window.__heroObj every frame (see hero3d.js). */
+  const TURN = Math.PI * 2;
+  const obj = window.__heroObj = { x: 0, y: -0.9, s: 0.72, o: 0, r: 0 };
+
+  function buildHero() {
+    if (!hasGsap) return;
+    const mobile = isMobile();
+    const chapters = gsap.utils.toArray('.story-chapter');
+    const objectEl = document.querySelector('.hero-object');
+
+    // vertical centring for the side-by-side chapters (desktop only)
+    gsap.set(chapters, { clearProps: 'all' });
+    if (!mobile) gsap.set([chapters[1], chapters[2]], { yPercent: -50 });
+
+    // poses: intro/ch1 centre-low, ch2 left, ch3 right, ch4 top
+    const P = mobile
+      ? [{ x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }]
+      : [{ x: 0, y: -0.9 }, { x: -1.95, y: 0.1 }, { x: 1.95, y: 0.1 }, { x: 0, y: 1.05 }];
+    Object.assign(obj, { x: P[0].x, y: P[0].y, s: 0.72, o: 0, r: 0 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+        onUpdate: self => objectEl.classList.toggle('is-live', self.progress > 0.1 && self.progress < 0.995),
+      },
+    });
+
+    const blurIn  = (el, at) => tl.fromTo(el,
+      { autoAlpha: 0, filter: 'blur(18px)', y: 46 },
+      { autoAlpha: 1, filter: 'blur(0px)',  y: 0, duration: 0.9, ease: 'power2.out' }, at);
+    const blurOut = (el, at) => tl.to(el,
+      { autoAlpha: 0, filter: 'blur(18px)', y: -46, duration: 0.7, ease: 'power2.in' }, at);
+
+    // 0 → 1 : intro hands over to the story
+    tl.to('.hero-copy',    { autoAlpha: 0, filter: 'blur(16px)', y: -50, duration: 0.8, ease: 'power2.in' }, 0)
+      .to('.hero-clients', { autoAlpha: 0, duration: 0.5 }, 0)
+      .to('.home-glow',    { opacity: 0, duration: 1.1 }, 0)
+      .to('.story-light',  { opacity: 1, duration: 1.1 }, 0.1)
+      .to('.hero-object',  { opacity: 1, duration: 0.8 }, 0.35)
+      .to(obj, { o: 1, s: 1, duration: 0.9, ease: 'power2.out' }, 0.35)
+      // Rotation: one full turn per chapter change, always coming to rest
+      // near face-on, so the letters read "VM" whenever the object is still.
+      .fromTo(obj, { r: 1.2 }, { r: -0.42, duration: 0.9, ease: 'power2.out' }, 0.35)
+      .to(obj, { r: TURN + 0.5,      duration: 0.9, ease: 'power2.inOut' }, 3.0)
+      .to(obj, { r: TURN * 2 - 0.5,  duration: 0.9, ease: 'power2.inOut' }, 5.3)
+      .to(obj, { r: TURN * 3 - 0.22, duration: 0.9, ease: 'power2.inOut' }, 7.6);
+
+    blurIn(chapters[0], 0.9);  blurOut(chapters[0], 2.7);
+
+    tl.to(obj, { x: P[1].x, y: P[1].y, duration: 0.9, ease: 'power2.inOut' }, 3.0)
+      .to('.story-light', { xPercent: mobile ? 0 : -13, duration: 0.9, ease: 'power2.inOut' }, 3.0);
+    blurIn(chapters[1], 3.4);  blurOut(chapters[1], 5.0);
+
+    tl.to(obj, { x: P[2].x, y: P[2].y, duration: 0.9, ease: 'power2.inOut' }, 5.3)
+      .to('.story-light', { xPercent: mobile ? 0 : 13, duration: 0.9, ease: 'power2.inOut' }, 5.3);
+    blurIn(chapters[2], 5.7);  blurOut(chapters[2], 7.3);
+
+    tl.to(obj, { x: P[3].x, y: P[3].y, duration: 0.9, ease: 'power2.inOut' }, 7.6)
+      .to('.story-light', { xPercent: 0, duration: 0.9, ease: 'power2.inOut' }, 7.6);
+    blurIn(chapters[3], 8.0);
+    tl.to({}, { duration: 1.1 }, 8.9);   // hold the last chapter
+
+    return tl;
+  }
+
+  let heroTl = buildHero();
+  let wasMobile = isMobile();
+  window.addEventListener('resize', () => {
+    if (isMobile() === wasMobile) return;
+    wasMobile = isMobile();
+    if (heroTl) { heroTl.scrollTrigger && heroTl.scrollTrigger.kill(); heroTl.kill(); }
+    gsap.set(['.hero-copy', '.hero-clients', '.home-glow', '.story-light', '.hero-object'], { clearProps: 'all' });
+    heroTl = buildHero();
+    ScrollTrigger.refresh();
+  });
+
+  /* ── Page transition: tiles rise, then navigate ── */
+  function isInternalPage(a) {
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return false;
+    if (a.target === '_blank' || a.hasAttribute('download')) return false;
+    try { return new URL(a.href).origin === location.origin; } catch (e) { return false; }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || !isInternalPage(a)) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (reduceMotion) { location.href = a.href; return; }
+    root.classList.remove('pt-enter');
+    void root.offsetWidth;
+    root.classList.add('pt-leave');
+    setTimeout(() => { location.href = a.href; }, 1000);
+  });
+
+  // Restored from the back/forward cache: the tiles are still covering the page.
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    root.classList.remove('pt-leave', 'pt-enter');
+    void root.offsetWidth;
+    root.classList.add('pt-enter');
+    if (hasGsap) ScrollTrigger.refresh();
+  });
+})();
