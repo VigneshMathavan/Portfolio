@@ -129,7 +129,7 @@ main > section > :not(.glow):not(.hero-stage),
   transform-origin: center bottom;
   --stagger: calc(var(--d) * 22ms);
 }
-.t-accent  { background: var(--cyan); }
+.t-accent  { background: var(--cyan); inset: 0 1px; }   /* inset, so its edges can never peek past the dark sheet */
 .t-surface { background: var(--surface); inset: 0 -1px; }   /* overlap neighbours so no cyan shows at the seams */
 
 .transition-brand {
@@ -268,13 +268,15 @@ h1 em, h2 em { font-size: 1.36em; line-height: 0.8; letter-spacing: -0.015em; pa
     var(--blue) 62%, #0e62a4 73%, #1184cf 84%, #14a6ea 93%, var(--cyan) 100%);
 }
 .story-light {
-  inset: -20% -20%; opacity: 0;
-  background:
-    radial-gradient(9% 46% at 50% 45%,
-      rgba(23,193,254,0.15), rgba(18,140,200,0.10) 30%, rgba(12,71,127,0.05) 60%, transparent 90%),
-    radial-gradient(34% 50% at 50% 48%,
-      rgba(12,71,127,0.70), rgba(12,71,127,0.52) 22%, rgba(12,71,127,0.30) 44%,
-      rgba(12,71,127,0.13) 64%, rgba(12,71,127,0.04) 80%, transparent 92%);
+  /* A fixed-size pool of light that hero3d.js parks behind the M every
+     frame. Sized in vmin so it keeps its shape in any window; it used to be
+     a percentage ellipse pinned near the centre, which turned into a tall
+     pillar in narrow windows and sat away from the letter. */
+  left: 0; top: 0; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin;
+  opacity: 0; will-change: transform;
+  background: radial-gradient(closest-side,
+    rgba(23,193,254,0.20) 0%, rgba(17,132,207,0.24) 10%, rgba(12,71,127,0.42) 24%,
+    rgba(12,71,127,0.26) 42%, rgba(12,71,127,0.12) 62%, rgba(12,71,127,0.04) 82%, transparent 100%);
 }
 .story-grid { position: absolute; inset: 0 var(--margin); z-index: 1; }
 

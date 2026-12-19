@@ -177,8 +177,10 @@
     const P = mobile
       ? [{ x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }, { x: 0, y: 0.95 }]
       // measured from the reference at 1440x900: centre-low (50%, 66%),
-      // left (29%, 48%), right (74%, 47%), top (51%, 32%) of the viewport
-      : [{ x: 0, y: -0.77 }, { x: -1.62, y: 0.1 }, { x: 1.85, y: 0.14 }, { x: 0.06, y: 0.87 }];
+      // left (29%, 48%), right (74%, 47%), top (51%, 32%) of the viewport.
+      // x is a fraction of the half-width (-1 = left edge, 1 = right edge) so
+      // the letter keeps its place in any window shape; y is in world units.
+      : [{ x: 0, y: -0.77 }, { x: -0.42, y: 0.1 }, { x: 0.48, y: 0.14 }, { x: 0.02, y: 0.87 }];
     Object.assign(obj, { x: P[0].x, y: P[0].y, s: 0.72, o: 0, r: 0 });
 
     const tl = gsap.timeline({
@@ -211,16 +213,13 @@
 
     blurIn(chapters[0], 0.9);  blurOut(chapters[0], 2.7);
 
-    tl.to(obj, { x: P[1].x, y: P[1].y, duration: 0.9, ease: 'sine.inOut' }, 3.0)
-      .to('.story-light', { xPercent: mobile ? 0 : -13, duration: 0.9, ease: 'sine.inOut' }, 3.0);
+    tl.to(obj, { x: P[1].x, y: P[1].y, duration: 0.9, ease: 'sine.inOut' }, 3.0);
     blurIn(chapters[1], 3.4);  blurOut(chapters[1], 5.0);
 
-    tl.to(obj, { x: P[2].x, y: P[2].y, duration: 0.9, ease: 'sine.inOut' }, 5.3)
-      .to('.story-light', { xPercent: mobile ? 0 : 13, duration: 0.9, ease: 'sine.inOut' }, 5.3);
+    tl.to(obj, { x: P[2].x, y: P[2].y, duration: 0.9, ease: 'sine.inOut' }, 5.3);
     blurIn(chapters[2], 5.7);  blurOut(chapters[2], 7.3);
 
-    tl.to(obj, { x: P[3].x, y: P[3].y, duration: 0.9, ease: 'sine.inOut' }, 7.6)
-      .to('.story-light', { xPercent: 0, duration: 0.9, ease: 'sine.inOut' }, 7.6);
+    tl.to(obj, { x: P[3].x, y: P[3].y, duration: 0.9, ease: 'sine.inOut' }, 7.6);
     blurIn(chapters[3], 8.0);
     tl.to({}, { duration: 1.1 }, 8.9);   // hold the last chapter
 

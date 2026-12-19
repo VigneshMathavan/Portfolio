@@ -94,12 +94,16 @@ function init() {
   scene.add(key, rim, new THREE.AmbientLight(0x0c477f, 0.6));
 
   /* ── Sizing ── */
-  let W = 0, H = 0, baseScale = 0.82;
+  const VIEW_H = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 9;   // world units visible top to bottom
+  const light  = stage.querySelector('.story-light');
+  const screen = window.__heroScreen = { x: -9999, y: -9999, r: 0 };
+  let W = 0, H = 0, baseScale = 0.82, halfW = 1;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
+    halfW = (VIEW_H / 2) * camera.aspect;
     // ~19% of the viewport height, as on the reference (4.82 world units are visible)
     baseScale = W < 800 ? 0.56 : 0.82;   // this M is 1.6x as wide as it is tall
   }
@@ -110,6 +114,8 @@ function init() {
   const REST = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
   const drag = { on: false, x: 0, y: 0, rx: 0, ry: 0, vx: 0, vy: 0 };
   canvas.addEventListener('pointerdown', e => {
+    const b = canvas.getBoundingClientRect();
+    if (Math.hypot(e.clientX - b.left - screen.x, e.clientY - b.top - screen.y) > screen.r) return;   // only the letter is draggable
     drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
@@ -151,7 +157,16 @@ function init() {
     if (!drag.on) { drag.rx *= 0.97; }
     drag.rx = Math.max(-1.1, Math.min(1.1, drag.rx));
 
-    rig.position.set(pose.x, pose.y, 0);
+    // pose.x is a fraction of the visible half-width; pose.y is world units
+    const wx = pose.x * halfW;
+    rig.position.set(wx, pose.y, 0);
+
+    // where the letter is on screen: the light sits behind it, and the cursor
+    // uses this to know when it is actually over the letter
+    const sx = (0.5 + wx / (2 * halfW)) * W;
+    const sy = (0.5 - pose.y / VIEW_H) * H;
+    if (light) light.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+    screen.x = sx; screen.y = sy; screen.r = (H / VIEW_H) * baseScale * pose.s * 1.05;
     rig.scale.setScalar(baseScale * pose.s);
     // a slow sway rather than a continuous spin, so it never rests back-to-front
     // lean toward the cursor, and slide the key light with it so a highlight

@@ -139,11 +139,20 @@
     const label = cur.firstChild;
     root.classList.add('has-cursor');
 
-    let tx = -100, ty = -100, x = tx, y = ty;
+    let tx = -100, ty = -100, x = tx, y = ty, overM = false;
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       tx = e.clientX; ty = e.clientY;
       cur.classList.remove('is-hidden');
+      // the canvas fills the whole stage, so test against the letter itself
+      const s = window.__heroScreen;
+      const onM = !!(s && e.target.closest && e.target.closest('.hero-object.is-live')
+                     && Math.hypot(e.clientX - s.x, e.clientY - s.y) < s.r);
+      if (onM !== overM) {
+        overM = onM;
+        cur.classList.toggle('is-label', onM);
+        label.textContent = onM ? 'Drag' : '';
+      }
     }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
     window.addEventListener('pointerdown', () => cur.classList.add('is-down'));
@@ -161,7 +170,6 @@
       const t = e.target;
       let mode = '', text = '';
       if (t.closest('.project-image'))                    mode = 'is-gone';      // the "View" pill takes over
-      else if (t.closest('.hero-object.is-live'))       { mode = 'is-label'; text = 'Drag'; }
       else if (t.closest('.footer-signature'))          { mode = 'is-label'; text = 'Top'; }
       else if (t.closest('.footer-email'))              { mode = 'is-label'; text = 'Mail'; }
       else if (t.closest('input, textarea'))              mode = 'is-text';
