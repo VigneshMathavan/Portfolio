@@ -145,8 +145,8 @@
             root.classList.remove('pt-leave');
             void root.offsetWidth;
             root.classList.add('pt-enter');
-          }, 180);
-        }, 1150);
+          }, 140);
+        }, 950);
         return;
       }
 
@@ -252,7 +252,7 @@
     root.classList.remove('pt-enter');
     void root.offsetWidth;
     root.classList.add('pt-leave');
-    setTimeout(() => { location.href = a.href; }, 1150);
+    setTimeout(() => { location.href = a.href; }, 950);
   });
 
   // Restored from the back/forward cache: the tiles are still covering the page.

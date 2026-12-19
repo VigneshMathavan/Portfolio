@@ -117,35 +117,48 @@ main > section > :not(.glow):not(.hero-stage),
   grid-template-columns: var(--margin) repeat(12, minmax(0, 1fr)) var(--margin);
 }
 .transition-tile { position: relative; margin-inline: -0.5px; }
+
+/* Each column is two sheets: an accent sheet that leads and a dark sheet
+   that follows it, so the cover arrives with a cyan leading edge.
+   --d is the column's distance from the centre: the wipe opens from the
+   middle outward. Timings measured from the reference: 22ms per column,
+   ~340ms per sheet, whole cover in about half a second. */
 .transition-tile > span {
   position: absolute; inset: 0;
-  background: var(--surface);
   transform: scaleY(0);
   transform-origin: center bottom;
+  --stagger: calc(var(--d) * 22ms);
 }
+.t-accent  { background: var(--cyan); }
+.t-surface { background: var(--surface); }
+
 .transition-brand {
   position: absolute; top: 50%; left: 50%;
   width: 92px; height: 40px; translate: -50% -50%;
-  color: var(--white); opacity: 0;
+  color: var(--white); opacity: 0; scale: 0.92;
 }
 
-/* Arriving: tiles start covering the page and lift away upward. Pure CSS,
-   so the page can never be left covered if a script fails. */
-.pt-enter .transition-tile > span {
-  transform-origin: center top;
-  animation: tile-out 1.05s var(--ease-soft) calc(0.1s + var(--i) * 20ms) both;
-}
-.pt-enter .transition-brand { animation: brand-out 0.7s ease 0.05s both; }
-@keyframes tile-out  { from { transform: scaleY(1); } to { transform: scaleY(0); } }
-@keyframes brand-out { from { opacity: 1; } to { opacity: 0; } }
-
-/* Leaving: tiles rise from the bottom, then the browser navigates. */
+/* Leaving: sheets rise from the bottom, centre first. */
 .pt-leave .page-transition { pointer-events: auto; }
-.pt-leave .transition-tile > span {
-  transform: scaleY(1);
-  transition: transform 0.85s var(--ease-soft) calc(var(--i) * 20ms);
+.pt-leave .transition-tile > span { transform: scaleY(1); }
+.pt-leave .t-accent  { transition: transform 0.34s var(--ease-soft) var(--stagger); }
+.pt-leave .t-surface { transition: transform 0.34s var(--ease-soft) calc(var(--stagger) + 55ms); }
+.pt-leave .transition-brand {
+  opacity: 1; scale: 1;
+  transition: opacity 0.28s ease 0.3s, scale 0.28s var(--ease) 0.3s;
+  animation: brand-pulse 0.72s ease-in-out 0.62s infinite alternate;
 }
-.pt-leave .transition-brand { opacity: 1; transition: opacity 0.5s ease 0.45s; }
+@keyframes brand-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+
+/* Arriving: the page starts covered; sheets lift away through the top,
+   dark first, accent trailing. Pure CSS, so the page can never be left
+   covered if a script fails. */
+.pt-enter .transition-tile > span { transform-origin: center top; }
+.pt-enter .t-surface { animation: tile-out 0.38s var(--ease-soft) calc(0.12s + var(--stagger)) both; }
+.pt-enter .t-accent  { animation: tile-out 0.38s var(--ease-soft) calc(0.18s + var(--stagger)) both; }
+.pt-enter .transition-brand { animation: brand-out 0.26s ease both; }
+@keyframes tile-out  { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes brand-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1; } }
 
 /* ─────────────────────────────
    Roll text — letters roll up on hover
