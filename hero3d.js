@@ -107,9 +107,10 @@ function init() {
   window.addEventListener('resize', resize, { passive: true });
 
   /* ── Drag to spin ── */
+  const REST = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
   const drag = { on: false, x: 0, y: 0, rx: 0, ry: 0, vx: 0, vy: 0 };
   canvas.addEventListener('pointerdown', e => {
-    drag.on = true; drag.x = e.clientX; drag.y = e.clientY;
+    drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
@@ -119,7 +120,11 @@ function init() {
     drag.x = e.clientX; drag.y = e.clientY;
   });
   const endDrag = () => { drag.on = false; };
-  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointerup', e => {
+    // a click (no real drag) flicks it into a spin
+    if (drag.on && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) drag.vy += 0.42;
+    endDrag();
+  });
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('dblclick', () => { drag.rx = drag.ry = drag.vx = drag.vy = 0; });
 
@@ -149,11 +154,28 @@ function init() {
     rig.position.set(pose.x, pose.y, 0);
     rig.scale.setScalar(baseScale * pose.s);
     // a slow sway rather than a continuous spin, so it never rests back-to-front
-    rig.rotation.set(0.16 + Math.sin(idle * 0.9) * 0.05, pose.r + Math.sin(idle) * 0.2, Math.sin(idle * 0.6) * 0.03);
+    // lean toward the cursor, and slide the key light with it so a highlight
+    // travels across the faces as the pointer moves
+    const tp = window.__heroPtr || REST;
+    ptr.x += (tp.x - ptr.x) * k * 0.6;
+    ptr.y += (tp.y - ptr.y) * k * 0.6;
+    key.position.set(-4 + ptr.x * 7, 5 - ptr.y * 5, 6);
+
+    rig.rotation.set(
+      0.16 + Math.sin(idle * 0.9) * 0.05 + ptr.y * 0.34,
+      pose.r + Math.sin(idle) * 0.2 + ptr.x * 0.6,
+      Math.sin(idle * 0.6) * 0.03);
     pivot.rotation.set(drag.rx, drag.ry, 0);
 
     renderer.render(scene, camera);
   }
+  // hooks for interactive.js
+  const baseFace = faceMat.color.getHex();
+  window.__hero = {
+    spin: v => { drag.vy += v; },
+    tint: hex => faceMat.color.set(hex == null ? baseFace : hex),
+  };
+
   requestAnimationFrame(frame);
 }
 
