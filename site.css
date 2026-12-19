@@ -713,3 +713,52 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 @media (prefers-reduced-motion: reduce) {
   .status i, .dock-sound.is-on .bars i { animation: none; }
 }
+
+/* ═════════════════════════════════════════════════════════════
+   LAYOUT AUDIT FIXES
+═════════════════════════════════════════════════════════════ */
+
+/* The mock artwork is portrait (320x380). Fitted by height inside a wide
+   panel it only covered about a third of the width and looked lost. In wide
+   panels it is now scaled up so it fills most of the width, anchored near the
+   top, and fades out at the bottom edge like a screen running off the frame. */
+[data-format="wide"] .project-image::before,
+[data-format="landscape"] .project-image::before,
+.expertise-frame {
+  background-size: auto 158%;
+  background-position: center 10%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 56%, transparent 97%);
+          mask-image: linear-gradient(to bottom, #000 56%, transparent 97%);
+}
+/* portrait panels match the artwork's shape, so it can simply be larger */
+[data-format="portrait"] .project-image::before { background-size: auto 94%; }
+
+@media (max-width: 800px) {
+  /* a single long line of small text across a tablet looked thin */
+  .story-chapter p { max-width: 30em; margin-inline: auto; }
+  .hero-copy p { max-width: 30em; }
+
+  /* the header floats over content with no background; give it a soft
+     scrim so the logo and button never collide with headings underneath */
+  .site-header::before {
+    content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.88) 30%, transparent);
+  }
+}
+
+/* Very large screens: let the type and the content column grow a little
+   instead of sitting small in the middle of a 2560px window. */
+@media (min-width: 1800px) {
+  body { font-size: 20px; }
+  .hero h1, .story-chapter h2 { font-size: clamp(66px, 3.9vw, 96px); }
+  section h2 { font-size: clamp(56px, 3.3vw, 80px); }
+  .hero-copy p { max-width: 620px; }
+  .story-chapter { max-width: 820px; }
+  .about-body p { font-size: 24px; }
+  .project-caption h3 { font-size: 25px; }
+  .site-nav a { font-size: 16px; }
+  .btn { height: 46px; padding: 0 32px; font-size: 17px; }
+  .eyebrow { font-size: 13px; }
+  .expertise-copy { font-size: 17px; }
+  .project-tags li { font-size: 11px; padding: 5px 9px; }
+}
