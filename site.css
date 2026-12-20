@@ -1024,5 +1024,11 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 }
 .project-card:hover .poster-art { transform: scale(1.04); opacity: 1; }
 .project-card:hover .has-art .poster { transform: none; }
-.poster-logo { display: none; }
+/* the brand's real logo, on a glass plate in the card's top-left corner */
+.poster-logo {
+  left: 22px; top: 22px; height: 54px; max-width: 190px; padding: 11px 14px; box-sizing: border-box;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 1;
+}
+.work-row--feature .poster-logo { height: 64px; max-width: 230px; padding: 13px 16px; }
 @media (max-width: 800px) { .poster-art { opacity: 0.55; } }
