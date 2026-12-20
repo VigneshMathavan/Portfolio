@@ -1034,3 +1034,13 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 .lg img[src$="apex.svg"], .lg img[src$="crosslens.svg"], .lg img[src$="kronos.svg"], .lg img[src$="kadhaisolai.png"],
 .poster-logo[src$="apex.svg"], .poster-logo[src$="crosslens.svg"], .poster-logo[src$="kronos.svg"], .poster-logo[src$="kadhaisolai.png"] { filter: brightness(0) invert(1); }
 .lg { opacity: 0.85; }
+
+/* ── Work cards, simplified: a clean visual, the brand's logo set quietly in its corner,
+      and the headline result moved out of the picture into the caption ── */
+.poster-art { object-position: center; opacity: 1; }
+.has-art::before { content: none; }
+.work-row .project-caption { flex-wrap: wrap; row-gap: 8px; }
+.project-stat { flex: 0 0 100%; margin: 0; padding-left: 34px; font-size: 15px; color: var(--muted); }
+.project-stat b { font-weight: 500; color: #fff; margin-right: 4px; }
+@media (max-width: 800px) { .project-stat { padding-left: 0; } .poster-logo { height: 24px; left: 16px; bottom: 16px; } }
+[data-format="tile"] .project-image.has-art { aspect-ratio: 16 / 10; }
