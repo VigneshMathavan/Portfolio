@@ -1054,3 +1054,8 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 
 /* Approach preview: the brand's logo plate, shown whole */
 .expertise-frame--logo { background-size: cover; background-position: center; filter: none; -webkit-mask-image: none; mask-image: none; }
+
+/* About: a single experience entry, full width, above the ventures */
+.ventures--one { grid-template-columns: minmax(0, 1fr); }
+.ventures--one li > span:last-child { max-width: 62ch; }
+.ventures--one + .ventures { margin-top: 0; }
