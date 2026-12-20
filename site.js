@@ -32,6 +32,54 @@
     root.style.setProperty('--sig-mask', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
   })();
 
+  /* ── Live numbers: render stats.json, counting up when the tiles come into view ── */
+  (function liveStats() {
+    const grid = document.getElementById('statsGrid');
+    if (!grid || !window.fetch) return;
+    const fmt = (v, kind) => {
+      if (kind === 'inr') {
+        if (v >= 1e7) return '₹' + (v / 1e7).toFixed(2).replace(/\.?0+$/, '') + 'Cr';
+        if (v >= 1e5) return '₹' + (v / 1e5).toFixed(2).replace(/\.?0+$/, '') + 'L';
+        return '₹' + Math.round(v).toLocaleString('en-IN');
+      }
+      if (kind === 'pct') return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '%';
+      return Math.round(v).toLocaleString('en-IN');
+    };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    fetch('stats.json?' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(data => {
+        const items = (data.headline || []).filter(h => typeof h.value === 'number');
+        if (!items.length) return;
+        grid.innerHTML = items.map(h =>
+          `<li><strong data-v="${h.value}" data-f="${esc(h.format)}">${fmt(h.value, h.format)}</strong>` +
+          `<span>${esc(h.label)}</span><em>${esc(h.source || '')}</em></li>`).join('');
+
+        const when = new Date(data.updated);
+        const out = document.getElementById('statsUpdated');
+        if (out && !isNaN(when)) {
+          out.textContent = 'updated ' + when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        if (reduceMotion || typeof gsap === 'undefined' || !('IntersectionObserver' in window)) return;
+        const nums = [...grid.querySelectorAll('strong')];
+        nums.forEach(el => { el.textContent = fmt(0, el.dataset.f); });
+        const io = new IntersectionObserver(es => {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          nums.forEach((el, i) => {
+            const o = { v: 0 }, end = +el.dataset.v, f = el.dataset.f;
+            gsap.to(o, { v: end, duration: 1.6, delay: i * 0.09, ease: 'power2.out',
+              onUpdate: () => { el.textContent = fmt(o.v, f); },
+              onComplete: () => { el.textContent = fmt(end, f); } });
+          });
+        }, { threshold: 0.3 });
+        io.observe(grid);
+      })
+      .catch(() => { /* keep the figures already in the markup */ });
+  })();
+
   /* ── Roll text: split a label into letters that roll up on hover ── */
   document.querySelectorAll('[data-roll]').forEach(el => {
     const text = el.textContent.trim();

@@ -1,0 +1,64 @@
+{
+  "updated": "2026-12-20T12:35:36Z",
+  "headline": [
+    {
+      "key": "gmv",
+      "value": 363040,
+      "format": "inr",
+      "label": "Paid through products I built",
+      "source": "Crosslens + Zoro"
+    },
+    {
+      "key": "sessions",
+      "value": 223,
+      "format": "int",
+      "label": "Gaming sessions timed and billed",
+      "source": "Zoro Gaming"
+    },
+    {
+      "key": "uptime",
+      "value": 100.0,
+      "format": "pct",
+      "label": "Uptime across 432 checks",
+      "source": "Crosslens Studio"
+    },
+    {
+      "key": "chapters",
+      "value": 100,
+      "format": "int",
+      "label": "Audiobook chapters produced",
+      "source": "KadhaiSolai"
+    },
+    {
+      "key": "live",
+      "value": 3,
+      "format": "int",
+      "label": "Products in daily use",
+      "source": "Apex Digital Systems"
+    }
+  ],
+  "products": {
+    "zoro": {
+      "sessions": 223,
+      "takings_inr": 73040,
+      "days_open": 23,
+      "first_day": "2026-11-15",
+      "as_of": "2026-12-07"
+    },
+    "crosslens": {
+      "checks": 432,
+      "uptime_pct": 100.0,
+      "avg_response_ms": 386,
+      "monitored_since": "2026-11-23",
+      "as_of": "2026-12-18",
+      "releases": 3,
+      "booked_inr": 290000,
+      "booked_note": "booked in the first 3 days after launch",
+      "launched": "2026-11-13"
+    },
+    "kadhaisolai": {
+      "chapters": 100,
+      "since": "2026-10"
+    }
+  }
+}
