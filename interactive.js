@@ -170,6 +170,7 @@
       const t = e.target;
       let mode = '', text = '';
       if (t.closest('.project-image'))                    mode = 'is-gone';      // the "View" pill takes over
+      else if (t.closest('.scene-media'))               { mode = 'is-label'; text = 'View'; }
       else if (t.closest('.footer-signature'))          { mode = 'is-label'; text = 'Top'; }
       else if (t.closest('.footer-email'))              { mode = 'is-label'; text = 'Mail'; }
       else if (t.closest('input, textarea'))              mode = 'is-text';
