@@ -1011,18 +1011,18 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 .poster-logo { position: absolute; z-index: 2; left: 24px; top: 22px; height: 30px; width: auto; max-width: 150px; object-fit: contain; object-position: left center; opacity: 0.92; }
 .work-row--feature .poster-logo { height: 40px; }
 
-/* Work cards: the product's own screen sits behind the figure, dimmed into the card */
-.poster-shot {
+/* Work cards: a drawn illustration per project, set to the right of the figure */
+.poster-art {
   position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: left top;
-  opacity: 0.5; filter: saturate(0.75);
-  transform: scale(1.02); transition: transform 1.2s var(--ease), opacity 0.6s ease;
+  font-family: var(--sans, inherit);
+  transform-origin: 75% 50%; transition: transform 1.2s var(--ease), opacity 0.6s ease; opacity: 0.9;
 }
-.has-shot .poster {
+.has-art .poster {
   background:
-    linear-gradient(180deg, rgba(3,7,12,0.30) 0%, rgba(3,7,12,0.55) 42%, rgba(3,7,12,0.95) 86%),
-    radial-gradient(80% 70% at 100% 0%, rgba(23,193,254,0.18), transparent 70%);
+    linear-gradient(90deg, rgba(3,7,12,0.82) 0%, rgba(3,7,12,0.35) 46%, transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(3,7,12,0.7) 100%);
 }
-.project-card:hover .poster-shot { transform: scale(1.06); opacity: 0.72; }
-.project-card:hover .has-shot .poster { transform: none; }
-.has-shot .poster-logo { display: none; }   /* the screen already carries the brand */
+.project-card:hover .poster-art { transform: scale(1.04); opacity: 1; }
+.project-card:hover .has-art .poster { transform: none; }
+.poster-logo { display: none; }
+@media (max-width: 800px) { .poster-art { opacity: 0.55; } }
