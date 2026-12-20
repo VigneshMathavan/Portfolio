@@ -514,10 +514,12 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
 
 .footer-signature {
   display: block; text-align: center; margin: 24px 0 8px;
-  font-family: var(--serif); font-style: italic; font-weight: 400;
-  font-size: clamp(64px, 17.5vw, 300px); line-height: 0.86; letter-spacing: -0.02em;
-  white-space: nowrap;
+  color: var(--white);
 }
+.footer-signature svg { display: block; width: 100%; height: auto; }
+/* hide the dock once the footer's bottom row is on screen; it sat on top of it */
+.dock { transition: opacity 0.35s ease, visibility 0.35s; }
+.dock.is-hidden { opacity: 0; visibility: hidden; }
 .footer-bottom {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
   font-size: 12px; color: #d5dce1;

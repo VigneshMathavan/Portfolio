@@ -244,6 +244,11 @@
     '<button type="button" class="dock-sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="dock-label">Sound off</span></button>' +
     '<button type="button" class="dock-kbar" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>';
   document.body.appendChild(dock);
+  // step aside for the footer's bottom row, which the dock would otherwise cover
+  const footBottom = $('.footer-bottom');
+  if (footBottom && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => dock.classList.toggle('is-hidden', es[0].isIntersecting)).observe(footBottom);
+  }
   const soundBtn = $('.dock-sound', dock);
   const paintSound = () => {
     soundBtn.setAttribute('aria-pressed', String(sound.on));
