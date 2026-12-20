@@ -1,226 +1,116 @@
-﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en" class="pt-enter">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Steam Competitive Analysis — Mathavan</title>
+  <title>Steam Positioning — Vignesh Mathavan</title>
+  <meta name="description" content="A competitive analysis of Steam as gaming moves to phones. Its argument: Steam is a trust-driven discovery system, and its gap is how often people open it, not how many games it holds." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <script>(function(){ var t=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();</script>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="case.css" />
 </head>
-<body>
+<body class="case-page">
 
-  <div id="pageTransition" aria-hidden="true"></div>
-  <div class="proj-scroll-track" id="projScrollTrack" aria-hidden="true">
-    <div class="proj-scroll-track-fill" id="projScrollFill"></div>
+  <a href="#case" class="skip-link">Skip to case study</a>
+
+  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-tiles"><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div></div>
+    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
   </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vm-mark" viewBox="0 0 32 20">
+      <!-- capital M of Rush Driver Italic, the same outline as the 3D object -->
+      <path fill="currentColor" d="M0 20h8.29l-1.5-3.73 1.47 1.45 2.62-7.23.33 9.51h2.25l7.12-9.24L17.22 20h8.29l-1.5-3.73 1.47 1.45L31.93 0h-8.23l-8.82 10.79 2.25-3.53L15.55 0H6.42l1.51 3.73-1.48-1.45z" />
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
+  </svg>
 
-  <nav id="navbar">
-    <a href="../index.html" class="nav-logo">VM</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <a href="../index.html#contact" class="nav-cta"><span>Let's Connect</span></a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="toggle-icon">◐</span>
-      </button>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#work" data-roll>Work</a>
+      <a href="../index.html#about" data-roll>About</a>
+      <a href="../index.html#approach" data-roll>Approach</a>
+      <a href="../index.html#contact" data-roll>Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
+  </header>
 
-  <!-- ── HERO ── -->
-  <section class="proj-hero">
-    <div class="proj-hero-orb" aria-hidden="true"></div>
-    <div class="proj-hero-bg-num" aria-hidden="true">03</div>
-
-    <div class="proj-hero-topbar">
-      <span class="proj-num">02 / 05</span>
-      <div class="proj-hero-topbar-right">
-        <span class="proj-client-tag">COMPETITIVE RESEARCH · 2024</span>
-        <span class="proj-badge proj-badge--wip">CASE STUDY</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-body">
-      <h1 class="proj-title">Mapping Steam's competitive position in the mobile gaming era</h1>
-      <div class="proj-hero-tags">
-        <span class="tag">COMPETITIVE ANALYSIS</span>
-        <span class="tag">GAMING</span>
-        <span class="tag">MARKET RESEARCH</span>
-        <span class="tag">STRATEGY</span>
-        <span class="tag">MOBILE PLATFORM</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-stats">
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">5+</div>
-        <div class="proj-hero-stat-lbl">Competitors<br />benchmarked</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Mobile</div>
-        <div class="proj-hero-stat-lbl">Platform<br />gap analysed</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Interactive</div>
-        <div class="proj-hero-stat-lbl">Live<br />dashboard</div>
-      </div>
-      <a href="https://steam-competitiv-analysis.lovable.app" target="_blank" rel="noopener" class="proj-hero-view-btn" aria-label="View the full analysis">
-        <span class="proj-hero-view-btn-dot"></span>
-        <span class="proj-hero-view-btn-text">VIEW FULL ANALYSIS</span>
-        <span class="proj-hero-view-btn-arrow">↗</span>
-      </a>
-    </div>
-
-    <div class="proj-scroll-cue" aria-hidden="true">
-      <span class="proj-scroll-line"></span>
-      <span class="proj-scroll-text">SCROLL</span>
-    </div>
-  </section>
-
-  <!-- ── BODY ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="overview">
-      <p class="proj-section-label">OVERVIEW</p>
-      <h2 class="proj-section-heading">Steam owns PC gaming. Mobile is a different story.</h2>
-      <div class="proj-section-body">
-        <p>Steam is the undisputed dominant platform for PC gaming — with 132 million monthly active players in 2021, by Valve’s own year-in-review, and the largest digital game catalogue in the world. But as gaming shifts increasingly to mobile, Steam's market position faces structural challenges it hasn't had to answer before.</p>
-        <p>This competitive analysis maps Steam's current positioning against key competitors across PC, mobile, and cross-platform play — examining where Steam's moat holds and where challengers like Epic Games Store, Xbox Game Pass, and mobile-first platforms are making meaningful inroads.</p>
-      </div>
-      <div class="proj-callout">
-        <p class="proj-callout-label">THE STRATEGIC QUESTION</p>
-        <p class="proj-callout-text">"Steam's library lock-in is powerful on PC. But when a player's primary gaming device becomes a phone, what keeps them inside the Valve ecosystem? The answer isn't obvious."</p>
-      </div>
+  <main id="case" tabindex="-1">
+    <section class="case-hero">
+      <div class="case-glow glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-reveal>Research 02 / 05 · Competitive analysis · Gaming · 2025</p>
+      <h1 data-reveal><span>Steam owns the PC.</span> <em>It is losing the pocket.</em></h1>
+      <p class="case-summary" data-reveal>A competitive analysis of Steam as gaming moves to phones. Its argument: Steam is a trust-driven discovery system, and its gap is how often people open it, not how many games it holds.</p>
+      <dl class="case-meta" data-reveal><div><dt>Type</dt><dd>Self-initiated competitive analysis</dd></div><div><dt>Format</dt><dd>Interactive case study</dd></div><div><dt>Evidence</dt><dd>Public market figures, credited in the piece to Sensor Tower and Newzoo</dd></div><div><dt>Scope</dt><dd>Steam against mobile-first and subscription platforms</dd></div></dl>
+      <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://steam-competitiv-analysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p>
     </section>
 
-  </div>
-
-  <!-- ── PROCESS ── -->
-  <section class="proj-section proj-section--wide" id="process">
-    <div class="proj-body-inner proj-body">
-      <p class="proj-section-label">PROCESS</p>
-      <h2 class="proj-section-heading">How the competitive map was built</h2>
-    </div>
-
-    <div class="proj-hscroll-outer">
-      <div class="proj-hscroll-track">
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">01</span>
-          <p class="proj-step-label">STEP 01</p>
-          <h3 class="proj-step-title">Market Scoping</h3>
-          <p class="proj-step-body">Defined the competitive space — PC gaming storefronts, subscription platforms, and mobile game distribution — and identified the key players to benchmark: Steam, Epic Games Store, Xbox Game Pass, GOG, and mobile-first distribution channels.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">02</span>
-          <p class="proj-step-label">STEP 02</p>
-          <h3 class="proj-step-title">Feature & Positioning Audit</h3>
-          <p class="proj-step-body">Systematically audited each platform across catalogue depth, pricing models, exclusive content strategy, social features, mobile presence, cross-platform compatibility, and developer revenue share. Built a feature matrix to make the comparisons structured and objective.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">03</span>
-          <p class="proj-step-label">STEP 03</p>
-          <h3 class="proj-step-title">Mobile Gap Analysis</h3>
-          <p class="proj-step-body">Focused specifically on Steam's mobile strategy — the Steam Mobile app, Steam Link, and the absence of a native mobile game store. Analysed how competitors are exploiting this gap through cross-platform subscriptions, cloud gaming, and mobile-first catalogues.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">04</span>
-          <p class="proj-step-label">STEP 04</p>
-          <h3 class="proj-step-title">Strategic Recommendations</h3>
-          <p class="proj-step-body">Synthesised findings into strategic options for Steam — where to defend, where to expand, and which competitive vectors represent the highest risk to Steam's long-term platform dominance. Full findings in the interactive dashboard.</p>
-        </div>
-
-      </div>
-
-      <div class="proj-hscroll-progress" aria-hidden="true">
-        <div class="proj-hscroll-bar"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SOLUTION ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="solution">
-      <p class="proj-section-label">WHAT'S INSIDE</p>
-      <div class="proj-cols">
-        <div>
-          <h2 class="proj-section-heading">The interactive competitive dashboard</h2>
-          <div class="proj-section-body">
-            <p><strong style="color:var(--text);">Competitor Feature Matrix</strong> — Structured comparison of Steam vs. Epic, Xbox Game Pass, GOG, and mobile platforms across catalogue, pricing, mobile presence, exclusives, and social features.</p>
-            <p><strong style="color:var(--text);">Mobile Gap Deep-Dive</strong> — Specific analysis of where Steam's mobile strategy falls short and what competitors are doing to capture the mobile-to-console-to-PC player.</p>
-            <p><strong style="color:var(--text);">Strategic Options Map</strong> — Where Steam should defend vs. expand, with rationale grounded in platform economics and user behaviour trends.</p>
-          </div>
-          <div class="proj-links">
-            <a href="https://steam-competitiv-analysis.lovable.app" target="_blank" rel="noopener" class="proj-link-btn proj-link-btn--primary">EXPLORE THE ANALYSIS ↗</a>
-            <a href="../index.html#contact" class="proj-link-btn proj-link-btn--ghost">DISCUSS THIS WORK ↗</a>
-          </div>
-        </div>
-        <div>
-          <div class="proj-callout" style="margin-top: 0;">
-            <p class="proj-callout-label">SKILLS DEMONSTRATED</p>
-            <p class="proj-callout-text proj-callout-text--muted">Competitive analysis · Market sizing · Platform strategy · Feature benchmarking · Strategic framing · Secondary research synthesis · Interactive dashboard delivery</p>
-          </div>
-        </div>
-      </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>01 / The question</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
+        <p class="positioning" data-reveal>When a player&#x27;s main gaming device becomes a phone, what keeps them inside Steam?</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>02 / The argument</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
+        <ol class="jobs" data-reveal><li>Steam does not just sell games. Reviews, playtime and wishlists reduce the uncertainty of buying one.</li><li>Platforms used to compete on catalogue, and Steam won. They now compete on how often a player comes back.</li><li>This is an engagement gap, not a platform gap: discovery, retention and social activity happen outside Steam.</li><li>Growth sits with casual mobile players and social players, not only with the core PC player Steam was built for.</li></ol></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / What is inside</p>
+      <div class="case-body">
+        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
+        <dl class="alts" data-reveal><div><dt>Product context</dt><dd>Steam as four layers: distribution, social network, discovery engine and signal system.</dd></div><div><dt>Market shift and size</dt><dd>How the market moved from desktops to phones, with the figures the piece cites.</dd></div><div><dt>Three player archetypes</dt><dd>A core PC gamer, a casual mobile gamer and a social gamer, compared on session length, frequency and spend.</dd></div><div><dt>Competition</dt><dd>Three platform philosophies set side by side, each solving a different part of the buying decision.</dd></div><div><dt>Prioritisation and roadmap</dt><dd>A RICE-scored answer to what Steam should build first, a phased path, and the metrics that would show it working.</dd></div><div><dt>Trade-offs and risks</dt><dd>What each decision costs and where the plan could break.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>04 / Where it lands</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
+        <ul class="built built--one" data-reveal><li>Do not port the store to mobile. Build a reason to open Steam every day.</li><li>Extend engagement beyond the PC: presence, friends and discovery that work from a phone.</li><li>Roll it out in phases, measured on frequency of use.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>05 / How far to trust it</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
+        <ul class="risks" data-reveal><li>Secondary research only. The three players are archetypes I wrote, not interviewed users.</li><li>Market figures are quoted from third-party estimates, not from Valve.</li><li>The “live data” section is a dashboard device, not a feed from Steam.</li><li>It was not commissioned by Valve.</li></ul>
+        <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://steam-competitiv-analysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p></div>
     </section>
 
-    <section class="proj-section" id="results">
-      <p class="proj-section-label">DELIVERABLES</p>
-      <h2 class="proj-section-heading">What the analysis covers</h2>
+    <nav class="case-nav" aria-label="More research">
+      <a href="battlepass.html"><span class="eyebrow">Previous</span><strong>Battle Pass Teardown</strong></a>
+      <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
+      <a href="guvi-analysis.html"><span class="eyebrow">Next</span><strong>GUVI Strategy <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+    </nav>
+  </main>
 
-      <div class="proj-metrics-big">
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">5+</div>
-          <div class="proj-metric-big-lbl">Competitors benchmarked across catalogue, pricing, mobile strategy, exclusives, and developer relations</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Mobile</div>
-          <div class="proj-metric-big-lbl">Dedicated gap analysis on Steam's mobile positioning and what competitors are doing to exploit it</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Matrix</div>
-          <div class="proj-metric-big-lbl">Structured feature comparison table — every platform, every dimension, in a single interactive view</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Strategy</div>
-          <div class="proj-metric-big-lbl">Actionable strategic options with defend vs. expand framing — not just a description of what competitors do</div>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <div class="proj-next">
-    <div>
-      <p class="proj-next-label">NEXT PROJECT</p>
-      <a href="guvi-analysis.html" class="proj-next-title">Competitive strategy for GUVI in India's crowded EdTech market</a>
+  <footer class="site-footer case-footer">
+    <div class="footer-glow glow" aria-hidden="true"></div>
+    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
+      <h2><span>Have something</span> <em>in mind?</em></h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg>
+    </a>
+    <div class="footer-bottom">
+      <p>© 2026 Vignesh Mathavan</p>
+      <nav aria-label="Social links">
+        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      </nav>
+      <p class="footer-meta">Chennai, India</p>
     </div>
-    <a href="guvi-analysis.html" class="proj-next-arrow" aria-label="Next project">→</a>
-  </div>
-
-  <footer class="proj-footer">
-    <span class="proj-footer-copy">© 2026 Vignesh Mathavan</span>
-    <a href="../index.html#work" class="proj-footer-back">← BACK TO WORK</a>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="project.js"></script>
+  <script src="../site.js"></script>
 </body>
 </html>

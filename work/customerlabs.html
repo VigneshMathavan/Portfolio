@@ -1,226 +1,116 @@
-﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en" class="pt-enter">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CustomerLabs Competitive Analysis — Mathavan</title>
+  <title>CustomerLabs CDP — Vignesh Mathavan</title>
+  <meta name="description" content="A competitive brief on CustomerLabs, a no-code customer data platform, against Google Analytics, Triple Whale and Elevar. Its argument: buyers pay for marketing decisions they can trust, not for tracking." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <script>(function(){ var t=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();</script>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="case.css" />
 </head>
-<body>
+<body class="case-page">
 
-  <div id="pageTransition" aria-hidden="true"></div>
-  <div class="proj-scroll-track" id="projScrollTrack" aria-hidden="true">
-    <div class="proj-scroll-track-fill" id="projScrollFill"></div>
+  <a href="#case" class="skip-link">Skip to case study</a>
+
+  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-tiles"><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div></div>
+    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
   </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vm-mark" viewBox="0 0 32 20">
+      <!-- capital M of Rush Driver Italic, the same outline as the 3D object -->
+      <path fill="currentColor" d="M0 20h8.29l-1.5-3.73 1.47 1.45 2.62-7.23.33 9.51h2.25l7.12-9.24L17.22 20h8.29l-1.5-3.73 1.47 1.45L31.93 0h-8.23l-8.82 10.79 2.25-3.53L15.55 0H6.42l1.51 3.73-1.48-1.45z" />
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
+  </svg>
 
-  <nav id="navbar">
-    <a href="../index.html" class="nav-logo">VM</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <a href="../index.html#contact" class="nav-cta"><span>Let's Connect</span></a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="toggle-icon">◐</span>
-      </button>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#work" data-roll>Work</a>
+      <a href="../index.html#about" data-roll>About</a>
+      <a href="../index.html#approach" data-roll>Approach</a>
+      <a href="../index.html#contact" data-roll>Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
+  </header>
 
-  <!-- ── HERO ── -->
-  <section class="proj-hero">
-    <div class="proj-hero-orb" aria-hidden="true"></div>
-    <div class="proj-hero-bg-num" aria-hidden="true">05</div>
-
-    <div class="proj-hero-topbar">
-      <span class="proj-num">04 / 05</span>
-      <div class="proj-hero-topbar-right">
-        <span class="proj-client-tag">PRODUCT RESEARCH · 2024</span>
-        <span class="proj-badge proj-badge--wip">CASE STUDY</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-body">
-      <h1 class="proj-title">CDP market positioning deep-dive for CustomerLabs</h1>
-      <div class="proj-hero-tags">
-        <span class="tag">COMPETITIVE ANALYSIS</span>
-        <span class="tag">CDP</span>
-        <span class="tag">MARTECH</span>
-        <span class="tag">MARKET RESEARCH</span>
-        <span class="tag">POSITIONING</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-stats">
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">CDP</div>
-        <div class="proj-hero-stat-lbl">Full landscape<br />mapped</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">MarTech</div>
-        <div class="proj-hero-stat-lbl">Market<br />deep-dive</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Interactive</div>
-        <div class="proj-hero-stat-lbl">Live<br />dashboard</div>
-      </div>
-      <a href="https://customerlabs-competitiveanalysis.lovable.app" target="_blank" rel="noopener" class="proj-hero-view-btn" aria-label="View the full analysis">
-        <span class="proj-hero-view-btn-dot"></span>
-        <span class="proj-hero-view-btn-text">VIEW FULL ANALYSIS</span>
-        <span class="proj-hero-view-btn-arrow">↗</span>
-      </a>
-    </div>
-
-    <div class="proj-scroll-cue" aria-hidden="true">
-      <span class="proj-scroll-line"></span>
-      <span class="proj-scroll-text">SCROLL</span>
-    </div>
-  </section>
-
-  <!-- ── BODY ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="overview">
-      <p class="proj-section-label">OVERVIEW</p>
-      <h2 class="proj-section-heading">The CDP market is growing fast — and getting harder to differentiate in</h2>
-      <div class="proj-section-body">
-        <p>CustomerLabs is a no-code Customer Data Platform (CDP) that helps marketers connect first-party data to ad platforms without relying on engineers. As cookie deprecation and iOS tracking changes force brands to rethink their data infrastructure, CDPs have moved from a nice-to-have to a core stack component.</p>
-        <p>But the CDP market has exploded — Segment (Twilio), mParticle, Rudderstack, Adobe Real-Time CDP, and a growing tier of newer players are all competing for the same marketing budget. This competitive analysis maps where CustomerLabs sits in this landscape and what positioning moves are available to it.</p>
-      </div>
-      <div class="proj-callout">
-        <p class="proj-callout-label">THE MARKET CONTEXT</p>
-        <p class="proj-callout-text">"First-party data is now the most valuable asset a brand can own. Every CDP is selling that promise. CustomerLabs' edge is removing the engineering bottleneck — but the question is whether that's a lasting moat or a feature gap competitors will close."</p>
-      </div>
+  <main id="case" tabindex="-1">
+    <section class="case-hero">
+      <div class="case-glow glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-reveal>Research 04 / 05 · Competitive brief · MarTech · 2025</p>
+      <h1 data-reveal><span>The problem is not data.</span> <em>It is wrong decisions.</em></h1>
+      <p class="case-summary" data-reveal>A competitive brief on CustomerLabs, a no-code customer data platform, against Google Analytics, Triple Whale and Elevar. Its argument: buyers pay for marketing decisions they can trust, not for tracking.</p>
+      <dl class="case-meta" data-reveal><div><dt>Type</dt><dd>Self-initiated competitive brief</dd></div><div><dt>Format</dt><dd>Interactive dashboard</dd></div><div><dt>Evidence</dt><dd>Public product, pricing and positioning information</dd></div><div><dt>Compared with</dt><dd>Google Analytics, Triple Whale, Elevar</dd></div></dl>
+      <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://customerlabs-competitiveanalysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p>
     </section>
 
-  </div>
-
-  <!-- ── PROCESS ── -->
-  <section class="proj-section proj-section--wide" id="process">
-    <div class="proj-body-inner proj-body">
-      <p class="proj-section-label">PROCESS</p>
-      <h2 class="proj-section-heading">How the CDP landscape was mapped</h2>
-    </div>
-
-    <div class="proj-hscroll-outer">
-      <div class="proj-hscroll-track">
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">01</span>
-          <p class="proj-step-label">STEP 01</p>
-          <h3 class="proj-step-title">CDP Market Scoping</h3>
-          <p class="proj-step-body">Defined the CDP category — distinguishing between composable CDPs, packaged CDPs, and data warehouse-native approaches. Identified key competitors including Segment (Twilio), mParticle, Rudderstack, Adobe Real-Time CDP, Bloomreach, and newer entrants targeting similar SMB and mid-market buyers.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">02</span>
-          <p class="proj-step-label">STEP 02</p>
-          <h3 class="proj-step-title">Feature & Positioning Audit</h3>
-          <p class="proj-step-body">Audited each competitor across: data collection and unification capabilities, identity resolution, audience segmentation, integration breadth (ad platforms, CRMs, analytics tools), technical skill required, pricing model (seat-based vs. event-based), and ideal customer profile (ICP). Mapped each to the buyer journey.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">03</span>
-          <p class="proj-step-label">STEP 03</p>
-          <h3 class="proj-step-title">ICP & Segment Analysis</h3>
-          <p class="proj-step-body">Analysed which buyer segments CustomerLabs wins in vs. where it loses to competitors. Focused on the no-code and marketer-first angle — where CustomerLabs' positioning as an "engineering-free CDP" resonates most strongly and where buyers prioritise raw technical capability instead.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">04</span>
-          <p class="proj-step-label">STEP 04</p>
-          <h3 class="proj-step-title">Positioning Recommendations</h3>
-          <p class="proj-step-body">Synthesised findings into a positioning map and strategic recommendations — where CustomerLabs should double down, which segments to pursue, and which competitive narratives to own. Dashboard format allows interactive exploration of the full competitive data.</p>
-        </div>
-
-      </div>
-
-      <div class="proj-hscroll-progress" aria-hidden="true">
-        <div class="proj-hscroll-bar"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SOLUTION ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="solution">
-      <p class="proj-section-label">WHAT'S INSIDE</p>
-      <div class="proj-cols">
-        <div>
-          <h2 class="proj-section-heading">The interactive CDP dashboard</h2>
-          <div class="proj-section-body">
-            <p><strong style="color:var(--text);">CDP Competitor Matrix</strong> — Structured comparison of CustomerLabs vs. Segment, mParticle, Rudderstack, and others across capability, pricing, ICP fit, and technical requirements.</p>
-            <p><strong style="color:var(--text);">Positioning Map</strong> — Visual plot of where each CDP sits on key axes — no-code vs. technical depth, SMB vs. enterprise focus — showing CustomerLabs' white space.</p>
-            <p><strong style="color:var(--text);">Strategic Recommendations</strong> — Where CustomerLabs should invest to defend its position and what narratives it should own. Full findings in the interactive prototype.</p>
-          </div>
-          <div class="proj-links">
-            <a href="https://customerlabs-competitiveanalysis.lovable.app" target="_blank" rel="noopener" class="proj-link-btn proj-link-btn--primary">EXPLORE THE ANALYSIS ↗</a>
-            <a href="../index.html#contact" class="proj-link-btn proj-link-btn--ghost">DISCUSS THIS WORK ↗</a>
-          </div>
-        </div>
-        <div>
-          <div class="proj-callout" style="margin-top: 0;">
-            <p class="proj-callout-label">SKILLS DEMONSTRATED</p>
-            <p class="proj-callout-text proj-callout-text--muted">CDP / MarTech landscape analysis · ICP segmentation · Positioning strategy · Competitor feature benchmarking · Market sizing · B2B SaaS research · Interactive dashboard delivery</p>
-          </div>
-        </div>
-      </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>01 / The question</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
+        <p class="positioning" data-reveal>Every customer data platform sells first-party data. Where does CustomerLabs actually win, and for whom?</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>02 / The argument</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
+        <ol class="jobs" data-reveal><li>Since tracking changes on phones and browsers, bad attribution does not only leave gaps. It leads teams to cut campaigns that work and scale ones that do not.</li><li>CustomerLabs is bought when unreliable data starts costing real money, so the pitch is decision accuracy.</li><li>The answer changes with the buyer: small e-commerce brands, enterprise teams and agencies weigh price, speed and depth differently.</li></ol></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / What is inside</p>
+      <div class="case-body">
+        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
+        <dl class="alts" data-reveal><div><dt>Decision engine</dt><dd>A recommendation that changes as you switch the buyer: small and direct-to-consumer brands, enterprise, or agencies.</dd></div><div><dt>Who pays</dt><dd>Three buyer profiles: a scaling Shopify brand, a performance marketing team and a growth agency.</dd></div><div><dt>Cost of bad attribution</dt><dd>How wrong data turns into misallocated spend, and how pricing follows that.</dd></div><div><dt>Strengths and gaps</dt><dd>Where CustomerLabs wins, where it lags, and where it can grow against each competitor.</dd></div><div><dt>Outlook</dt><dd>What is likely to happen next in the category, with cause and effect by audience.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>04 / Where it lands</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
+        <ul class="built built--one" data-reveal><li>Build a lightweight analytics layer, to close the gap with attribution dashboards.</li><li>Introduce a free plan to remove the first purchase decision.</li><li>Sharpen the positioning around attribution, and widen integrations.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>05 / How far to trust it</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
+        <ul class="risks" data-reveal><li>The “live” activity panels are simulated, and the dashboard labels them so.</li><li>Traffic and customer comparisons are estimates. The fit scores are my own scoring, not measured results.</li><li>Secondary research only, and not commissioned by CustomerLabs.</li></ul>
+        <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://customerlabs-competitiveanalysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p></div>
     </section>
 
-    <section class="proj-section" id="results">
-      <p class="proj-section-label">DELIVERABLES</p>
-      <h2 class="proj-section-heading">What the analysis covers</h2>
+    <nav class="case-nav" aria-label="More research">
+      <a href="guvi-analysis.html"><span class="eyebrow">Previous</span><strong>GUVI Strategy</strong></a>
+      <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
+      <a href="product-roadmap.html"><span class="eyebrow">Next</span><strong>Art Pipeline Roadmap <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+    </nav>
+  </main>
 
-      <div class="proj-metrics-big">
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">CDP</div>
-          <div class="proj-metric-big-lbl">Full competitive landscape covering composable, packaged, and warehouse-native CDP approaches</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Matrix</div>
-          <div class="proj-metric-big-lbl">Feature comparison across capability, pricing model, ICP fit, and technical skill required — per competitor</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">ICP</div>
-          <div class="proj-metric-big-lbl">Segment analysis identifying which buyer profiles CustomerLabs wins and where it loses to category leaders</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Strategy</div>
-          <div class="proj-metric-big-lbl">Positioning recommendations with specific narrative angles and segment priorities — not generic best practices</div>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <div class="proj-next">
-    <div>
-      <p class="proj-next-label">NEXT PROJECT</p>
-      <a href="product-roadmap.html" class="proj-next-title">End-to-end product roadmap with prioritisation and milestone tracking</a>
+  <footer class="site-footer case-footer">
+    <div class="footer-glow glow" aria-hidden="true"></div>
+    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
+      <h2><span>Have something</span> <em>in mind?</em></h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg>
+    </a>
+    <div class="footer-bottom">
+      <p>© 2026 Vignesh Mathavan</p>
+      <nav aria-label="Social links">
+        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      </nav>
+      <p class="footer-meta">Chennai, India</p>
     </div>
-    <a href="product-roadmap.html" class="proj-next-arrow" aria-label="Next project">→</a>
-  </div>
-
-  <footer class="proj-footer">
-    <span class="proj-footer-copy">© 2026 Vignesh Mathavan</span>
-    <a href="../index.html#work" class="proj-footer-back">← BACK TO WORK</a>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="project.js"></script>
+  <script src="../site.js"></script>
 </body>
 </html>

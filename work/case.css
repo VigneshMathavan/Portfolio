@@ -329,3 +329,7 @@
 
 .case-logo { filter: grayscale(1) brightness(1.15); }
 .case-logo[src$="apex.svg"], .case-logo[src$="crosslens.svg"], .case-logo[src$="kronos.svg"], .case-logo[src$="kadhaisolai.png"] { filter: brightness(0) invert(1); }
+
+/* Link out to a research piece */
+.case-cta { margin-top: 40px; }
+.case-cta .btn svg { width: 14px; height: 14px; margin-left: 10px; }

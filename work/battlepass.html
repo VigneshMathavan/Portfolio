@@ -1,226 +1,116 @@
-﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en" class="pt-enter">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Battle Pass Feature Analysis — Mathavan</title>
+  <title>Battle Pass Teardown — Vignesh Mathavan</title>
+  <meta name="description" content="A teardown of battle pass design across five games. Its argument: a battle pass is a behavioural system, and it loses players between tiers 20 and 50, when progress stops feeling meaningful." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <script>(function(){ var t=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();</script>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="case.css" />
 </head>
-<body>
+<body class="case-page">
 
-  <div id="pageTransition" aria-hidden="true"></div>
-  <div class="proj-scroll-track" id="projScrollTrack" aria-hidden="true">
-    <div class="proj-scroll-track-fill" id="projScrollFill"></div>
+  <a href="#case" class="skip-link">Skip to case study</a>
+
+  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-tiles"><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div></div>
+    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
   </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vm-mark" viewBox="0 0 32 20">
+      <!-- capital M of Rush Driver Italic, the same outline as the 3D object -->
+      <path fill="currentColor" d="M0 20h8.29l-1.5-3.73 1.47 1.45 2.62-7.23.33 9.51h2.25l7.12-9.24L17.22 20h8.29l-1.5-3.73 1.47 1.45L31.93 0h-8.23l-8.82 10.79 2.25-3.53L15.55 0H6.42l1.51 3.73-1.48-1.45z" />
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
+  </svg>
 
-  <nav id="navbar">
-    <a href="../index.html" class="nav-logo">VM</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <a href="../index.html#contact" class="nav-cta"><span>Let's Connect</span></a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="toggle-icon">◐</span>
-      </button>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#work" data-roll>Work</a>
+      <a href="../index.html#about" data-roll>About</a>
+      <a href="../index.html#approach" data-roll>Approach</a>
+      <a href="../index.html#contact" data-roll>Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
+  </header>
 
-  <!-- ── HERO ── -->
-  <section class="proj-hero">
-    <div class="proj-hero-orb" aria-hidden="true"></div>
-    <div class="proj-hero-bg-num" aria-hidden="true">02</div>
-
-    <div class="proj-hero-topbar">
-      <span class="proj-num">01 / 05</span>
-      <div class="proj-hero-topbar-right">
-        <span class="proj-client-tag">FEATURE ANALYSIS · 2024</span>
-        <span class="proj-badge proj-badge--wip">CASE STUDY</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-body">
-      <h1 class="proj-title">Dissecting battle pass mechanics to find what really drives retention</h1>
-      <div class="proj-hero-tags">
-        <span class="tag">FEATURE ANALYSIS</span>
-        <span class="tag">GAMING</span>
-        <span class="tag">MONETIZATION</span>
-        <span class="tag">RETENTION</span>
-        <span class="tag">USER BEHAVIOUR</span>
-      </div>
-    </div>
-
-    <div class="proj-hero-stats">
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Feature</div>
-        <div class="proj-hero-stat-lbl">Deep-dive<br />teardown</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Multi</div>
-        <div class="proj-hero-stat-lbl">Platform<br />analysis</div>
-      </div>
-      <div class="proj-hero-stat">
-        <div class="proj-hero-stat-val">Interactive</div>
-        <div class="proj-hero-stat-lbl">Live<br />dashboard</div>
-      </div>
-      <a href="https://battlepass-feature-analysis.lovable.app" target="_blank" rel="noopener" class="proj-hero-view-btn" aria-label="View the full analysis">
-        <span class="proj-hero-view-btn-dot"></span>
-        <span class="proj-hero-view-btn-text">VIEW FULL ANALYSIS</span>
-        <span class="proj-hero-view-btn-arrow">↗</span>
-      </a>
-    </div>
-
-    <div class="proj-scroll-cue" aria-hidden="true">
-      <span class="proj-scroll-line"></span>
-      <span class="proj-scroll-text">SCROLL</span>
-    </div>
-  </section>
-
-  <!-- ── BODY ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="overview">
-      <p class="proj-section-label">OVERVIEW</p>
-      <h2 class="proj-section-heading">The battle pass is the most influential monetisation model in gaming</h2>
-      <div class="proj-section-body">
-        <p>Since Fortnite popularised it in 2018, the battle pass has become the dominant monetisation mechanic across gaming — from Valorant and Apex Legends to Call of Duty and beyond. Yet most implementations succeed or fail on the same handful of design decisions.</p>
-        <p>This feature analysis goes beyond surface-level comparisons to understand the psychological and product mechanics that make battle passes generate consistent engagement and revenue — and where they create churn instead.</p>
-      </div>
-      <div class="proj-callout">
-        <p class="proj-callout-label">THE QUESTION</p>
-        <p class="proj-callout-text">"What separates a battle pass that players feel compelled to complete from one that they abandon by week three? The answer is in the design of progress, not the price."</p>
-      </div>
+  <main id="case" tabindex="-1">
+    <section class="case-hero">
+      <div class="case-glow glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-reveal>Research 01 / 05 · Feature analysis · Gaming · 2024</p>
+      <h1 data-reveal><span>Why battle passes lose players</span> <em>mid-season.</em></h1>
+      <p class="case-summary" data-reveal>A teardown of battle pass design across five games. Its argument: a battle pass is a behavioural system, and it loses players between tiers 20 and 50, when progress stops feeling meaningful.</p>
+      <dl class="case-meta" data-reveal><div><dt>Type</dt><dd>Self-initiated feature analysis</dd></div><div><dt>Format</dt><dd>Interactive dashboard</dd></div><div><dt>Evidence</dt><dd>Public game design and published commentary</dd></div><div><dt>Games</dt><dd>Clash Royale, Clash of Clans, Brawl Stars, BGMI, Fortnite</dd></div></dl>
+      <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://battlepass-feature-analysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p>
     </section>
 
-  </div>
-
-  <!-- ── PROCESS ── -->
-  <section class="proj-section proj-section--wide" id="process">
-    <div class="proj-body-inner proj-body">
-      <p class="proj-section-label">PROCESS</p>
-      <h2 class="proj-section-heading">How the analysis was built</h2>
-    </div>
-
-    <div class="proj-hscroll-outer">
-      <div class="proj-hscroll-track">
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">01</span>
-          <p class="proj-step-label">STEP 01</p>
-          <h3 class="proj-step-title">Feature Mapping</h3>
-          <p class="proj-step-body">Systematically catalogued the battle pass features across multiple major gaming titles — tier structures, XP gating, reward distribution, cosmetic vs functional rewards, seasonal cadence, and free-vs-paid track design. Every feature mapped to user behaviour patterns.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">02</span>
-          <p class="proj-step-label">STEP 02</p>
-          <h3 class="proj-step-title">Retention Mechanics Analysis</h3>
-          <p class="proj-step-body">Analysed how each implementation uses variable reward schedules, loss aversion (time-limited passes), social proof (visible cosmetics), and milestone spacing to drive daily active use. Cross-referenced against player sentiment data from community forums and published developer postmortems.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">03</span>
-          <p class="proj-step-label">STEP 03</p>
-          <h3 class="proj-step-title">Monetisation Teardown</h3>
-          <p class="proj-step-body">Evaluated pricing tiers, V-buck/coin top-up incentives, bundle positioning, and the economics of the "battle pass pays for itself" framing used by Fortnite and others. Identified which structural choices correlate with higher completion rates and lower churn.</p>
-        </div>
-
-        <div class="proj-step">
-          <span class="proj-step-bg-num" aria-hidden="true">04</span>
-          <p class="proj-step-label">STEP 04</p>
-          <h3 class="proj-step-title">Recommendations</h3>
-          <p class="proj-step-body">Synthesised findings into an interactive dashboard with PM-ready recommendations: which mechanics to adopt, which to avoid, and how to sequence rewards to maximise completion without creating pay-to-win friction. Full analysis available in the live prototype.</p>
-        </div>
-
-      </div>
-
-      <div class="proj-hscroll-progress" aria-hidden="true">
-        <div class="proj-hscroll-bar"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SOLUTION ── -->
-  <div class="proj-body">
-
-    <section class="proj-section" id="solution">
-      <p class="proj-section-label">WHAT'S INSIDE</p>
-      <div class="proj-cols">
-        <div>
-          <h2 class="proj-section-heading">The interactive analysis dashboard</h2>
-          <div class="proj-section-body">
-            <p><strong style="color:var(--text);">Feature Comparison Matrix</strong> — Side-by-side breakdown of battle pass designs across major gaming titles, covering tier count, XP requirements, cosmetic distribution, and seasonal length.</p>
-            <p><strong style="color:var(--text);">Retention Mechanic Scoring</strong> — Each feature scored against engagement and monetisation impact, showing which mechanics drive completion vs. which create abandonment risk.</p>
-            <p><strong style="color:var(--text);">PM Recommendations</strong> — Actionable design principles for product teams building or iterating on battle pass systems, grounded in the analysis data.</p>
-          </div>
-          <div class="proj-links">
-            <a href="https://battlepass-feature-analysis.lovable.app" target="_blank" rel="noopener" class="proj-link-btn proj-link-btn--primary">EXPLORE THE ANALYSIS ↗</a>
-            <a href="../index.html#contact" class="proj-link-btn proj-link-btn--ghost">DISCUSS THIS WORK ↗</a>
-          </div>
-        </div>
-        <div>
-          <div class="proj-callout" style="margin-top: 0;">
-            <p class="proj-callout-label">SKILLS DEMONSTRATED</p>
-            <p class="proj-callout-text proj-callout-text--muted">Feature teardown · Competitive benchmarking · User behaviour analysis · Monetisation strategy · Retention mechanics · Data-driven recommendations · Interactive prototype delivery</p>
-          </div>
-        </div>
-      </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>01 / The question</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
+        <p class="positioning" data-reveal>What separates a battle pass players feel compelled to finish from one they abandon by week three?</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>02 / The argument</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
+        <ol class="jobs" data-reveal><li>Players react before they evaluate, so clarity sells a pass more than detail does.</li><li>Visibility drives retention more than ownership: a reward nobody else sees carries little weight.</li><li>Early engagement works. Mid-season, XP requirements rise, the gaps between rewards widen, and progress becomes harder to see.</li><li>The progression curve is fixed at the start of a season, so players who are behind, ahead or inactive are all treated the same.</li></ol></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / What is inside</p>
+      <div class="case-body">
+        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
+        <dl class="alts" data-reveal><div><dt>Player behaviour model</dt><dd>The purchase decision broken into four steps: attention, perceived value, how it looks to others, and commitment.</dd></div><div><dt>PM case study</dt><dd>Thesis, the core loop, the failure point at tiers 20 to 50, three root causes, and a proposal with a north-star metric and supporting signals.</dd></div><div><dt>Game analysis</dt><dd>Five games read as behavioural systems, with how each one monetises and where it sits against the others.</dd></div><div><dt>Value engine and metric model</dt><dd>A model of what drives pass value, with levers to move and see the effect.</dd></div><div><dt>Trade-offs and failure modes</dt><dd>What each gain costs, and where battle passes break.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>04 / Where it lands</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
+        <ul class="built built--one" data-reveal><li>Put a perception layer over the progression curve, so pacing responds to how a player is actually progressing.</li><li>Shorten the distance between mid-tier rewards, so effort is rewarded inside the same session.</li><li>Judge the pass on its loop of engage, progress, reward and reinforce, not on the reward list.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>05 / How far to trust it</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
+        <ul class="risks" data-reveal><li>Secondary research only. No player interviews and no access to any studio&#x27;s data.</li><li>The dashboard&#x27;s headline figures (revenue impact, retention lift, adoption) and its decision timings carry no cited source. Read them as illustrative.</li><li>It was not commissioned by any of the studios named.</li></ul>
+        <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://battlepass-feature-analysis.lovable.app" target="_blank" rel="noopener"><span data-roll>Open the analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p></div>
     </section>
 
-    <section class="proj-section" id="results">
-      <p class="proj-section-label">DELIVERABLES</p>
-      <h2 class="proj-section-heading">What's in the case study</h2>
+    <nav class="case-nav" aria-label="More research">
+      <a href="product-roadmap.html"><span class="eyebrow">Previous</span><strong>Art Pipeline Roadmap</strong></a>
+      <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
+      <a href="steam-analysis.html"><span class="eyebrow">Next</span><strong>Steam Positioning <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+    </nav>
+  </main>
 
-      <div class="proj-metrics-big">
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Multi</div>
-          <div class="proj-metric-big-lbl">Gaming platforms analysed across a consistent feature evaluation framework — apples-to-apples comparison</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Feature</div>
-          <div class="proj-metric-big-lbl">Matrix covering tier design, XP gating, reward psychology, pricing, and seasonal mechanics in one view</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">PM</div>
-          <div class="proj-metric-big-lbl">Ready recommendations for product teams designing or iterating on engagement and monetisation systems</div>
-        </div>
-        <div class="proj-metric-row">
-          <div class="proj-metric-big-val">Interactive</div>
-          <div class="proj-metric-big-lbl">Live dashboard — not a static slide deck. Explore the full data and findings directly in the prototype</div>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <div class="proj-next">
-    <div>
-      <p class="proj-next-label">NEXT PROJECT</p>
-      <a href="steam-analysis.html" class="proj-next-title">Mapping Steam's competitive position in the mobile gaming era</a>
+  <footer class="site-footer case-footer">
+    <div class="footer-glow glow" aria-hidden="true"></div>
+    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
+      <h2><span>Have something</span> <em>in mind?</em></h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg>
+    </a>
+    <div class="footer-bottom">
+      <p>© 2026 Vignesh Mathavan</p>
+      <nav aria-label="Social links">
+        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      </nav>
+      <p class="footer-meta">Chennai, India</p>
     </div>
-    <a href="steam-analysis.html" class="proj-next-arrow" aria-label="Next project">→</a>
-  </div>
-
-  <footer class="proj-footer">
-    <span class="proj-footer-copy">© 2026 Vignesh Mathavan</span>
-    <a href="../index.html#work" class="proj-footer-back">← BACK TO WORK</a>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="project.js"></script>
+  <script src="../site.js"></script>
 </body>
 </html>

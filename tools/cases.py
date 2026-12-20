@@ -732,14 +732,7 @@ CASES = [
     },
 ]
 
-# The earlier analyses stay available as a secondary list on the homepage.
-RESEARCH = [
-    ("Battle Pass Teardown",  "Feature analysis · Gaming",     "2024", "work/battlepass.html"),
-    ("Steam Positioning",     "Competitive analysis · Gaming", "2024", "work/steam-analysis.html"),
-    ("GUVI Strategy",         "Competitive strategy · EdTech", "2025", "work/guvi-analysis.html"),
-    ("CustomerLabs CDP",      "Product research · MarTech",    "2024", "work/customerlabs.html"),
-    ("Product Roadmap",       "Roadmapping · Prioritisation",  "2025", "work/product-roadmap.html"),
-]
+# The research pieces live in tools/research.py.
 
 
 # ═══════════════════════════════════════════════════════════════════════

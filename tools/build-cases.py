@@ -15,7 +15,8 @@ import os, re, sys
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cases import CASES, RESEARCH, FLAGSHIP
+from cases import CASES, FLAGSHIP
+from research import PAGES, RESEARCH
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pad = lambda n: str(n).zfill(2)
@@ -65,6 +66,121 @@ def phase_state(s):
     if low.startswith(('still open', 'planned', 'not built', 'buttons')):
         return 'is-open'
     return 'is-design'                        # deferred or left out on purpose
+
+
+def shell(title, desc, body):
+    return f'''<!DOCTYPE html>
+<html lang="en" class="pt-enter">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)} — Vignesh Mathavan</title>
+  <meta name="description" content="{e(desc)}" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case-page">
+
+  <a href="#case" class="skip-link">Skip to case study</a>
+
+  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-tiles">{TILES}</div>
+    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    {SYMBOLS}
+    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#work" data-roll>Work</a>
+      <a href="../index.html#about" data-roll>About</a>
+      <a href="../index.html#approach" data-roll>Approach</a>
+      <a href="../index.html#contact" data-roll>Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
+  </header>
+
+  <main id="case" tabindex="-1">
+{body}  </main>
+
+  <footer class="site-footer case-footer">
+    <div class="footer-glow glow" aria-hidden="true"></div>
+    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
+      <h2><span>Have something</span> <em>in mind?</em></h2>
+      {ARROW}
+    </a>
+    <div class="footer-bottom">
+      <p>© 2026 Vignesh Mathavan</p>
+      <nav aria-label="Social links">
+        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span>{ARROW}</a>
+        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span>{ARROW}</a>
+      </nav>
+      <p class="footer-meta">Chennai, India</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../site.js"></script>
+</body>
+</html>
+'''
+
+
+def research_page(r, i):
+    P = len(PAGES)
+    prev_r, next_r = PAGES[i - 1], PAGES[(i + 1) % P]
+    li = lambda items: ''.join(f'<li>{e(x)}</li>' for x in items)
+    meta = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in r['meta'])
+    label, href = r['link']
+    t1, t2 = r['title']
+    secs = [
+        section(1, 'The question', f"""
+        <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
+        <p class="positioning" data-reveal>{e(r['question'])}</p>"""),
+        section(2, 'The argument', f"""
+        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
+        <ol class="jobs" data-reveal>{li(r['argument'])}</ol>"""),
+        section(3, 'What is inside', f"""
+        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
+        <dl class="alts" data-reveal>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in r['inside'])}</dl>"""),
+        section(4, 'Where it lands', f"""
+        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
+        <ul class="built built--one" data-reveal>{li(r['recommend'])}</ul>"""),
+        section(5, 'How far to trust it', f"""
+        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
+        <ul class="risks" data-reveal>{li(r['limits'])}</ul>
+        <p class="case-cta" data-reveal><a class="btn btn--blue" href="{e(href)}" target="_blank" rel="noopener"><span data-roll>{e(label)}</span>{ARROW}</a></p>"""),
+    ]
+    body = f"""    <section class="case-hero">
+      <div class="case-glow glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-reveal>Research {pad(i + 1)} / {pad(P)} · {e(r['kind'])} · {e(r['year'])}</p>
+      <h1 data-reveal><span>{e(t1)}</span> <em>{e(t2)}</em></h1>
+      <p class="case-summary" data-reveal>{e(r['summary'])}</p>
+      <dl class="case-meta" data-reveal>{meta}</dl>
+      <p class="case-cta" data-reveal><a class="btn btn--blue" href="{e(href)}" target="_blank" rel="noopener"><span data-roll>{e(label)}</span>{ARROW}</a></p>
+    </section>
+{''.join(secs)}
+
+    <nav class="case-nav" aria-label="More research">
+      <a href="{prev_r['slug']}.html"><span class="eyebrow">Previous</span><strong>{e(prev_r['name'])}</strong></a>
+      <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
+      <a href="{next_r['slug']}.html"><span class="eyebrow">Next</span><strong>{e(next_r['name'])} {ARROW}</strong></a>
+    </nav>
+"""
+    return shell(r['name'], r['summary'], body)
 
 
 def page(c, i):
@@ -232,50 +348,7 @@ def page(c, i):
     meta = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['meta'])
     t1, t2 = c['title']
 
-    return f'''<!DOCTYPE html>
-<html lang="en" class="pt-enter">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{e(c['name'])} — Vignesh Mathavan</title>
-  <meta name="description" content="{e(c['summary'])}" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../site.css" />
-  <link rel="stylesheet" href="case.css" />
-</head>
-<body class="case-page">
-
-  <a href="#case" class="skip-link">Skip to case study</a>
-
-  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="page-transition" aria-hidden="true">
-    <div class="transition-tiles">{TILES}</div>
-    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
-  </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    {SYMBOLS}
-    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
-  </svg>
-
-  <header class="site-header">
-    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html#work" data-roll>Work</a>
-      <a href="../index.html#about" data-roll>About</a>
-      <a href="../index.html#approach" data-roll>Approach</a>
-      <a href="../index.html#contact" data-roll>Contact</a>
-    </nav>
-    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
-  </header>
-
-  <main id="case" tabindex="-1">
-    <section class="case-hero">
+    body = f'''    <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
 {logo}
       <p class="eyebrow" data-reveal>Case study {pad(i + 1)} / {pad(N)} · {e(c['kind'])}</p>
@@ -295,31 +368,8 @@ def page(c, i):
       <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
       <a href="{next_c['slug']}.html"><span class="eyebrow">Next</span><strong>{e(next_c['name'])} {ARROW}</strong></a>
     </nav>
-  </main>
-
-  <footer class="site-footer case-footer">
-    <div class="footer-glow glow" aria-hidden="true"></div>
-    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
-      <h2><span>Have something</span> <em>in mind?</em></h2>
-      {ARROW}
-    </a>
-    <div class="footer-bottom">
-      <p>© 2026 Vignesh Mathavan</p>
-      <nav aria-label="Social links">
-        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span>{ARROW}</a>
-        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span>{ARROW}</a>
-      </nav>
-      <p class="footer-meta">Chennai, India</p>
-    </div>
-  </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="../site.js"></script>
-</body>
-</html>
 '''
+    return shell(c['name'], c['summary'], body)
 
 
 def card(c, i):
@@ -377,6 +427,11 @@ def main():
         path = os.path.join(ROOT, 'work', c['slug'] + '.html')
         open(path, 'w', encoding='utf-8', newline='\n').write(page(c, i))
         print('wrote work/%s.html' % c['slug'])
+
+    for i, r in enumerate(PAGES):
+        path = os.path.join(ROOT, 'work', r['slug'] + '.html')
+        open(path, 'w', encoding='utf-8', newline='\n').write(research_page(r, i))
+        print('wrote work/%s.html' % r['slug'])
 
     idx = os.path.join(ROOT, 'index.html')
     s = open(idx, encoding='utf-8').read()
