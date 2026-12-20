@@ -516,7 +516,23 @@ section h2 { font-size: clamp(36px, 3.9vw, 56px); }
   display: block; text-align: center; margin: 24px 0 8px;
   color: var(--white);
 }
-.footer-signature svg { display: block; width: 100%; height: auto; }
+.footer-signature { position: relative; }
+.footer-signature svg {
+  position: relative; display: block; width: 100%; height: auto; overflow: visible;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.38));
+  transition: filter 0.5s ease;
+}
+/* Glass: a frosted layer cut to the letterforms (the mask is built from the
+   SVG path by site.js), under a translucent fill and a bright rim. */
+.footer-signature::before {
+  content: ''; position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.18);
+          backdrop-filter: blur(18px) saturate(180%) brightness(1.18);
+  background: linear-gradient(120deg, rgba(255,255,255,0.10), rgba(23,193,254,0.08) 55%, rgba(255,255,255,0.03));
+  -webkit-mask: var(--sig-mask, none) center / 100% 100% no-repeat;
+          mask: var(--sig-mask, none) center / 100% 100% no-repeat;
+}
+.footer-signature:hover svg { filter: drop-shadow(0 22px 40px rgba(23, 193, 254, 0.35)); }
 /* hide the dock once the footer's bottom row is on screen; it sat on top of it */
 .dock { transition: opacity 0.35s ease, visibility 0.35s; }
 .dock.is-hidden { opacity: 0; visibility: hidden; }

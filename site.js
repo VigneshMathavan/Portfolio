@@ -23,6 +23,15 @@
     } catch (e) { /* no grain is an acceptable failure */ }
   })();
 
+  /* ── Footer signature: build the glass layer's mask from its own outline ── */
+  (function signatureMask() {
+    const path = document.getElementById('sigPath');
+    if (!path) return;
+    const vb = path.ownerSVGElement.getAttribute('viewBox');
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}' preserveAspectRatio='none'><path d='${path.getAttribute('d')}'/></svg>`;
+    root.style.setProperty('--sig-mask', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  })();
+
   /* ── Roll text: split a label into letters that roll up on hover ── */
   document.querySelectorAll('[data-roll]').forEach(el => {
     const text = el.textContent.trim();
