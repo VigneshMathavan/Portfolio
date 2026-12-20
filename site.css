@@ -780,3 +780,39 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
   .expertise-copy { font-size: 17px; }
   .project-tags li { font-size: 11px; padding: 5px 9px; }
 }
+
+/* ═════════════════════════════════════════════════════════════
+   SELECTED WORK — an even grid
+   One featured project across the full width, then three rows of two
+   equal tiles. Same panel shape, same gaps, numbered captions. Replaces
+   the staggered layout where every card had a different size and offset.
+═════════════════════════════════════════════════════════════ */
+.projects { counter-reset: proj; }
+.work-row .project-card { counter-increment: proj; }
+
+.work-row .project-caption { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.work-row .project-caption h3::before {
+  content: counter(proj, decimal-leading-zero);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--cyan);
+  margin-right: 6px; align-self: center;
+}
+
+[data-format="feature"] .project-image { aspect-ratio: 2 / 1; }
+[data-format="tile"]    .project-image { aspect-ratio: 4 / 3; }
+
+/* artwork: scaled to fill most of the panel, anchored high, fading off the bottom */
+[data-format="feature"] .project-image::before,
+[data-format="tile"]    .project-image::before {
+  background-position: center 8%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
+          mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
+}
+[data-format="feature"] .project-image::before { background-size: auto 162%; }
+[data-format="tile"]    .project-image::before { background-size: auto 128%; }
+
+@media (min-width: 801px) {
+  .work-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .work-row--feature { grid-template-columns: minmax(0, 1fr); }
+  .work-row + .work-row { margin-top: 72px; }
+  .work-row .project-card { grid-column: auto; margin-top: 0; }
+}

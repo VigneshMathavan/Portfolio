@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────
    interactive.js — everything that responds to the visitor
    Cursor, magnetic controls, pointer-reactive glow and 3D letter,
-   headline assembly, work-grid parallax, live status, command palette,
+   headline assembly, live status, command palette,
    optional sound, and one easter egg.
    Loaded after site.js. Every motion feature steps aside for touch
    devices and for prefers-reduced-motion.
@@ -112,21 +112,6 @@
           gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: true });
         });
       });
-  }
-
-  /* ── Work grid: the two columns of a pair drift at different speeds ── */
-  if (hasGsap && typeof ScrollTrigger !== 'undefined' && !reduceMotion) {
-    ScrollTrigger.matchMedia({
-      '(min-width: 801px)': () => {
-        $$('[data-layout^="pair"]').forEach(row => {
-          const cards = $$('.project-card', row);
-          if (cards.length < 2) return;
-          const st = { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.9 };
-          gsap.fromTo(cards[0], { y: -24 }, { y: 24,  ease: 'none', scrollTrigger: st });
-          gsap.fromTo(cards[1], { y: 56 },  { y: -56, ease: 'none', scrollTrigger: st });
-        });
-      },
-    });
   }
 
   /* ── Custom cursor ── */
