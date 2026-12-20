@@ -344,3 +344,10 @@
 .metrics--data tr.is-total th, .metrics--data tr.is-total td { color: var(--cyan); font-weight: 500; border-top-color: var(--cyan); }
 .case-body > * + .metrics-wrap, .case-body > * + .decisions, .case-body > * + .alts,
 .case-body > * + .jobs, .case-body > * + .built, .case-body > * + .case-after { margin-top: 28px; }
+
+/* Phones: two- and three-column tables wrap instead of scrolling sideways */
+@media (max-width: 700px) {
+  .metrics:not(.metrics--data) { min-width: 0; }
+  .metrics:not(.metrics--data) th, .metrics:not(.metrics--data) td { font-size: 14px; padding: 14px 12px 14px 0; }
+  .metrics:not(.metrics--data) tbody th { width: 36%; }
+}

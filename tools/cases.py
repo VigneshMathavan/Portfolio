@@ -75,7 +75,7 @@ CASES = [
             "Owner and staff roles, two-step login, an audit log, and daily backups.",
         ],
         "decisions": [
-            ("No payment gateway", "Every gateway payment carries a fee and the studio is paid mostly in cash and personal UPI. A UPI QR plus owner confirmation is free, and the owner's bank check is the control."),
+            ("No payment gateway", "Every gateway payment carries a fee and the studio is paid mostly in cash and personal UPI. A UPI QR plus owner confirmation is free, and the owner's bank check is the control. Reopened in Dec 2026, when clients' payment apps began warning them about the link."),
             ("A customer's screenshot is never proof", "Money is marked paid only after the owner checks the bank or UPI app. The flow is built around that check instead of trying to skip it."),
             ("A web app, not a desktop installer", "Nothing to install or update on the studio's machines, and the owner can open it on a phone during a shoot."),
             ("No offline copy of client data", "Client data saved on a PC is the easiest thing to steal. It was dropped from the first version."),
@@ -1261,3 +1261,18 @@ ORDER = ["crosslens", "zoro", "quantedge",
          "kadhaisolai-studio", "kadhaisolai-live", "kronos-command"]
 CASES.sort(key=lambda c: ORDER.index(c["slug"]))
 FLAGSHIP = 3
+
+# The one metric each product is judged on. Shown above its metrics table.
+NORTH_STAR = {
+    "crosslens": "Share of the studio's bookings that run through the dashboard from enquiry to final payment.",
+    "zoro": "Share of sessions timed and billed through the system, with none on paper.",
+    "quantedge": "Profit after costs on a period the rules were not fitted to. Win rate is deliberately not the measure.",
+    "apex-control": "Monthly client reports sent on time, each with nothing filled in by hand.",
+    "redmoon-tools": "Finished videos published with no per-use fee paid.",
+    "eskay": "Time from a tender arriving to a quotation going out, with no wrong strength quoted.",
+    "kadhaisolai-studio": "Sessions that end with a verified file on disk, filed against the right chapter.",
+    "kadhaisolai-live": "Hours live in a week with no one touching it.",
+    "kronos-command": "Time from opening the app to working in the right client's pipeline.",
+}
+for _c in CASES:
+    _c["northstar"] = NORTH_STAR[_c["slug"]]

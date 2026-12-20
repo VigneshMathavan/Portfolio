@@ -283,6 +283,7 @@ def page(c, i):
     targets = ''.join(f'<tr><th scope="row">{e(m)}</th><td>{e(g)}</td></tr>' for m, g, _ in c['metrics'])
     add('Success metrics', f"""
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
+        <p class="case-note" data-reveal><b>North star.</b> {e(c['northstar'])}</p>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
