@@ -216,11 +216,18 @@ def page(c, i):
         logo = f'      <img class="case-logo" data-reveal src="../assets/logos/{c["logo"][0]}" alt="{e(c["logo"][1])} logo" />'
     shots = ''
     if c['shots']:
-        figs_html = ''.join(
-            f'<figure data-reveal class="{"is-tall" if sh > sw * 0.9 else ""}"><img src="../assets/shots/{f}" width="{sw}" height="{sh}" loading="lazy" alt="{e(cap)}" /><figcaption>{e(cap)}</figcaption></figure>'
-            for f, sw, sh, cap in c['shots'])
+        def fig(k, f, sw, sh, cap):
+            what, _, note = cap.partition('. ')            # first sentence names the screen
+            cls = ('is-tall ' if sh > sw * 0.9 else '') + ('is-offset' if k % 2 else '')
+            return (f'<figure data-reveal class="{cls.strip()}">'
+                    f'<div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>{e(c["name"])}</span><b>{pad(k + 1)} / {pad(len(c["shots"]))}</b></div>'
+                    f'<img src="../assets/shots/{f}" width="{sw}" height="{sh}" loading="lazy" alt="{e(cap)}" /></div>'
+                    f'<figcaption><strong>{e(what.rstrip("."))}.</strong> {e(note)}</figcaption></figure>')
+        figs_html = ''.join(fig(k, *sh) for k, sh in enumerate(c['shots']))
         shots = f"""
-    <section class="case-shots" aria-label="Product images">{figs_html}</section>"""
+    <section class="case-shots" data-count="{len(c['shots'])}" aria-label="Product images">
+      <p class="eyebrow" data-reveal>The product</p>{figs_html}
+    </section>"""
 
     meta = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['meta'])
     t1, t2 = c['title']
@@ -317,10 +324,11 @@ def page(c, i):
 
 def card(c, i):
     big, small = c['poster']
+    pshot = f'<img class="poster-shot" src="assets/shots/{c["shots"][0][0]}" alt="" loading="lazy" />' if c['shots'] else ''
     plogo = f'<img class="poster-logo" src="assets/logos/{c["logo"][0]}" alt="" loading="lazy" />' if c['logo'] else ''
     return f'''        <a class="project-card" href="work/{c['slug']}.html" data-format="tile">
-          <div class="project-image poster-panel" data-reveal data-interactive>
-            {plogo}<div class="poster"><b>{e(big)}</b><span>{e(small)}</span></div>
+          <div class="project-image poster-panel{" has-shot" if c["shots"] else ""}" data-reveal data-interactive>
+            {pshot}{plogo}<div class="poster"><b>{e(big)}</b><span>{e(small)}</span></div>
             <ul class="project-tags">{''.join(f'<li>{e(t.strip())}</li>' for t in c['kind'].split('·'))}</ul>
             <span class="image-action" aria-hidden="true"><span class="image-action-arrow">{ARROW}</span><span class="image-action-label">View</span></span>
           </div>
