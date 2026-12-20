@@ -62,6 +62,28 @@
           out.textContent = 'updated ' + when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
+        // daily takings chart, one bar per day the shop was open
+        const daily = data.products && data.products.zoro && data.products.zoro.daily;
+        const chart = document.getElementById('statsChart'), bars = document.getElementById('statsBars');
+        if (chart && bars && Array.isArray(daily) && daily.length > 1) {
+          const max = Math.max(...daily.map(d => d[2]));
+          const day = iso => new Date(iso + 'T00:00:00');
+          const short = iso => day(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          bars.innerHTML = daily.map((d, i) => {
+            const wk = [0, 6].includes(day(d[0]).getDay());
+            return `<i class="${wk ? 'is-weekend' : ''}" style="--h:${(d[2] / max * 100).toFixed(1)}%;--i:${i}" ` +
+                   `title="${short(d[0])}: ${fmt(d[2], 'inr')}, ${d[1]} sessions"></i>`;
+          }).join('');
+          const peak = daily.reduce((a, b) => (b[2] > a[2] ? b : a));
+          document.getElementById('statsChartRange').textContent = `${short(daily[0][0])} to ${short(daily[daily.length - 1][0])} ${day(daily[0][0]).getFullYear()}`;
+          document.getElementById('statsChartPeak').textContent = `Best day: ${short(peak[0])}, ${fmt(peak[2], 'inr')} from ${peak[1]} sessions`;
+          chart.hidden = false;
+          if ('IntersectionObserver' in window) {
+            const co = new IntersectionObserver(es => { if (es[0].isIntersecting) { chart.classList.add('is-drawn'); co.disconnect(); } }, { threshold: 0.35 });
+            co.observe(chart);
+          } else chart.classList.add('is-drawn');
+        }
+
         if (reduceMotion || typeof gsap === 'undefined' || !('IntersectionObserver' in window)) return;
         const nums = [...grid.querySelectorAll('strong')];
         nums.forEach(el => { el.textContent = fmt(0, el.dataset.f); });
@@ -283,10 +305,12 @@
     return tl;
   }
 
-  let heroTl = buildHero();
+  // only the homepage has the hero; case-study pages share this file
+  const hasHero = !!document.querySelector('.hero');
+  let heroTl = hasHero ? buildHero() : null;
   let wasMobile = isMobile();
   window.addEventListener('resize', () => {
-    if (isMobile() === wasMobile) return;
+    if (!hasHero || isMobile() === wasMobile) return;
     wasMobile = isMobile();
     if (heroTl) { heroTl.scrollTrigger && heroTl.scrollTrigger.kill(); heroTl.kill(); }
     gsap.set(['.hero-copy', '.hero-clients', '.home-glow', '.story-light', '.hero-object'], { clearProps: 'all' });

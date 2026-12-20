@@ -1,0 +1,806 @@
+# -*- coding: utf-8 -*-
+"""
+cases.py — the content of every case study, in one place.
+
+Each entry follows the same product-management structure (problem framing,
+jobs to be done, positioning, solution, decisions, scope, success metrics,
+risks, lessons). The structure borrows the formats in Dean Peters'
+Product-Manager-Skills (problem-statement, jobs-to-be-done,
+positioning-statement, prd-development); the content is this portfolio's own.
+
+Rule for editing: every figure and every "built" claim must trace to the
+product's own docs, data or release record. Where something has not been
+measured, the page says so.
+
+Run  python tools/build-cases.py  after editing.
+"""
+
+CASES = [
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "crosslens",
+        "name": "Crosslens Studio Dashboard",
+        "title": ("One place for every client,", "date and rupee."),
+        "kind": "Client product · Payments",
+        "year": "2026",
+        "poster": ("₹2.9L", "booked in the first 3 days"),
+        "summary": "A private dashboard for a wedding photography studio that replaced a spreadsheet, a calendar, a personal payment QR and a WhatsApp inbox with one booking-to-payment flow.",
+        "meta": [
+            ("Role", "Product lead: discovery, spec, build, launch"),
+            ("For", "Crosslens Studio, Thoothukudi"),
+            ("Timeline", "Planning from 7 Nov 2026; version 1.0.0 in mid-November 2026"),
+            ("Status", "Live and in daily use"),
+            ("Built with", "Web app on Cloudflare, SQLite, UPI"),
+        ],
+        "figures": [
+            ("₹2.9L", "booked through the flow in the first 3 days after launch"),
+            ("100%", "uptime across 432 monitoring checks since 23 Nov 2026"),
+            ("386 ms", "average response time over those checks"),
+        ],
+        "problem": {
+            "iam": "The owner of a wedding photography studio, taking enquiries, scheduling shoots and collecting advances myself.",
+            "trying": "Keep every client, shoot date and rupee owed in one place, so I can say yes to a booking with confidence.",
+            "but": [
+                "Clients, bookings and money owed sit in a Google Sheet; shoot dates in Google Calendar.",
+                "Payments arrive by cash and a personal UPI QR, with nothing tying a payment to a booking.",
+                "Enquiries and updates live in WhatsApp, separate from all of it.",
+            ],
+            "because": "The studio grew on four free tools that were never connected, so the same booking has to be kept in step by hand in four places.",
+            "evidence": "From the planning sessions with the owner in November 2026, which listed the four tools and what each one held.",
+        },
+        "jobs": [
+            "See whether a date is already taken before confirming a shoot.",
+            "Know, per client, what has been paid and what is still owed.",
+            "Be certain a payment really arrived before marking it paid.",
+            "Send a quotation or invoice without retyping the booking.",
+            "Let a client choose their photos without sharing a public folder.",
+        ],
+        "positioning": {
+            "for": "a studio owner who runs bookings and payments personally",
+            "need": "to stop reconciling a spreadsheet, a calendar and a UPI app by hand",
+            "category": "a private studio management dashboard",
+            "benefit": "keeps each booking, its dates and its payments together, and only marks money as received once the owner has checked the bank",
+            "unlike": "a payment gateway or an off-the-shelf CRM",
+            "differ": "it costs nothing per transaction and matches the way the studio is actually paid: cash and personal UPI",
+        },
+        "built": [
+            "Clients, enquiries from the public website, and events that move from enquiry to delivered.",
+            "UPI pay links with an in-app QR that carries the exact amount and a booking reference.",
+            "A 10/90 advance split, with the two parts going to separate accounts.",
+            "Payment claims that stay pending until the owner confirms them against the bank app.",
+            "Quotations and invoices as PDFs, generated from the booking.",
+            "Client galleries on unguessable links, where family members pick their photos.",
+            "Footage upload links for crew and freelancers.",
+            "Owner and staff roles, two-step login, an audit log, and daily backups.",
+        ],
+        "decisions": [
+            ("No payment gateway", "Every gateway payment carries a fee and the studio is paid mostly in cash and personal UPI. A UPI QR plus owner confirmation is free and just as safe."),
+            ("A customer's screenshot is never proof", "Money is marked paid only after the owner checks the bank or UPI app. The flow is built around that check instead of trying to skip it."),
+            ("A web app, not a desktop installer", "Nothing to install or update on the studio's machines, and the owner can open it on a phone during a shoot."),
+            ("No offline copy of client data", "Client data saved on a PC is the easiest thing to steal. It was dropped from the first version."),
+            ("WhatsApp links, not a WhatsApp bot", "Click-to-send links are free and the owner still presses Send. The Cloud API charges per message and needs a business number."),
+            ("Security before features", "Two-step login, roles, an audit log and daily backups came first in the plan, ahead of any feature that would hold client data."),
+        ],
+        "out": [
+            "Automatic payment verification through a gateway.",
+            "Automated WhatsApp reminders.",
+            "Offline mode.",
+        ],
+        "metrics": [
+            ("Money moving through the flow", "The owner uses it for real bookings, not a parallel sheet", "₹2.9L booked in the first 3 days"),
+            ("Availability", "No booking lost to downtime", "100% of 432 checks, 386 ms average"),
+            ("Double-booked dates", "Zero", "Not measured yet"),
+            ("Payments marked paid without a bank check", "Zero, by design", "Enforced by the flow; not separately counted"),
+        ],
+        "after": "A studio guide and handover pack went out before the dashboard, so the team had written instructions on day one. The studio now gets a monthly report.",
+        "risks": [
+            "Every payment waits on one person. If volume grows, owner confirmation becomes the bottleneck and a gateway is worth its fee.",
+            "The ₹2.9L figure covers three days. A longer window is needed before calling adoption settled.",
+        ],
+        "learned": [
+            "The cheapest reliable check was a person. Designing around the owner's bank check beat automating it away.",
+            "Cutting scope by cost per transaction, not by effort, kept the first version free to run.",
+        ],
+        "sources": "Planning notes, the release record, monitoring data and the product's own schema.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "zoro",
+        "name": "Zoro Gaming",
+        "title": ("A counter system that times,", "bills and books."),
+        "kind": "Client product · Operations",
+        "year": "2026",
+        "poster": ("223", "sessions timed and billed"),
+        "summary": "A command centre for a gaming lounge that replaced hand-timed sessions: it starts, times and bills every station, and takes bookings from customers' phones.",
+        "meta": [
+            ("Role", "Product lead: discovery, spec, build, launch"),
+            ("For", "Zoro Gaming Multiverse"),
+            ("Timeline", "Started 14 Nov 2026; in use from 15 Nov 2026"),
+            ("Status", "Live and used every day"),
+            ("Built with", "React, Electron, TypeScript, Cloudflare"),
+        ],
+        "figures": [
+            ("223", "sessions timed and billed, 15 Nov to 7 Dec 2026"),
+            ("₹73,040", "billed through the system in those 23 days"),
+            ("₹328", "average bill per session"),
+            ("78 min", "average time booked per session"),
+        ],
+        "problem": {
+            "iam": "The person behind the counter of a gaming lounge with several consoles running at once.",
+            "trying": "Start each session, know when it ends, and charge the right amount without arguing about the clock.",
+            "but": [
+                "Sessions were timed by hand.",
+                "Snacks, extra players and extensions had to be added up at the end.",
+                "Customers had no way to book a slot before turning up.",
+            ],
+            "because": "Timing, billing and bookings were separate manual steps, so the bill depended on someone remembering when a session started.",
+            "evidence": "From watching the counter run before launch and from the owner's own description of the hand-timed process.",
+        },
+        "jobs": [
+            "Start a session on a station and see at a glance when each one ends.",
+            "Produce one bill for time, players and snacks.",
+            "See the day's takings without counting a drawer.",
+            "Let regulars book a console or the theatre room from their phone.",
+        ],
+        "positioning": {
+            "for": "a gaming lounge owner running four PS5 consoles and a racing sim from one counter",
+            "need": "to stop timing sessions by hand",
+            "category": "a counter system for station timing, billing and bookings",
+            "benefit": "starts, times and bills every station from one screen",
+            "unlike": "a stopwatch and a notebook",
+            "differ": "the bill is worked out from the session itself, and the same system takes bookings from customers' phones",
+        },
+        "built": [
+            "A command centre on the shop PC that starts, times and bills each station.",
+            "Billing for time, number of players, snacks and drinks, discounts and advances, paid by cash or UPI.",
+            "Daily takings and an expenses record.",
+            "A customer app, installed from the browser, to book game time or the theatre room and add snacks.",
+            "The app shows the shop as open only while the counter system has checked in within the last two minutes; out-of-hours bookings wait for the owner to accept.",
+        ],
+        "decisions": [
+            ("Pay at the counter", "Bookings are taken online but paid in person. It keeps the lounge's existing cash and UPI habits and avoids refunds for no-shows."),
+            ("An installable web app, not an app-store app", "Customers install it from the browser in one tap, with no store listing to maintain."),
+            ("Bookings wait for the owner when the shop is closed", "A booking should never be confirmed by a system the owner is not watching."),
+            ("Its own cloud account", "The lounge's data is kept entirely separate from other clients'."),
+            ("Fix on day one, same day", "Two problems found on the first day of real use were fixed and shipped that day."),
+        ],
+        "out": [
+            "Online payment.",
+            "Loyalty points or memberships.",
+            "Multi-branch support.",
+        ],
+        "metrics": [
+            ("Daily use", "Used on every trading day", "23 of 23 days from 15 Nov to 7 Dec 2026"),
+            ("Sessions billed through the system", "All sessions, none on paper", "223 sessions, ₹73,040"),
+            ("Payment mix", "Tracked, no target", "69% cash, 31% UPI (154 and 69 sessions)"),
+            ("Busiest day handled", "No fallback to hand timing", "28 Nov 2026: 22 sessions, ₹9,400"),
+            ("Bookings from the customer app", "Share of sessions booked ahead", "Not measured yet"),
+        ],
+        "after": "Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.",
+        "risks": [
+            "The figures come from a data export dated 8 Dec 2026, not a live feed.",
+            "Whether the customer app changes how busy the quiet weekdays are is still unknown.",
+        ],
+        "learned": [
+            "Weekends carry the week: the four busiest days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.",
+            "Shipping fixes the same day bought more trust than any feature.",
+        ],
+        "sources": "The system's own session and daily-takings export, dated 8 Dec 2026, and the product's documentation.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "quantedge",
+        "name": "QuantEdge",
+        "title": ("A trading co-pilot,", "measured honestly."),
+        "kind": "MBA capstone · Fintech",
+        "year": "2026",
+        "poster": ("53%", "the true win rate, not 74%"),
+        "summary": "A decision-support desk for NIFTY and SENSEX options buyers. It never places an order. The main result was finding that its own headline numbers were wrong, and rebuilding it around exits.",
+        "meta": [
+            ("Role", "Sole builder and product owner"),
+            ("For", "MBA capstone; my own trading"),
+            ("Timeline", "May 2026 to present; version 2 from Nov 2026"),
+            ("Status", "In use; no setup yet proven"),
+            ("Built with", "Node, Python, Electron, market data API"),
+        ],
+        "figures": [
+            ("53%", "true win rate, once 205K “no trade” results were no longer counted as wins"),
+            ("74%", "what the first version reported"),
+            ("487", "trades in the two-year replay of version 2, 44.1% winners"),
+        ],
+        "problem": {
+            "iam": "A retail trader buying index options with a small account.",
+            "trying": "Know when to hold, when to book profit and when to get out.",
+            "but": [
+                "My own real-money trades showed the losses came from late exits, not from entries.",
+                "Tools and vendor pages advertise high win rates that do not survive costs.",
+                "A signal with no exit plan leaves the hardest decision to the moment it is made.",
+            ],
+            "because": "Most retail tooling is built to find entries, and is judged on win rate instead of rupees after costs.",
+            "evidence": "My own trade history, then tests on two years of stored market data.",
+        },
+        "jobs": [
+            "Tell me what the market is doing right now, in one screen.",
+            "Give me an instruction with a stop and a target, not just a direction.",
+            "Show me, on past days, whether following it would have made money after costs.",
+        ],
+        "positioning": {
+            "for": "a retail options buyer with a small account",
+            "need": "an honest read on when to exit",
+            "category": "a decision-support desk",
+            "benefit": "states the trade, the stop and the target, and shows what the same rules did over two years",
+            "unlike": "signal services that sell a win rate",
+            "differ": "it never places an order, and it reports its own failures alongside its results",
+        },
+        "built": [
+            "A live desk: index prices polled every second, option chain, a signal ticket with strike, lots, stop and target.",
+            "A replay room that plays any stored day through the same logic as the live desk.",
+            "A ledger that replays the rules over two years of data, trade by trade.",
+            "A practice mode on a copy of the account, clearly labelled, that never touches the real one.",
+        ],
+        "decisions": [
+            ("It never places an order", "The app states the instruction; the trader decides and places it. That keeps the risk, and the accountability, with a person."),
+            ("Judge in rupees after costs, not win rate", "Random entries with a 3% target and a 30% stop won 78% of the time and still lost ₹95 a trade. Win rate comes from the shape of the exit."),
+            ("Rebuild around exits", "With an even exit, every strategy tested won 42 to 51% of the time against 45% for random entries. No direction edge was found, so version 2 focuses on exits."),
+            ("One code path for live and replay", "A result is only worth trusting if the replay runs exactly what the live desk runs."),
+            ("Write down what failed", "A lessons file takes one line per finding, and only when it has been measured."),
+        ],
+        "out": [
+            "Automatic order placement.",
+            "Stocks, futures or option selling.",
+            "Any claim of a guaranteed win rate.",
+        ],
+        "metrics": [
+            ("Honest win rate", "Counted only on trades actually taken", "53%, corrected from a reported 74%"),
+            ("Profit after costs", "Positive over an out-of-sample period", "Not proven: none of nine fitted exits held on the next six months"),
+            ("Setups passing all six pass/fail checks", "At least one", "None so far"),
+            ("Worst losing run at one lot", "Smaller than the account", "₹25,000 to ₹43,000 against a ₹10,000 account"),
+        ],
+        "after": "Version 2's two-year replay shows 487 trades with 44.1% winners. That is a backtest on stored data, not a live result, and the page treats it that way.",
+        "risks": [
+            "Backtested growth is not evidence of future profit. No setup has enough trades to be called proven.",
+            "A candle built from one price a second can miss a high or low that lasted less than a second.",
+        ],
+        "learned": [
+            "The most valuable release was the one that proved the earlier numbers wrong.",
+            "A metric that can be gamed by its own definition, like win rate, should not be the headline.",
+        ],
+        "sources": "The project's documentation, its lessons file, and the capstone record.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "kadhaisolai-studio",
+        "name": "KadhaiSolai Recording Studio",
+        "title": ("Narration sessions", "that never lose a take."),
+        "kind": "Internal product · Audio",
+        "year": "2026",
+        "poster": ("Phase 1", "authors, books, sessions, backups"),
+        "summary": "A Windows desktop app that manages audiobook narration and drives Audacity: it tracks authors, books, sessions and chapter markers, and only says “Saved” after checking the file on disk.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "KadhaiSolai, a Tamil audiobook channel"),
+            ("Timeline", "From 27 Oct 2026"),
+            ("Status", "Phase 1 built; live-Audacity check still open"),
+            ("Built with", "React, Electron, TypeScript, SQLite"),
+        ],
+        "figures": [],
+        "problem": {
+            "iam": "A narrator recording long Tamil audiobooks, chapter by chapter, over many sessions.",
+            "trying": "Record a session and know exactly which book, chapter and take it belongs to.",
+            "but": [
+                "Audacity records well but knows nothing about authors, books or sessions.",
+                "Files and project folders have to be named and organised by hand.",
+                "If the recorder closes mid-session, nothing says what was lost.",
+            ],
+            "because": "The recording tool and the record-keeping are separate, so the link between a take and its chapter exists only in someone's head.",
+            "evidence": "From running the channel's own recording process. Not yet validated with narrators outside it.",
+        },
+        "jobs": [
+            "Start recording the right book without hunting for the project file.",
+            "Mark chapters as I go.",
+            "Trust that a finished session is actually on disk.",
+            "Pick up cleanly after a crash.",
+        ],
+        "positioning": {
+            "for": "an audiobook narrator working in long sessions",
+            "need": "every take filed against its book and chapter",
+            "category": "a narration manager that controls Audacity",
+            "benefit": "keeps authors, books, sessions and markers in one library and organises the files",
+            "unlike": "recording in Audacity alone",
+            "differ": "it confirms the save by checking the file on disk, and flags any session that ended unexpectedly",
+        },
+        "built": [
+            "Authors and books, recorder controls, sessions and chapter markers.",
+            "Start, pause, resume and stop, sent to Audacity as a fixed list of allowed commands.",
+            "“Saved” shown only after the project file is found on disk, non-empty and freshly modified.",
+            "Interrupted sessions flagged on the next launch; history is never rewritten.",
+            "Backups with an integrity check.",
+        ],
+        "decisions": [
+            ("Audacity still records the audio", "Replacing a trusted recorder was not the problem. The gap was everything around it."),
+            ("Only allow-listed commands", "The interface never sends raw command text to Audacity, so a bug cannot issue an arbitrary command."),
+            ("Verify, then say “Saved”", "A save message that can be wrong is worse than none."),
+            ("Marker times shown as approximate", "They come from the app's clock, not Audacity's, so the interface marks them with a tilde instead of implying precision."),
+            ("Local-first", "Recordings stay on the narrator's machine; nothing is uploaded."),
+        ],
+        "out": [
+            "Editing and export workflow, QC reports and revisions (phase 2).",
+            "Payments, calendar and analytics (phase 3).",
+        ],
+        "metrics": [
+            ("Sessions lost to an unflagged crash", "Zero", "Not measured yet"),
+            ("Takes filed against the right chapter", "All", "Not measured yet"),
+            ("Phase 0: each command confirmed on the installed Audacity", "Complete before a real book", "Still open"),
+        ],
+        "after": "",
+        "risks": [
+            "It has not yet been checked against a live Audacity. Until that is done it should not be relied on for a real book.",
+        ],
+        "learned": [
+            "Stating plainly what has not been verified is part of the product, not an apology for it.",
+        ],
+        "sources": "The product's own documentation, including its stated status.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "eskay",
+        "name": "Eskay Therapeutics",
+        "title": ("From a government tender", "to a quotation."),
+        "kind": "Client product · Inventory",
+        "year": "2026",
+        "poster": ("7 steps", "tender in, quotation out"),
+        "summary": "Inventory management for a pharmaceutical distributor in Ghana. Upload a tender in almost any format and get a quotation of what can be supplied from current stock, with unavailable items highlighted.",
+        "meta": [
+            ("Role", "Product lead: spec and build"),
+            ("For", "A pharmaceutical distributor in Ghana"),
+            ("Timeline", "From 12 Nov 2026"),
+            ("Status", "Built and packaged for installation"),
+            ("Built with", "Python, React, TypeScript, SQLite, offline OCR"),
+        ],
+        "figures": [],
+        "problem": {
+            "iam": "A sales or tender officer at a pharmaceutical distributor that answers government tenders.",
+            "trying": "Answer a tender quickly with a quotation I can stand behind.",
+            "but": [
+                "Tenders arrive as PDFs, scans, photos, Word files and spreadsheets.",
+                "Each line has to be matched to a medicine by name, strength and dosage form.",
+                "Stock must also clear the tender's shelf-life rule, batch by batch.",
+            ],
+            "because": "Matching tender lines to stock and checking expiry is done by hand, so a quotation is slow and a wrong strength is an easy mistake.",
+            "evidence": "From the client's description of the tender process. Time saved per tender has not been measured.",
+        },
+        "jobs": [
+            "Turn a tender document into a list of lines I can check.",
+            "See which lines can be supplied in full, in part, or not at all.",
+            "Quote from the batches that expire first but still meet the shelf-life rule.",
+            "Hand over a quotation as a PDF or spreadsheet.",
+        ],
+        "positioning": {
+            "for": "a pharmaceutical distributor answering government tenders",
+            "need": "a quotation built from real stock, not from memory",
+            "category": "an inventory and tender quotation system",
+            "benefit": "reads the tender, matches each line to the catalogue and allocates stock by expiry",
+            "unlike": "a spreadsheet",
+            "differ": "it never matches a different strength automatically, and it runs on one office PC with no internet",
+        },
+        "built": [
+            "Upload of PDF, scanned PDF, photo, Word, Excel or CSV; scans go through offline OCR.",
+            "Parsing that finds the item table, quantities and, where possible, the reference, closing date and shelf-life rule.",
+            "Matching scored on name, strength and dosage form, with every match confirmed by a person.",
+            "Corrections remembered for the next tender.",
+            "Stock allocated earliest-expiry-first, skipping batches that fail the shelf-life rule.",
+            "Lines marked available, partly available or not available; download as PDF or Excel.",
+            "A vehicle cost module: fuel, servicing, parts, trips, drivers, incidents and reminders.",
+        ],
+        "decisions": [
+            ("A person confirms every match", "A wrong medicine in a tender quotation is not an acceptable error, so automation proposes and a person decides."),
+            ("Never auto-match a different strength", "The most dangerous near-miss is the same drug at another strength."),
+            ("Stock is a ledger", "Every change writes a row that is never edited or deleted, so any quantity can be traced."),
+            ("Quotations are snapshots", "Details and prices are copied onto the quotation, so an issued document does not change when the catalogue does."),
+            ("Runs on one PC, offline", "No paid services and no dependence on the office's internet connection."),
+        ],
+        "out": [
+            "Proforma and tax invoices: the buttons are present but locked until their templates are added.",
+            "Cloud hosting or multi-site sync.",
+        ],
+        "metrics": [
+            ("Time from tender to quotation", "Shorter than the manual process", "Not measured yet"),
+            ("Lines matched without correction", "Rising as corrections are remembered", "Not measured yet"),
+            ("Quotations issued with a wrong strength", "Zero", "Prevented by design; not yet counted in use"),
+        ],
+        "after": "",
+        "risks": [
+            "No usage data yet. Whether it has replaced the manual process is unverified.",
+            "OCR on poor scans will need a person to correct more lines.",
+        ],
+        "learned": [
+            "In a regulated domain, the right role for automation is to propose, and to make the human check fast.",
+        ],
+        "sources": "The product's own documentation.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "kadhaisolai-live",
+        "name": "KadhaiSolai Live",
+        "title": ("A 24/7 radio stream", "from a free server."),
+        "kind": "Internal product · Media",
+        "year": "2026",
+        "poster": ("24/7", "live radio, PC switched off"),
+        "summary": "A small server that keeps a Tamil audiobook channel playing as a continuous live stream on YouTube, in upload order, without downloading or storing a single file.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "KadhaiSolai, a Tamil audiobook channel"),
+            ("Timeline", "From 8 Nov 2026"),
+            ("Status", "Built; designed to run on a free cloud server"),
+            ("Built with", "Python, Docker, React, TypeScript"),
+        ],
+        "figures": [],
+        "problem": {
+            "iam": "The person running an audiobook channel with a back catalogue of long, multi-part stories.",
+            "trying": "Keep the channel playing around the clock so listeners can tune in at any time.",
+            "but": [
+                "A live stream needs a machine that is always on.",
+                "Multi-part stories must play in order, and new uploads should join the queue.",
+                "Long audiobooks outlast the six-hour links the platform issues.",
+            ],
+            "because": "Streaming from a home PC ties the channel to that PC being on, and re-hosting the audio would mean storing the whole catalogue.",
+            "evidence": "From running the channel. Listener demand for a live stream has not been measured.",
+        },
+        "jobs": [
+            "Go live and stay live without keeping my computer on.",
+            "Play parts 1, 2 and 3 in order.",
+            "Reorder the queue when I want a particular story next.",
+        ],
+        "positioning": {
+            "for": "a channel owner with a long audio back catalogue",
+            "need": "a continuous live stream without a machine left running at home",
+            "category": "a self-hosted live radio server",
+            "benefit": "plays the channel's own videos in order, around the clock",
+            "unlike": "streaming from a desktop app",
+            "differ": "nothing is downloaded or stored, and it fits inside a free cloud tier",
+        },
+        "built": [
+            "Playback of the channel's videos in upload order, with new uploads added next.",
+            "Audio read straight from the source at playback speed; long stories refreshed in parts before links expire.",
+            "A vertical live scene: logo, clock, now-playing card, progress bar and what is next.",
+            "A dashboard to go live, reorder the queue and change settings.",
+            "An optional second destination on Instagram.",
+        ],
+        "decisions": [
+            ("Store nothing", "Reading audio at playback speed avoids hosting a copy of the catalogue."),
+            ("Free cloud tier", "The stream uses about 1 TB of traffic a month, inside the free allowance."),
+            ("Dashboard not exposed to the internet", "It is reached through a secure tunnel, so there is no public login to attack."),
+            ("Run it locally first", "The same container runs on a PC, so it can be proven before moving to a server."),
+        ],
+        "out": [
+            "Live chat moderation.",
+            "Scheduling specific stories for specific hours.",
+        ],
+        "metrics": [
+            ("Hours live without intervention", "Continuous", "Not measured yet"),
+            ("Concurrent listeners", "Tracked", "Not measured yet"),
+            ("Monthly cost", "Zero", "Within the free tier by design"),
+        ],
+        "after": "",
+        "risks": [
+            "It depends on the source platform continuing to serve audio links the same way.",
+            "A free tier can be reclaimed or changed by the provider.",
+        ],
+        "learned": [
+            "Constraints did the design work here: no budget and no storage led directly to the architecture.",
+        ],
+        "sources": "The product's own documentation.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "kadhaisolai-publications",
+        "name": "KadhaiSolai Publications",
+        "title": ("A bookshop", "you can walk along."),
+        "kind": "Internal product · Commerce",
+        "year": "2026",
+        "poster": ("3D", "bookshelf storefront"),
+        "summary": "A storefront for hardcopy and digital books where the landing page is a 3D wooden bookshelf: walk along it, take a copy off the shelf, open the cover, choose an edition, add to cart.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "KadhaiSolai Publications"),
+            ("Timeline", "2026"),
+            ("Status", "Built"),
+            ("Built with", "JavaScript, Three.js, Vite"),
+        ],
+        "figures": [],
+        "problem": {
+            "iam": "A small publisher selling a short catalogue of Tamil books, in print and digital.",
+            "trying": "Give the books the attention a physical shop gives them.",
+            "but": [
+                "A grid of thumbnails treats a book like any other product.",
+                "A small catalogue looks thin in a standard store template.",
+                "Print and digital editions of the same title need to be chosen in one place.",
+            ],
+            "because": "Generic store templates are built for large catalogues, where browsing means filtering, not looking.",
+            "evidence": "A design hypothesis. It has not been tested against a conventional store layout.",
+        },
+        "jobs": [
+            "Browse the way I would in a bookshop.",
+            "Pick up a book and look at it before deciding.",
+            "Choose print or digital and add it to a cart.",
+        ],
+        "positioning": {
+            "for": "readers of a small Tamil publisher",
+            "need": "a reason to linger over a short catalogue",
+            "category": "a 3D bookshelf storefront",
+            "benefit": "turns browsing into taking a book off a shelf",
+            "unlike": "a thumbnail grid",
+            "differ": "a small catalogue becomes the point, not a weakness",
+        },
+        "built": [
+            "A 3D shelf stocked from the catalogue, with an opening shot that pulls back to face it.",
+            "Drag to walk along the shelf; pick up a copy, open its cover, choose an edition.",
+            "A cart.",
+            "Light and dark themes, with the choice remembered.",
+            "Catalogue, prices and brand details kept in plain data files.",
+        ],
+        "decisions": [
+            ("The shelf is the landing page", "The first impression is the idea itself, not a banner above a grid."),
+            ("Content in data files", "Books and prices change without touching the 3D code."),
+            ("A book in hand is in focus", "The room behind it blurs, so attention goes to the cover."),
+        ],
+        "out": [
+            "Accounts and order history.",
+        ],
+        "metrics": [
+            ("Share of visitors who pick up a book", "Higher than click-through on a grid", "Not measured yet"),
+            ("Add-to-cart rate", "Tracked", "Not measured yet"),
+            ("Load time on a mid-range phone", "Acceptable", "Not measured yet"),
+        ],
+        "after": "",
+        "risks": [
+            "A 3D scene is heavier than a grid and may lose visitors on slow phones.",
+            "The idea is untested with real buyers.",
+        ],
+        "learned": [
+            "An interface can be the pitch, but it still has to be measured against the plain version.",
+        ],
+        "sources": "The product's own documentation.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "apex-control",
+        "name": "Apex Control",
+        "title": ("One dashboard for every project", "we look after."),
+        "kind": "Internal product · Operations",
+        "year": "2026",
+        "poster": ("10", "projects tracked in one place"),
+        "summary": "The tool Apex Digital Systems runs on: every project, its sites and uptime, releases, tasks, invoices and renewals in one place, with a monthly report for each client.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "Apex Digital Systems, internally"),
+            ("Timeline", "From Nov 2026"),
+            ("Status", "In daily use"),
+            ("Built with", "Desktop app, SQLite"),
+        ],
+        "figures": [
+            ("10", "projects tracked"),
+            ("432", "uptime checks recorded since 23 Nov 2026"),
+            ("43", "priced items in the quoting catalogue"),
+        ],
+        "problem": {
+            "iam": "The founder of a small software studio with several client products live at once.",
+            "trying": "Know the state of every project without opening each one.",
+            "but": [
+                "Uptime, releases, tasks and invoices live in different places.",
+                "A client asking “is it up, and what changed?” takes digging to answer.",
+                "Domain and service renewals are easy to miss.",
+            ],
+            "because": "Each project was set up separately, so there was no single record of what we are responsible for.",
+            "evidence": "From running the studio. This is my own problem, so the user research is first-hand.",
+        },
+        "jobs": [
+            "See at a glance whether every client's site is up.",
+            "Record what was released, and when.",
+            "Send a client a monthly account of uptime and changes.",
+            "Quote a new project from a consistent price list.",
+        ],
+        "positioning": {
+            "for": "a small studio maintaining several client products",
+            "need": "one record of what it runs and owes",
+            "category": "a project, uptime and maintenance dashboard",
+            "benefit": "puts monitoring, releases, tasks and billing for every project on one screen",
+            "unlike": "a mix of an uptime service, a task board and a spreadsheet",
+            "differ": "it is built around the monthly client report, so the data it collects is the data clients ask for",
+        },
+        "built": [
+            "A project register with stage, stack and links.",
+            "Uptime checks for each monitored site, with response times and alerts.",
+            "Site audits with a score.",
+            "Releases, tasks, leads, invoices and renewals per project.",
+            "A priced feature catalogue for quotations.",
+            "A monthly report per client.",
+        ],
+        "decisions": [
+            ("Build around the monthly report", "If a figure is not worth reporting to a client, it is not worth collecting."),
+            ("A desktop app with a local database", "Client and billing data stays on the studio's own machine."),
+            ("Monitoring in the same tool", "Uptime next to releases shows whether a change caused a problem."),
+        ],
+        "out": [
+            "Client logins.",
+            "Time tracking.",
+        ],
+        "metrics": [
+            ("Monitored uptime", "Reported monthly", "100% of 432 checks on the first monitored client"),
+            ("Monthly reports sent on time", "Every month", "First report produced for November 2026"),
+            ("Renewals missed", "Zero", "Not measured yet"),
+        ],
+        "after": "The uptime figures on this portfolio's homepage are read from Apex Control.",
+        "risks": [
+            "It monitors from one machine, so an outage of that machine looks like a gap in the data.",
+        ],
+        "learned": [
+            "Starting from the report a client reads made it obvious which features mattered.",
+        ],
+        "sources": "The product's own data.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "kronos-command",
+        "name": "Kronos Command",
+        "title": ("A command centre", "for each client we market."),
+        "kind": "Internal product · Marketing",
+        "year": "2026",
+        "poster": ("1 picker", "a command centre per company"),
+        "summary": "The working tool of Kronos Digital, a marketing agency: choose a company, and open its own command centre with channels, content pipeline, playbooks and brand brief.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "Kronos Digital, internally"),
+            ("Timeline", "2026"),
+            ("Status", "In development"),
+            ("Built with", "Desktop app"),
+        ],
+        "figures": [],
+        "problem": {
+            "iam": "Someone running marketing for several companies at once.",
+            "trying": "Switch from one client to the next and pick up exactly where I left off.",
+            "but": [
+                "Each client has its own channels, brand voice and content in progress.",
+                "Playbooks and tools are shared, but the work is not.",
+                "Context is lost every time I switch.",
+            ],
+            "because": "General tools organise by channel or by task, not by client, so the client's whole picture is never on one screen.",
+            "evidence": "From my own agency work. Not yet validated with other agencies.",
+        },
+        "jobs": [
+            "Choose which company I am working for and see only its work.",
+            "See what content is planned, in progress and published.",
+            "Reuse a playbook without copying a client's data into another's.",
+        ],
+        "positioning": {
+            "for": "a small marketing agency with several clients",
+            "need": "each client's work kept whole and separate",
+            "category": "a growth dashboard organised by client",
+            "benefit": "opens on a company picker and gives each company its own command centre",
+            "unlike": "a shared content calendar",
+            "differ": "data, pipeline and brand brief are separate per company, while connections and playbooks are shared",
+        },
+        "built": [
+            "A company picker as the first screen.",
+            "A command centre per company: channels, content pipeline, playbooks and tools.",
+            "A separate data file, pipeline and brand brief for each company.",
+            "Connections shared across companies.",
+        ],
+        "decisions": [
+            ("Organise by company first", "The switch between clients is the moment context is lost, so it became the first screen."),
+            ("Separate data per company", "One client's material should never appear in another's workspace."),
+            ("Shared connections", "Setting up the same integration once per client would be wasted work."),
+            ("Design direction set by the owner", "The visual style was chosen from rendered previews, and recorded with the reason for each choice."),
+        ],
+        "out": [
+            "Client-facing logins.",
+            "Billing.",
+        ],
+        "metrics": [
+            ("Time to resume a client's work", "Shorter than before", "Not measured yet"),
+            ("Content shipped per client per week", "Tracked", "Not measured yet"),
+        ],
+        "after": "",
+        "risks": [
+            "It is still in development and has no usage data.",
+        ],
+        "learned": [
+            "Recording each design decision with its one reason made later changes faster to judge.",
+        ],
+        "sources": "The product's own design record.",
+    },
+
+    # ───────────────────────────────────────────────────────────────
+    {
+        "slug": "redmoon-tools",
+        "name": "Red Moon production tools",
+        "title": ("A production house", "that runs on its own tools."),
+        "kind": "Internal products · Film and photo",
+        "year": "2026",
+        "poster": ("3 tools", "story, video and photo"),
+        "summary": "Three local tools built for The Red Moon Productions: a studio that turns a story prompt into a 2D animated video, a pipeline from narration to a finished YouTube video, and a batch editor for RAW photos.",
+        "meta": [
+            ("Role", "Product owner and builder"),
+            ("For", "The Red Moon Productions, internally"),
+            ("Timeline", "From Jul 2026"),
+            ("Status", "In use for our own productions"),
+            ("Built with", "Node, Python, FFmpeg, local AI models"),
+        ],
+        "figures": [
+            ("8 of 8", "milestones complete in the animation studio"),
+            ("16", "looks in the photo editor: seven hand-built, nine film stocks"),
+        ],
+        "problem": {
+            "iam": "A small production house making story videos, animation and photo sets.",
+            "trying": "Get from a script or a shoot to a finished piece without a studio's budget.",
+            "but": [
+                "Cloud AI tools charge per use and change their terms.",
+                "Characters drift from scene to scene when generated one image at a time.",
+                "Editing a full photo set to one consistent look takes hours by hand.",
+            ],
+            "because": "Each step used a different paid service, so cost and consistency were both out of our hands.",
+            "evidence": "From our own productions. These tools were built to remove costs we were paying.",
+        },
+        "jobs": [
+            "Turn a story into a video I can publish.",
+            "Keep a character looking the same for a whole story.",
+            "Give a folder of photos one consistent grade without touching the originals.",
+        ],
+        "positioning": {
+            "for": "a small production house",
+            "need": "repeatable output without per-use fees",
+            "category": "a set of local production tools",
+            "benefit": "takes a story, a narration or a photo folder to a finished result on one machine",
+            "unlike": "cloud generation services",
+            "differ": "everything runs offline on one machine",
+        },
+        "built": [
+            "Animation Studio: story, screenplay, scenes, characters, animation, voice and render, ending in an MP4.",
+            "Production Studio: narration to a YouTube video, short clips, subtitles and thumbnail, with characters that stay consistent.",
+            "Darkroom: scene grouping, four proposed looks shown on your own photos, then a uniform edit across the set.",
+            "In all three, originals are never modified.",
+        ],
+        "decisions": [
+            ("Offline first", "No cloud services and no paid APIs, so cost per video is the electricity."),
+            ("Commercially licensed models only, in Production Studio", "A legal checklist is kept with the pipeline, because the output is published."),
+            ("Characters as layered, riggable parts", "Parts that can be animated independently are what keep a character consistent."),
+            ("Propose looks on the user's own photos", "A look is only meaningful on the pictures it will be applied to."),
+            ("Each stage can run alone and skips finished work", "A long render can be resumed instead of restarted."),
+        ],
+        "out": [
+            "Cloud rendering.",
+            "Collaboration between several editors.",
+        ],
+        "metrics": [
+            ("Cost per finished video", "No per-use fees", "Met by design"),
+            ("Time from narration to published video", "Tracked", "Not measured yet"),
+            ("Animation pipeline", "End to end, offline", "All eight milestones complete"),
+        ],
+        "after": "",
+        "risks": [
+            "Film looks are approximations of the stocks, not measured profiles.",
+            "Local models need a capable machine; this does not travel to a laptop.",
+        ],
+        "learned": [
+            "Owning the pipeline traded subscription cost for setup time, which suits a team that produces every week.",
+        ],
+        "sources": "Each tool's own documentation.",
+    },
+]
+
+# The earlier analyses stay available as a secondary list on the homepage.
+RESEARCH = [
+    ("Battle Pass Teardown",  "Feature analysis · Gaming",     "2024", "work/battlepass.html"),
+    ("Steam Positioning",     "Competitive analysis · Gaming", "2024", "work/steam-analysis.html"),
+    ("GUVI Strategy",         "Competitive strategy · EdTech", "2025", "work/guvi-analysis.html"),
+    ("CustomerLabs CDP",      "Product research · MarTech",    "2024", "work/customerlabs.html"),
+    ("Product Roadmap",       "Roadmapping · Prioritisation",  "2025", "work/product-roadmap.html"),
+]

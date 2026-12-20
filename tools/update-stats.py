@@ -48,6 +48,7 @@ def zoro():
         'takings_inr': sum(int(float(r[2] or 0)) for r in days),
         'days_open': len(days),
         'first_day': days[0][0],
+        'daily': [[r[0], int(r[1] or 0), int(float(r[2] or 0))] for r in days],   # date, sessions, takings
         'as_of': days[-1][0],
     }
 

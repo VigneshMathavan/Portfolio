@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="pt-enter">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Moon production tools — Vignesh Mathavan</title>
+  <meta name="description" content="Three local tools built for The Red Moon Productions: a studio that turns a story prompt into a 2D animated video, a pipeline from narration to a finished YouTube video, and a batch editor for RAW photos." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case-page">
+
+  <a href="#case" class="skip-link">Skip to case study</a>
+
+  <div class="page-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-tiles"><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:0"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:1"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:2"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:3"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:4"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:5"><span class="t-accent"></span><span class="t-surface"></span></div><div class="transition-tile" style="--d:6"><span class="t-accent"></span><span class="t-surface"></span></div></div>
+    <svg class="transition-brand" viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vm-mark" viewBox="0 0 32 20">
+      <!-- capital M of Rush Driver Italic, the same outline as the 3D object -->
+      <path fill="currentColor" d="M0 20h8.29l-1.5-3.73 1.47 1.45 2.62-7.23.33 9.51h2.25l7.12-9.24L17.22 20h8.29l-1.5-3.73 1.47 1.45L31.93 0h-8.23l-8.82 10.79 2.25-3.53L15.55 0H6.42l1.51 3.73-1.48-1.45z" />
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a href="../index.html" class="site-logo" aria-label="Vignesh Mathavan, home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#vm-mark" /></svg></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#work" data-roll>Work</a>
+      <a href="../index.html#about" data-roll>About</a>
+      <a href="../index.html#approach" data-roll>Approach</a>
+      <a href="../index.html#contact" data-roll>Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
+  </header>
+
+  <main id="case" tabindex="-1">
+    <section class="case-hero">
+      <div class="case-glow glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-reveal>Case study 10 / 10 · Internal products · Film and photo</p>
+      <h1 data-reveal><span>A production house</span> <em>that runs on its own tools.</em></h1>
+      <p class="case-summary" data-reveal>Three local tools built for The Red Moon Productions: a studio that turns a story prompt into a 2D animated video, a pipeline from narration to a finished YouTube video, and a batch editor for RAW photos.</p>
+      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>The Red Moon Productions, internally</dd></div><div><dt>Timeline</dt><dd>From Jul 2026</dd></div><div><dt>Status</dt><dd>In use for our own productions</dd></div><div><dt>Built with</dt><dd>Node, Python, FFmpeg, local AI models</dd></div></dl>
+    <ul class="stats-grid case-figs" style="--cols:2" data-reveal>
+      <li><strong>8 of 8</strong><span>milestones complete in the animation studio</span></li><li><strong>16</strong><span>looks in the photo editor: seven hand-built, nine film stocks</span></li>
+    </ul>
+    </section>
+
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>01 / The problem</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Who has the problem,</span> <em>and why.</em></h2>
+        <dl class="frame" data-reveal>
+          <div><dt>I am</dt><dd>A small production house making story videos, animation and photo sets.</dd></div>
+          <div><dt>Trying to</dt><dd>Get from a script or a shoot to a finished piece without a studio&#x27;s budget.</dd></div>
+          <div><dt>But</dt><dd><ul><li>Cloud AI tools charge per use and change their terms.</li><li>Characters drift from scene to scene when generated one image at a time.</li><li>Editing a full photo set to one consistent look takes hours by hand.</li></ul></dd></div>
+          <div><dt>Because</dt><dd>Each step used a different paid service, so cost and consistency were both out of our hands.</dd></div>
+        </dl>
+        <p class="case-note" data-reveal><b>How I know.</b> From our own productions. These tools were built to remove costs we were paying.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
+        <ol class="jobs" data-reveal><li>Turn a story into a video I can publish.</li><li>Keep a character looking the same for a whole story.</li><li>Give a folder of photos one consistent grade without touching the originals.</li></ol></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <div class="case-body">
+        <p class="positioning" data-reveal>
+          For <b>a small production house</b> who need <b>repeatable output without per-use fees</b>,
+          Red Moon production tools is <b>a set of local production tools</b> that takes a story, a narration or a photo folder to a finished result on one machine.
+          Unlike cloud generation services, everything runs offline on one machine.
+        </p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
+        <ul class="built" data-reveal><li>Animation Studio: story, screenplay, scenes, characters, animation, voice and render, ending in an MP4.</li><li>Production Studio: narration to a YouTube video, short clips, subtitles and thumbnail, with characters that stay consistent.</li><li>Darkroom: scene grouping, four proposed looks shown on your own photos, then a uniform edit across the set.</li><li>In all three, originals are never modified.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Offline first</h3><p>No cloud services and no paid APIs, so cost per video is the electricity.</p></article><article data-reveal><h3>Commercially licensed models only, in Production Studio</h3><p>A legal checklist is kept with the pipeline, because the output is published.</p></article><article data-reveal><h3>Characters as layered, riggable parts</h3><p>Parts that can be animated independently are what keep a character consistent.</p></article><article data-reveal><h3>Propose looks on the user&#x27;s own photos</h3><p>A look is only meaningful on the pictures it will be applied to.</p></article><article data-reveal><h3>Each stage can run alone and skips finished work</h3><p>A long render can be resumed instead of restarted.</p></article></div>
+        <h3 class="case-sub" data-reveal>Left out on purpose</h3>
+        <ul class="out" data-reveal><li>Cloud rendering.</li><li>Collaboration between several editors.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <div class="case-body">
+        <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Cost per finished video</th><td>No per-use fees</td><td class="is-design">Met by design</td></tr><tr><th scope="row">Time from narration to published video</th><td>Tracked</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Animation pipeline</th><td>End to end, offline</td><td class="is-done">All eight milestones complete</td></tr></tbody>
+          </table>
+        </div>
+        <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
+        <ul class="risks" data-reveal><li>Film looks are approximations of the stocks, not measured profiles.</li><li>Local models need a capable machine; this does not travel to a laptop.</li></ul>
+        <h3 class="case-sub" data-reveal>What I took from it</h3>
+        <ul class="learned" data-reveal><li><em>Owning the pipeline traded subscription cost for setup time, which suits a team that produces every week.</em></li></ul>
+        <p class="case-note" data-reveal><b>Sources.</b> Each tool&#x27;s own documentation.</p></div>
+    </section>
+
+    <nav class="case-nav" aria-label="More case studies">
+      <a href="kronos-command.html"><span class="eyebrow">Previous</span><strong>Kronos Command</strong></a>
+      <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
+      <a href="crosslens.html"><span class="eyebrow">Next</span><strong>Crosslens Studio Dashboard <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer case-footer">
+    <div class="footer-glow glow" aria-hidden="true"></div>
+    <a class="footer-invitation" data-reveal href="mailto:vigneshmathavan72@gmail.com">
+      <h2><span>Have something</span> <em>in mind?</em></h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg>
+    </a>
+    <div class="footer-bottom">
+      <p>© 2026 Vignesh Mathavan</p>
+      <nav aria-label="Social links">
+        <a href="https://linkedin.com/in/vigneshmathavan" target="_blank" rel="noopener"><span data-roll>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <a href="https://github.com/VigneshMathavan" target="_blank" rel="noopener"><span data-roll>GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      </nav>
+      <p class="footer-meta">Chennai, India</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../site.js"></script>
+</body>
+</html>
