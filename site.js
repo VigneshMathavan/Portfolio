@@ -110,7 +110,6 @@
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   if (typeof Lenis !== 'undefined' && !reduceMotion) {
     lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-    window.__lenis = lenis;
     if (hasGsap) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(time => lenis.raf(time * 1000));
