@@ -283,3 +283,5 @@
   .case-shots { grid-template-columns: minmax(0, 1fr); padding: 0 var(--margin) 48px; gap: 24px; }
   .case-logo { height: 42px; margin-bottom: 22px; }
 }
+.stack > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.stack dd { color: #d5dce1; font-size: 17px; }

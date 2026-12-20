@@ -155,6 +155,10 @@ def page(c, i):
         <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
         <ul class="built" data-reveal>{li(c['built'])}</ul>""")
 
+    add('Tech stack', f"""
+        <h2 data-reveal><span>What it is</span> <em>built with.</em></h2>
+        <dl class="alts stack" data-reveal>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['stack'])}</dl>""")
+
     add('Rollout and readiness', f"""
         <p class="launch-status" data-reveal><span>Status</span>{e(L['status'])}</p>
         <p class="case-after" data-reveal>{e(L['rollout'])}</p>

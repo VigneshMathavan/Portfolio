@@ -30,7 +30,7 @@ CASES = [
             ("For", "Crosslens Studio, Thoothukudi"),
             ("Timeline", "Planning from 7 Nov 2026; version 1.0.0 in mid-November 2026"),
             ("Status", "Live and in daily use"),
-            ("Built with", "Web app on Cloudflare, SQLite, UPI"),
+            ("Built with", "Cloudflare Workers and D1, PWA, pdf-lib"),
         ],
         "figures": [
             ("₹2.9L", "booked through the flow in the first 3 days after launch"),
@@ -203,7 +203,7 @@ CASES = [
             ("For", "MBA capstone; my own trading"),
             ("Timeline", "May 2026 to present; version 2 from Nov 2026"),
             ("Status", "In use; no setup yet proven"),
-            ("Built with", "Node, Python, Electron, market data API"),
+            ("Built with", "Node.js, SQLite, Electron, Groww API"),
         ],
         "figures": [
             ("53%", "true win rate, once 205K “no trade” results were no longer counted as wins"),
@@ -511,7 +511,7 @@ CASES = [
             ("For", "Apex Digital Systems, internally"),
             ("Timeline", "From Nov 2026"),
             ("Status", "In daily use"),
-            ("Built with", "Desktop app, SQLite"),
+            ("Built with", "React, TypeScript, Electron, Express, SQLite"),
         ],
         "figures": [
             ("10", "projects tracked"),
@@ -589,7 +589,7 @@ CASES = [
             ("For", "Kronos Digital, internally"),
             ("Timeline", "2026"),
             ("Status", "In development"),
-            ("Built with", "Desktop app"),
+            ("Built with", "React, TypeScript, Electron"),
         ],
         "figures": [],
         "problem": {
@@ -1138,7 +1138,8 @@ SHOTS = {
         ("crosslens-calendar.webp", 1440, 900, "The shoot-date calendar. Design prototype, sample data."),
     ],
     "quantedge": [
-        ("quantedge-v1.webp", 1249, 1221, "The version 1 terminal on 31 Oct 2026, market closed, in paper mode."),
+        ("quantedge-v2-live.webp", 1600, 1000, "Version 2, the Live desk on 20 Dec 2026 with the market closed and the practice book shown."),
+        ("quantedge-v2-replay.webp", 1600, 1000, "Version 2, the Replay room: a stored day replayed minute by minute. Replayed results, not real trades."),
     ],
     "kadhaisolai-live": [
         ("kadhaisolai-live.webp", 720, 1280, "The Live Radio scene: live clock, now playing and next up. Design preview."),
@@ -1152,5 +1153,72 @@ SHOTS = {
 for _c in CASES:
     _c["logo"] = LOGOS.get(_c["slug"])
     _c["shots"] = SHOTS.get(_c["slug"], [])
+# Tech stack per case, read from each project's dependency files and docs.
+STACK = {
+    "crosslens": [
+        ("Runtime", "Cloudflare Workers"),
+        ("Data", "Cloudflare D1, a SQLite database"),
+        ("Access", "Cloudflare Access in front of the app, two-step sign-in, owner and staff roles"),
+        ("Interface", "Installable web app (PWA) for the studio PC and phones"),
+        ("Documents", "pdf-lib for bills and quote cards"),
+        ("Backups", "Nightly Excel workbook and database copy to the studio's Google Drive"),
+    ],
+    "zoro": [
+        ("Counter app", "React, TypeScript, Vite, Zustand"),
+        ("Desktop shell", "Electron, with automatic updates"),
+        ("Customer app", "React and TypeScript, installable on a phone (PWA)"),
+        ("Cloud", "Cloudflare Workers"),
+    ],
+    "quantedge": [
+        ("Engine", "Node.js 24, with no runtime dependencies"),
+        ("Data", "SQLite, through Node's built-in driver"),
+        ("Desktop shell", "Electron"),
+        ("Prices", "Groww Trading API, read only"),
+        ("Tests", "Node's built-in test runner"),
+    ],
+    "kadhaisolai-studio": [
+        ("Interface", "React, TypeScript, Vite"),
+        ("Desktop shell", "Electron"),
+        ("Recorder", "Audacity, driven through its scripting pipe"),
+        ("Data", "SQLite"),
+        ("Validation", "Zod"),
+    ],
+    "eskay": [
+        ("Backend", "Python, FastAPI, SQLAlchemy, Alembic"),
+        ("Interface", "React, TypeScript, Tailwind CSS, TanStack Query"),
+        ("Reading tenders", "pdfplumber, pypdfium2, RapidOCR, python-docx, openpyxl"),
+        ("Matching", "RapidFuzz"),
+        ("Documents", "ReportLab for PDF, openpyxl for Excel"),
+        ("Data", "SQLite"),
+    ],
+    "kadhaisolai-live": [
+        ("Server", "Python, FastAPI"),
+        ("Audio", "yt-dlp"),
+        ("Dashboard", "React, TypeScript, Vite"),
+        ("Packaging", "Docker, built for x86-64 and ARM"),
+        ("Hosting", "Designed for Oracle Cloud's free tier"),
+    ],
+    "apex-control": [
+        ("Interface", "React, TypeScript, Vite, React Router"),
+        ("Desktop shell", "Electron"),
+        ("Local server", "Node.js, Express"),
+        ("Data", "SQLite"),
+        ("Email", "Nodemailer"),
+    ],
+    "kronos-command": [
+        ("Interface", "React, TypeScript, Vite"),
+        ("Desktop shell", "Electron"),
+        ("Content", "marked and DOMPurify"),
+        ("Email", "Nodemailer"),
+        ("Publishing", "Postiz, shared by every company"),
+    ],
+    "redmoon-tools": [
+        ("Animation Studio", "Electron desktop app, fully offline"),
+        ("Production Studio", "Python pipeline, FLUX.2 klein for scene images, YuNet and SFace for the face check"),
+        ("Darkroom", "Python, PySide6, rawpy, lensfunpy, OpenCV, ONNX Runtime, MediaPipe"),
+    ],
+}
+
 for _c in CASES:
     _c.update(LIFECYCLE[_c["slug"]])
+    _c["stack"] = STACK[_c["slug"]]

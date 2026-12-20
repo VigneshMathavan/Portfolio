@@ -146,7 +146,13 @@
         <ul class="built" data-reveal><li>Upload of PDF, scanned PDF, photo, Word, Excel or CSV; scans go through offline OCR.</li><li>Parsing that finds the item table, quantities and, where possible, the reference, closing date and shelf-life rule.</li><li>Matching scored on name, strength and dosage form, with every match confirmed by a person.</li><li>Corrections remembered for the next tender.</li><li>Stock allocated earliest-expiry-first, skipping batches that fail the shelf-life rule.</li><li>Lines marked available, partly available or not available; download as PDF or Excel.</li><li>A vehicle cost module: fuel, servicing, parts, trips, drivers, incidents and reminders.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <p class="eyebrow" data-reveal>10 / Tech stack</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it is</span> <em>built with.</em></h2>
+        <dl class="alts stack" data-reveal><div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, Alembic</dd></div><div><dt>Interface</dt><dd>React, TypeScript, Tailwind CSS, TanStack Query</dd></div><div><dt>Reading tenders</dt><dd>pdfplumber, pypdfium2, RapidOCR, python-docx, openpyxl</dd></div><div><dt>Matching</dt><dd>RapidFuzz</dd></div><div><dt>Documents</dt><dd>ReportLab for PDF, openpyxl for Excel</dd></div><div><dt>Data</dt><dd>SQLite</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Rollout and readiness</p>
       <div class="case-body">
         <p class="launch-status" data-reveal><span>Status</span>Built; use not yet confirmed</p>
         <p class="case-after" data-reveal>It is built to be installed on one office PC, with an option to reach it from other devices on the office network.</p>
@@ -159,7 +165,7 @@
       <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
     </div>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>11 / Results</p>
+      <p class="eyebrow" data-reveal>12 / Results</p>
       <div class="case-body">
         <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
         <div class="metrics-wrap" data-reveal>
@@ -171,7 +177,7 @@
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
         <p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>
@@ -179,7 +185,7 @@
         <p class="case-after" data-reveal>None recorded yet.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>No usage data yet. Whether it has replaced the manual process is unverified.</li><li>OCR on poor scans will need a person to correct more lines.</li></ul>
@@ -187,7 +193,7 @@
         <ul class="learned" data-reveal><li><em>In a regulated domain, the right role for automation is to propose, and to make the human check fast.</em></li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <p class="eyebrow" data-reveal>15 / What is next</p>
       <div class="case-body">
         <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
         <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>

@@ -50,7 +50,7 @@
       <p class="eyebrow" data-reveal>Case study 01 / 09 · Client product · Payments</p>
       <h1 data-reveal><span>One place for every client,</span> <em>date and rupee.</em></h1>
       <p class="case-summary" data-reveal>A private dashboard for a wedding photography studio that replaced a spreadsheet, a calendar, a personal payment QR and a WhatsApp inbox with one booking-to-payment flow.</p>
-      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Crosslens Studio, Thoothukudi</dd></div><div><dt>Timeline</dt><dd>Planning from 7 Nov 2026; version 1.0.0 in mid-November 2026</dd></div><div><dt>Status</dt><dd>Live and in daily use</dd></div><div><dt>Built with</dt><dd>Web app on Cloudflare, SQLite, UPI</dd></div></dl>
+      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Crosslens Studio, Thoothukudi</dd></div><div><dt>Timeline</dt><dd>Planning from 7 Nov 2026; version 1.0.0 in mid-November 2026</dd></div><div><dt>Status</dt><dd>Live and in daily use</dd></div><div><dt>Built with</dt><dd>Cloudflare Workers and D1, PWA, pdf-lib</dd></div></dl>
     <ul class="stats-grid case-figs" style="--cols:3" data-reveal>
       <li><strong>₹2.9L</strong><span>booked through the flow in the first 3 days after launch</span></li><li><strong>100%</strong><span>uptime across 432 monitoring checks since 23 Nov 2026</span></li><li><strong>386 ms</strong><span>average response time over those checks</span></li>
     </ul>
@@ -150,7 +150,13 @@
         <ul class="built" data-reveal><li>Clients, enquiries from the public website, and events that move from enquiry to delivered.</li><li>UPI pay links with an in-app QR that carries the exact amount and a booking reference.</li><li>A 10/90 advance split, with the two parts going to separate accounts.</li><li>Payment claims that stay pending until the owner confirms them against the bank app.</li><li>Quotations and invoices as PDFs, generated from the booking.</li><li>Client galleries on unguessable links, where family members pick their photos.</li><li>Footage upload links for crew and freelancers.</li><li>Owner and staff roles, two-step login, an audit log, and daily backups.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <p class="eyebrow" data-reveal>10 / Tech stack</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it is</span> <em>built with.</em></h2>
+        <dl class="alts stack" data-reveal><div><dt>Runtime</dt><dd>Cloudflare Workers</dd></div><div><dt>Data</dt><dd>Cloudflare D1, a SQLite database</dd></div><div><dt>Access</dt><dd>Cloudflare Access in front of the app, two-step sign-in, owner and staff roles</dd></div><div><dt>Interface</dt><dd>Installable web app (PWA) for the studio PC and phones</dd></div><div><dt>Documents</dt><dd>pdf-lib for bills and quote cards</dd></div><div><dt>Backups</dt><dd>Nightly Excel workbook and database copy to the studio&#x27;s Google Drive</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Rollout and readiness</p>
       <div class="case-body">
         <p class="launch-status" data-reveal><span>Status</span>Launched 14 Nov 2026</p>
         <p class="case-after" data-reveal>Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026.</p>
@@ -163,7 +169,7 @@
       <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
     </div>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>11 / Results</p>
+      <p class="eyebrow" data-reveal>12 / Results</p>
       <div class="case-body">
         <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
         <div class="metrics-wrap" data-reveal>
@@ -175,7 +181,7 @@
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>A studio guide and handover pack went out before the dashboard, so the team had written instructions on day one. The studio now gets a monthly report.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
         <ul class="built built--one" data-reveal><li>Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.</li><li>Audits on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.</li><li>A monthly report to the studio started with November 2026.</li></ul>
@@ -183,7 +189,7 @@
         <p class="case-after" data-reveal>No structured feedback has been recorded yet.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Every payment waits on one person. If volume grows, owner confirmation becomes the bottleneck and a gateway is worth its fee.</li><li>The ₹2.9L figure covers three days. A longer window is needed before calling adoption settled.</li></ul>
@@ -191,7 +197,7 @@
         <ul class="learned" data-reveal><li><em>The cheapest reliable check was a person. Designing around the owner&#x27;s bank check beat automating it away.</em></li><li><em>Cutting scope by cost per transaction, not by effort, kept the first version free to run.</em></li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <p class="eyebrow" data-reveal>15 / What is next</p>
       <div class="case-body">
         <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
         <h3 class="case-sub case-sub--first" data-reveal>From the product backlog</h3>

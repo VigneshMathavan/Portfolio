@@ -50,12 +50,12 @@
       <p class="eyebrow" data-reveal>Case study 03 / 09 · MBA capstone · Fintech</p>
       <h1 data-reveal><span>A trading co-pilot,</span> <em>measured honestly.</em></h1>
       <p class="case-summary" data-reveal>A decision-support desk for NIFTY and SENSEX options buyers. It never places an order. The main result was finding that its own headline numbers were wrong, and rebuilding it around exits.</p>
-      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Sole builder and product owner</dd></div><div><dt>For</dt><dd>MBA capstone; my own trading</dd></div><div><dt>Timeline</dt><dd>May 2026 to present; version 2 from Nov 2026</dd></div><div><dt>Status</dt><dd>In use; no setup yet proven</dd></div><div><dt>Built with</dt><dd>Node, Python, Electron, market data API</dd></div></dl>
+      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Sole builder and product owner</dd></div><div><dt>For</dt><dd>MBA capstone; my own trading</dd></div><div><dt>Timeline</dt><dd>May 2026 to present; version 2 from Nov 2026</dd></div><div><dt>Status</dt><dd>In use; no setup yet proven</dd></div><div><dt>Built with</dt><dd>Node.js, SQLite, Electron, Groww API</dd></div></dl>
     <ul class="stats-grid case-figs" style="--cols:3" data-reveal>
       <li><strong>53%</strong><span>true win rate, once 205K “no trade” results were no longer counted as wins</span></li><li><strong>74%</strong><span>what the first version reported</span></li><li><strong>487</strong><span>trades in the two-year replay of version 2, 44.1% winners</span></li>
     </ul>
     </section>
-    <section class="case-shots" aria-label="Product images"><figure data-reveal class="is-tall"><img src="../assets/shots/quantedge-v1.webp" width="1249" height="1221" loading="lazy" alt="The version 1 terminal on 31 Oct 2026, market closed, in paper mode." /><figcaption>The version 1 terminal on 31 Oct 2026, market closed, in paper mode.</figcaption></figure></section>
+    <section class="case-shots" aria-label="Product images"><figure data-reveal class=""><img src="../assets/shots/quantedge-v2-live.webp" width="1600" height="1000" loading="lazy" alt="Version 2, the Live desk on 20 Dec 2026 with the market closed and the practice book shown." /><figcaption>Version 2, the Live desk on 20 Dec 2026 with the market closed and the practice book shown.</figcaption></figure><figure data-reveal class=""><img src="../assets/shots/quantedge-v2-replay.webp" width="1600" height="1000" loading="lazy" alt="Version 2, the Replay room: a stored day replayed minute by minute. Replayed results, not real trades." /><figcaption>Version 2, the Replay room: a stored day replayed minute by minute. Replayed results, not real trades.</figcaption></figure></section>
     <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
       <a href="#before"><span>01</span>Before launch</a>
       <a href="#launch"><span>02</span>Launch</a>
@@ -150,7 +150,13 @@
         <ul class="built" data-reveal><li>A live desk: index prices polled every second, option chain, a signal ticket with strike, lots, stop and target.</li><li>A replay room that plays any stored day through the same logic as the live desk.</li><li>A ledger that replays the rules over two years of data, trade by trade.</li><li>A practice mode on a copy of the account, clearly labelled, that never touches the real one.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <p class="eyebrow" data-reveal>10 / Tech stack</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What it is</span> <em>built with.</em></h2>
+        <dl class="alts stack" data-reveal><div><dt>Engine</dt><dd>Node.js 24, with no runtime dependencies</dd></div><div><dt>Data</dt><dd>SQLite, through Node&#x27;s built-in driver</dd></div><div><dt>Desktop shell</dt><dd>Electron</dd></div><div><dt>Prices</dt><dd>Groww Trading API, read only</dd></div><div><dt>Tests</dt><dd>Node&#x27;s built-in test runner</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Rollout and readiness</p>
       <div class="case-body">
         <p class="launch-status" data-reveal><span>Status</span>A personal tool; no public release</p>
         <p class="case-after" data-reveal>There was no launch in the usual sense. It runs on my own machine and is used for my own trading and for the capstone.</p>
@@ -163,7 +169,7 @@
       <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
     </div>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>11 / Results</p>
+      <p class="eyebrow" data-reveal>12 / Results</p>
       <div class="case-body">
         <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
         <div class="metrics-wrap" data-reveal>
@@ -175,7 +181,7 @@
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>Version 2&#x27;s two-year replay shows 487 trades with 44.1% winners. That is a backtest on stored data, not a live result, and the page treats it that way.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
         <ul class="built built--one" data-reveal><li>Live prices moved to a different broker&#x27;s data from 16 Nov 2026.</li><li>Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.</li><li>A lessons file now records each finding, one line at a time, only once measured.</li></ul>
@@ -183,7 +189,7 @@
         <p class="case-after" data-reveal>This has one user: me. It has not been tested with other traders.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Backtested growth is not evidence of future profit. No setup has enough trades to be called proven.</li><li>A candle built from one price a second can miss a high or low that lasted less than a second.</li></ul>
@@ -191,7 +197,7 @@
         <ul class="learned" data-reveal><li><em>The most valuable release was the one that proved the earlier numbers wrong.</em></li><li><em>A metric that can be gamed by its own definition, like win rate, should not be the headline.</em></li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <p class="eyebrow" data-reveal>15 / What is next</p>
       <div class="case-body">
         <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
         <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
