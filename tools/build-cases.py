@@ -207,6 +207,17 @@ def page(c, i):
       {''.join(f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in c['figures'])}
     </ul>'''
 
+    logo = ''
+    if c['logo']:
+        logo = f'      <img class="case-logo" data-reveal src="../assets/logos/{c["logo"][0]}" alt="{e(c["logo"][1])} logo" />'
+    shots = ''
+    if c['shots']:
+        figs_html = ''.join(
+            f'<figure data-reveal class="{"is-tall" if sh > sw * 0.9 else ""}"><img src="../assets/shots/{f}" width="{sw}" height="{sh}" loading="lazy" alt="{e(cap)}" /><figcaption>{e(cap)}</figcaption></figure>'
+            for f, sw, sh, cap in c['shots'])
+        shots = f"""
+    <section class="case-shots" aria-label="Product images">{figs_html}</section>"""
+
     meta = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c['meta'])
     t1, t2 = c['title']
 
@@ -255,11 +266,12 @@ def page(c, i):
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
+{logo}
       <p class="eyebrow" data-reveal>Case study {pad(i + 1)} / {pad(N)} · {e(c['kind'])}</p>
       <h1 data-reveal><span>{e(t1)}</span> <em>{e(t2)}</em></h1>
       <p class="case-summary" data-reveal>{e(c['summary'])}</p>
       <dl class="case-meta" data-reveal>{meta}</dl>{figs}
-    </section>
+    </section>{shots}
     <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
       <a href="#before"><span>01</span>Before launch</a>
       <a href="#launch"><span>02</span>Launch</a>
@@ -301,9 +313,10 @@ def page(c, i):
 
 def card(c, i):
     big, small = c['poster']
+    plogo = f'<img class="poster-logo" src="assets/logos/{c["logo"][0]}" alt="" loading="lazy" />' if c['logo'] else ''
     return f'''        <a class="project-card" href="work/{c['slug']}.html" data-format="tile">
           <div class="project-image poster-panel" data-reveal data-interactive>
-            <div class="poster"><b>{e(big)}</b><span>{e(small)}</span></div>
+            {plogo}<div class="poster"><b>{e(big)}</b><span>{e(small)}</span></div>
             <ul class="project-tags">{''.join(f'<li>{e(t.strip())}</li>' for t in c['kind'].split('·'))}</ul>
             <span class="image-action" aria-hidden="true"><span class="image-action-arrow">{ARROW}</span><span class="image-action-label">View</span></span>
           </div>

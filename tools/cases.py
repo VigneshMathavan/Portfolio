@@ -1120,5 +1120,37 @@ LIFECYCLE = {
     },
 }
 
+# Brand logos (each brand's own file) and product images (real screens or the
+# product's own design files). A case without an entry simply shows none.
+LOGOS = {
+    "crosslens": ("crosslens.svg", "Crosslens Studio"),
+    "zoro": ("zoro.webp", "Zoro Gaming"),
+    "quantedge": ("quantedge.png", "QuantEdge"),
+    "kadhaisolai-studio": ("kadhaisolai.png", "KadhaiSolai"),
+    "kadhaisolai-live": ("kadhaisolai.png", "KadhaiSolai"),
+    "apex-control": ("apex.svg", "Apex Digital Systems"),
+    "kronos-command": ("kronos.svg", "Kronos Digital"),
+    "redmoon-tools": ("redmoon.webp", "The Red Moon Productions"),
+}
+SHOTS = {
+    "crosslens": [
+        ("crosslens-today.webp", 1440, 900, "The owner's Today screen. Design prototype from 7 Nov 2026, with sample names and figures."),
+        ("crosslens-calendar.webp", 1440, 900, "The shoot-date calendar. Design prototype, sample data."),
+    ],
+    "quantedge": [
+        ("quantedge-v1.webp", 1249, 1221, "The version 1 terminal on 31 Oct 2026, market closed, in paper mode."),
+    ],
+    "kadhaisolai-live": [
+        ("kadhaisolai-live.webp", 720, 1280, "The Live Radio scene: live clock, now playing and next up. Design preview."),
+    ],
+    "redmoon-tools": [
+        ("darkroom-looks.webp", 1440, 900, "Darkroom proposing looks on the photographer's own frames. Sample photo."),
+        ("darkroom-review.webp", 1440, 900, "Darkroom's before and after review for one frame. Sample photo."),
+    ],
+}
+
+for _c in CASES:
+    _c["logo"] = LOGOS.get(_c["slug"])
+    _c["shots"] = SHOTS.get(_c["slug"], [])
 for _c in CASES:
     _c.update(LIFECYCLE[_c["slug"]])

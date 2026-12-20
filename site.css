@@ -1000,3 +1000,13 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
   .work-row--feature .poster b { font-size: clamp(88px, 11vw, 190px); }
   .work-row--feature .poster span { font-size: clamp(26px, 2.4vw, 38px); }
 }
+
+/* Hero strip: real logos */
+.lg { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; opacity: 0.9; }
+.lg img { height: 40px; width: auto; display: block; }
+.lg span { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #e6ecf1; }
+@media (max-width: 800px) { .lg img { height: 30px; } .lg span { font-size: 17px; } }
+
+/* Brand logo on a work card */
+.poster-logo { position: absolute; z-index: 2; left: 24px; top: 22px; height: 30px; width: auto; max-width: 150px; object-fit: contain; object-position: left center; opacity: 0.92; }
+.work-row--feature .poster-logo { height: 40px; }
