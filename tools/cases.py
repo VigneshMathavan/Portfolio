@@ -174,7 +174,7 @@ CASES = [
             ("Daily use", "Used on every trading day", "23 of 23 days from 15 Nov to 7 Dec 2026"),
             ("Sessions billed through the system", "All sessions, none on paper", "223 sessions, ₹73,040"),
             ("Payment mix", "Tracked, no target", "69% cash, 31% UPI (154 and 69 sessions)"),
-            ("Busiest day handled", "No fallback to hand timing", "28 Nov 2026: 22 sessions, ₹9,400"),
+            ("Peak days handled", "No fallback to hand timing", "Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov"),
             ("Bookings from the customer app", "Share of sessions booked ahead", "Not measured yet"),
         ],
         "after": "Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.",
@@ -183,7 +183,7 @@ CASES = [
             "Whether the customer app changes how busy the quiet weekdays are is still unknown.",
         ],
         "learned": [
-            "Weekends carry the week: the four busiest days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.",
+            "Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.",
             "Shipping fixes the same day bought more trust than any feature.",
         ],
         "sources": "The system's own session and daily-takings export, dated 8 Dec 2026, and the product's documentation.",
@@ -499,78 +499,6 @@ CASES = [
 
     # ───────────────────────────────────────────────────────────────
     {
-        "slug": "kadhaisolai-publications",
-        "name": "KadhaiSolai Publications",
-        "title": ("A bookshop", "you can walk along."),
-        "kind": "Internal product · Commerce",
-        "year": "2026",
-        "poster": ("3D", "bookshelf storefront"),
-        "summary": "A storefront for hardcopy and digital books where the landing page is a 3D wooden bookshelf: walk along it, take a copy off the shelf, open the cover, choose an edition, add to cart.",
-        "meta": [
-            ("Role", "Product owner and builder"),
-            ("For", "KadhaiSolai Publications"),
-            ("Timeline", "2026"),
-            ("Status", "Built"),
-            ("Built with", "JavaScript, Three.js, Vite"),
-        ],
-        "figures": [],
-        "problem": {
-            "iam": "A small publisher selling a short catalogue of Tamil books, in print and digital.",
-            "trying": "Give the books the attention a physical shop gives them.",
-            "but": [
-                "A grid of thumbnails treats a book like any other product.",
-                "A small catalogue looks thin in a standard store template.",
-                "Print and digital editions of the same title need to be chosen in one place.",
-            ],
-            "because": "Generic store templates are built for large catalogues, where browsing means filtering, not looking.",
-            "evidence": "A design hypothesis. It has not been tested against a conventional store layout.",
-        },
-        "jobs": [
-            "Browse the way I would in a bookshop.",
-            "Pick up a book and look at it before deciding.",
-            "Choose print or digital and add it to a cart.",
-        ],
-        "positioning": {
-            "for": "readers of a small Tamil publisher",
-            "need": "a reason to linger over a short catalogue",
-            "category": "a 3D bookshelf storefront",
-            "benefit": "turns browsing into taking a book off a shelf",
-            "unlike": "a thumbnail grid",
-            "differ": "a small catalogue becomes the point, not a weakness",
-        },
-        "built": [
-            "A 3D shelf stocked from the catalogue, with an opening shot that pulls back to face it.",
-            "Drag to walk along the shelf; pick up a copy, open its cover, choose an edition.",
-            "A cart.",
-            "Light and dark themes, with the choice remembered.",
-            "Catalogue, prices and brand details kept in plain data files.",
-        ],
-        "decisions": [
-            ("The shelf is the landing page", "The first impression is the idea itself, not a banner above a grid."),
-            ("Content in data files", "Books and prices change without touching the 3D code."),
-            ("A book in hand is in focus", "The room behind it blurs, so attention goes to the cover."),
-        ],
-        "out": [
-            "Accounts and order history.",
-        ],
-        "metrics": [
-            ("Share of visitors who pick up a book", "Higher than click-through on a grid", "Not measured yet"),
-            ("Add-to-cart rate", "Tracked", "Not measured yet"),
-            ("Load time on a mid-range phone", "Acceptable", "Not measured yet"),
-        ],
-        "after": "",
-        "risks": [
-            "A 3D scene is heavier than a grid and may lose visitors on slow phones.",
-            "The idea is untested with real buyers.",
-        ],
-        "learned": [
-            "An interface can be the pitch, but it still has to be measured against the plain version.",
-        ],
-        "sources": "The product's own documentation.",
-    },
-
-    # ───────────────────────────────────────────────────────────────
-    {
         "slug": "apex-control",
         "name": "Apex Control",
         "title": ("One dashboard for every project", "we look after."),
@@ -804,3 +732,393 @@ RESEARCH = [
     ("CustomerLabs CDP",      "Product research · MarTech",    "2024", "work/customerlabs.html"),
     ("Product Roadmap",       "Roadmapping · Prioritisation",  "2025", "work/product-roadmap.html"),
 ]
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Before launch / launch / after launch
+# Added per case. The same rule applies: nothing here that the product's
+# own records do not support. "next" is either the real backlog ("backlog")
+# or clearly labelled as proposed ("proposed").
+# ═══════════════════════════════════════════════════════════════════════
+LIFECYCLE = {
+    "crosslens": {
+        "discovery": [
+            "The studio ran on four tools: a Google Sheet for clients and money owed, Google Calendar for shoot dates, a personal UPI QR and cash for payments, and WhatsApp for enquiries.",
+            "The owner set three ground rules before any design: security comes first, nothing paid unless agreed, and the public website keeps its look and speed.",
+            "He asked for backups he could open himself: copies on the studio PC and in Google Drive, as Excel.",
+            "An earlier plan proposed a desktop installer, an offline copy of client data, a payment gateway and a WhatsApp bot. I reviewed each against cost and risk and changed all four.",
+        ],
+        "alternatives": [
+            ("Keep the sheet and the calendar", "Free and familiar, but nothing connects a booking to its dates or its payments."),
+            ("A payment gateway", "Checks payments automatically, at a fee on every one, for a studio paid mostly in cash and personal UPI."),
+            ("A server we manage ourselves", "Most control, and the most chances to get security wrong: we would patch, firewall and back it up."),
+        ],
+        "phases": [
+            ("Phase 0", "Foundations: where the data lives, two-step sign-in, roles, backups, audit log", "Shipped in 1.0.0"),
+            ("Phase 1", "Clients, bookings and the shoot-date calendar", "Shipped in 1.0.0"),
+            ("Phase 2", "Money: UPI payments, PDF bills and quote cards", "Shipped in 1.0.0"),
+            ("Phase 3", "Services and packages managed from the dashboard", "In the plan"),
+            ("Phase 4", "Private client galleries", "Built"),
+            ("Phase 5", "Optional paid automation, such as WhatsApp reminders", "Deferred on cost"),
+        ],
+        "stories": [
+            ("the owner", "a pay link carrying the exact amount and a booking reference", "each payment is easy to match", "The QR opens the client's UPI app with the amount and reference already filled in."),
+            ("the owner", "a payment to stay pending until I confirm it", "a screenshot is never treated as money", "Only the owner can mark a payment claim as paid."),
+            ("a crew member", "to see the shoots assigned to me", "I know where to be", "Staff see the calendar and their own shoots, with no money and no export."),
+            ("the owner", "a nightly backup I can open in Excel", "I am never locked out of my own data", "A password-protected workbook and a full database copy reach the studio's Google Drive every night."),
+        ],
+        "launch": {
+            "status": "Launched 14 Nov 2026",
+            "rollout": "Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026.",
+            "readiness": [
+                "Two-step sign-in set up for every team member.",
+                "Backups running to the studio's own Google Drive.",
+                "A guide for day-to-day use, written before the dashboard went live.",
+                "A handover pack: who owns each account, where the keys are kept, and what to do if something goes wrong.",
+                "The dashboard on its own private address, separate from the public website.",
+            ],
+        },
+        "changes": [
+            "Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.",
+            "Audits on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.",
+            "A monthly report to the studio started with November 2026.",
+        ],
+        "feedback": "No structured feedback has been recorded yet.",
+        "next_kind": "backlog",
+        "next": [
+            "A pipeline board to drag bookings from enquiry to closed.",
+            "Saved views such as “Owes money” and “Editing this week”.",
+            "A client timeline: every note, message, payment and status change on one page.",
+            "Tasks and notes assigned to a crew member.",
+            "Spreadsheet import with a preview before anything is saved.",
+            "Automatic reminders, such as a balance reminder three days before a shoot.",
+            "Shoot dates kept in step with the studio's Google Calendar.",
+        ],
+    },
+
+    "zoro": {
+        "discovery": [
+            "Sessions were started and timed by hand, and the bill was worked out at the end.",
+            "The lounge runs four PS5 consoles and a racing sim from one counter.",
+            "Customers pay at the counter, by cash or UPI.",
+        ],
+        "alternatives": [
+            ("A stopwatch and a notebook", "What the lounge already did: free, and dependent on someone remembering each start time."),
+            ("A general billing app", "Bills items well but has no idea a station is running, so time still has to be worked out by hand."),
+        ],
+        "phases": [
+            ("First", "Counter system: start, time and bill each station; daily takings", "Shipped 15 Nov 2026"),
+            ("Then", "Customer app: book game time or the theatre room, add snacks", "Built"),
+            ("Not planned", "Online payment: customers pay at the counter", "Left out on purpose"),
+        ],
+        "stories": [
+            ("the person at the counter", "to start a session on a station with one action", "the clock is never in dispute", "The station shows its running time and when it ends."),
+            ("the person at the counter", "one bill for time, players, snacks, discounts and advances", "nothing is added up by hand", "Closing a session produces the total and records how it was paid."),
+            ("a customer", "to book game time or the theatre room from my phone", "I do not turn up to a full lounge", "A booking shows free times and is confirmed by the shop."),
+            ("the owner", "bookings made while the shop is closed to wait for me", "nothing is promised that I have not seen", "Bookings made while the shop is closed wait for the shop to confirm, even with instant confirmation on."),
+        ],
+        "launch": {
+            "status": "In use from 15 Nov 2026",
+            "rollout": "It went straight onto the shop PC on 15 Nov 2026 and has been used on every trading day since.",
+            "readiness": [
+                "Running on the shop PC at the counter.",
+                "The shop's data kept in its own cloud account, with exports of sessions, takings and expenses.",
+                "Two problems found on the first day, fixed and shipped the same day.",
+            ],
+        },
+        "changes": [
+            "The system is now on version 1.2.2.",
+            "23 trading days of data now show the weekly pattern: the four highest-takings days were all Saturdays or Sundays.",
+        ],
+        "feedback": "No structured feedback has been recorded yet.",
+        "next_kind": "proposed",
+        "next": [
+            "Measure how many sessions arrive through the customer app.",
+            "Use the weekday and weekend pattern to test an offer on quiet days.",
+            "Replace the dated export with a live feed of the figures.",
+        ],
+    },
+
+    "quantedge": {
+        "discovery": [
+            "My own real-money trades showed the losses came from late exits, not from entries.",
+            "The first version reported a 74% win rate. Checking the scoring found 205K “no trade” results counted as wins; the true figure was 53%.",
+            "Random entries with a 3% target and a 30% stop won 78% of the time and lost ₹95 a trade: win rate is produced by the exit.",
+            "With an even exit, every strategy tested won between 42% and 51% of the time, against 45% for random entries.",
+        ],
+        "alternatives": [
+            ("Signal services", "Sell a win rate, which the tests showed can be high while the account loses money."),
+            ("A broker's charts alone", "Show the market, but give no instruction and no record of what a rule did in the past."),
+        ],
+        "phases": [
+            ("Version 1", "A terminal that scores signals with a rule engine and machine-learning models", "Built"),
+            ("Audit", "Found the mis-scored results and corrected the win rate", "Done"),
+            ("Tests", "A strategy exam and pass/fail checks on two years of data", "Done, Nov 2026"),
+            ("Version 2", "A desk, a replay room and a ledger, rebuilt around exits", "Built, Nov 2026"),
+        ],
+        "stories": [
+            ("a trader", "an instruction with a strike, a stop and a target", "the exit is decided before the trade", "Every signal ticket shows lots, cost, stop, target and running profit or loss."),
+            ("a trader", "to replay any stored day", "I can see what the rules would have done", "The replay uses the same code as the live desk."),
+            ("a trader", "a practice mode", "I can rehearse without risk", "Practice runs on a copy of the account, is labelled everywhere, and never changes the real one."),
+            ("a trader", "the app never to place an order", "the decision stays mine", "The app can only read prices, option chains and history."),
+        ],
+        "launch": {
+            "status": "A personal tool; no public release",
+            "rollout": "There was no launch in the usual sense. It runs on my own machine and is used for my own trading and for the capstone.",
+            "readiness": [
+                "One code path for the live desk and the replay.",
+                "Practice mode separated from the real account.",
+                "Access keys kept on the machine and never shown or logged.",
+            ],
+        },
+        "changes": [
+            "Live prices moved to a different broker's data from 16 Nov 2026.",
+            "Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.",
+            "A lessons file now records each finding, one line at a time, only once measured.",
+        ],
+        "feedback": "This has one user: me. It has not been tested with other traders.",
+        "next_kind": "proposed",
+        "next": [
+            "Find one setup that passes all six pass/fail checks.",
+            "Collect enough live trades to compare against the replay.",
+            "Test it with a second trader before drawing any wider conclusion.",
+        ],
+    },
+
+    "kadhaisolai-studio": {
+        "discovery": [
+            "Audacity records well but has no concept of authors, books or sessions.",
+            "Files and project folders were named and organised by hand.",
+            "A recorder closing mid-session left no record of what was lost.",
+        ],
+        "alternatives": [
+            ("Audacity alone", "Reliable recording, with all the record-keeping left to the narrator."),
+            ("A full audio workstation", "More editing power than needed, and still no model of books and chapters."),
+        ],
+        "phases": [
+            ("Phase 0", "Confirm each Audacity command on the installed version", "Still open"),
+            ("Phase 1", "Authors, books, recorder controls, sessions, markers, file organisation, backups", "Built"),
+            ("Phase 2", "Editing and export workflow, QC reports, revisions", "Not built"),
+            ("Phase 3", "Payments, calendar, analytics", "Not built"),
+        ],
+        "stories": [
+            ("a narrator", "to start recording the right book from the app", "I never record into the wrong project", "Start opens the book's project in Audacity before recording begins."),
+            ("a narrator", "“Saved” to mean saved", "I can close the session with confidence", "The message appears only after the project file is found on disk, non-empty and freshly modified."),
+            ("a narrator", "an interrupted session flagged next time", "I know what to check", "A session that ended unexpectedly is shown on the dashboard at next launch."),
+        ],
+        "launch": {
+            "status": "Not launched",
+            "rollout": "It has not been used on a real book. The gate is Phase 0.",
+            "readiness": [
+                "Still to do: confirm every command against a live Audacity.",
+                "Still to do: record one full chapter end to end and restore it from a backup.",
+                "Done: backups with an integrity check.",
+            ],
+        },
+        "changes": [],
+        "feedback": "None yet: it has not been used in production.",
+        "next_kind": "proposed",
+        "next": [
+            "Complete Phase 0 on the installed Audacity version.",
+            "Run it on one real chapter before a whole book.",
+        ],
+    },
+
+    "eskay": {
+        "discovery": [
+            "Tenders arrive in many formats: PDF, scanned PDF, photo, Word, Excel and CSV.",
+            "Each line has to be matched on name, strength and dosage form.",
+            "Stock must also clear the tender's shelf-life rule, batch by batch.",
+        ],
+        "alternatives": [
+            ("A spreadsheet", "Flexible, but matching and expiry checks are done by eye."),
+            ("General inventory software", "Tracks stock, but does not read a tender or allocate by expiry against a shelf-life rule."),
+        ],
+        "phases": [
+            ("Core", "Tender upload, extraction, matching, review, quotation", "Built"),
+            ("Added", "Vehicle costs: fuel, servicing, parts, trips, drivers, reminders", "Built"),
+            ("Locked", "Proforma and tax invoices", "Buttons present, templates not added"),
+        ],
+        "stories": [
+            ("a tender officer", "to upload a tender in whatever format it arrived", "I do not retype it", "Tables are read directly and scans go through offline OCR."),
+            ("a tender officer", "to confirm or correct each match", "nothing wrong reaches a quotation", "No line is quoted until a person has confirmed it, and corrections are remembered."),
+            ("an inventory manager", "stock allocated from the earliest expiry that still qualifies", "old stock moves first without breaking the tender's rule", "Batches failing the shelf-life rule are skipped."),
+        ],
+        "launch": {
+            "status": "Built; use not yet confirmed",
+            "rollout": "It is built to be installed on one office PC, with an option to reach it from other devices on the office network.",
+            "readiness": [
+                "Done: a demo mode with sample medicines and a sample tender, kept apart from real data.",
+                "Done: one command to start it, and a first visit that sets up the administrator account.",
+                "Still to do: load the real catalogue and stock, and run one real tender end to end.",
+            ],
+        },
+        "changes": [],
+        "feedback": "None recorded yet.",
+        "next_kind": "proposed",
+        "next": [
+            "Time one real tender against the manual process.",
+            "Track how many lines need correcting, tender by tender.",
+            "Add the proforma and tax invoice templates.",
+        ],
+    },
+
+    "kadhaisolai-live": {
+        "discovery": [
+            "A live stream needs a machine that is always on.",
+            "Multi-part stories must play in order, with new uploads joining the queue.",
+            "Long audiobooks outlast the six-hour links the platform issues.",
+        ],
+        "alternatives": [
+            ("Streaming from a desktop app", "Works, as long as the home PC never sleeps or restarts."),
+            ("A paid streaming service", "Removes the PC, at a monthly cost the channel does not carry today."),
+        ],
+        "phases": [
+            ("Core", "Queue in upload order, audio read at playback speed, the live scene", "Built"),
+            ("Control", "Dashboard: go live, reorder, settings", "Built"),
+            ("Optional", "Instagram as a second destination", "Built"),
+        ],
+        "stories": [
+            ("a channel owner", "the stream to keep playing with my PC off", "listeners can tune in at any hour", "The server runs in a container on a cloud machine."),
+            ("a channel owner", "parts to play in order", "a story is never heard out of sequence", "Videos play in upload order and new uploads play next."),
+            ("a channel owner", "to reorder the queue", "I can put a story on next", "The dashboard changes the order without stopping the stream."),
+        ],
+        "launch": {
+            "status": "Built; continuous running not yet confirmed",
+            "rollout": "The same container runs on a PC first, then on a free cloud server.",
+            "readiness": [
+                "Done: runs locally in one command.",
+                "Done: the dashboard sits behind a password.",
+                "Still to do: a full week live without intervention.",
+            ],
+        },
+        "changes": [],
+        "feedback": "None recorded yet.",
+        "next_kind": "proposed",
+        "next": [
+            "Log hours live and any restarts.",
+            "Track concurrent listeners to see whether a live stream is wanted.",
+        ],
+    },
+
+    "apex-control": {
+        "discovery": [
+            "Uptime, releases, tasks and invoices for each client lived in different places.",
+            "Answering “is it up, and what changed?” meant looking in several of them.",
+            "This is my own problem, so the research is first-hand and has no outside users.",
+        ],
+        "alternatives": [
+            ("An uptime service, a task board and a spreadsheet", "Each good at one thing; none produces the monthly account a client reads."),
+            ("A general project management tool", "Tracks tasks, but not monitoring, releases, renewals and billing together."),
+        ],
+        "phases": [
+            ("First", "Project register, imported from the projects on disk", "Done 15 Nov 2026"),
+            ("Then", "Uptime checks, audits and dependency checks", "Running from 23 Nov 2026"),
+            ("Then", "Releases, tasks, invoices, renewals and the monthly report", "Built"),
+        ],
+        "stories": [
+            ("the founder", "every project in one register", "I know what we are responsible for", "Ten projects imported with their stage, stack and location."),
+            ("the founder", "each client site checked automatically", "I hear about an outage before the client does", "Checks record success, response time and any error."),
+            ("the founder", "a monthly report per client", "they see uptime and changes without asking", "A report is produced for each month."),
+        ],
+        "launch": {
+            "status": "In use from Nov 2026",
+            "rollout": "It was put to work on the studio's own projects: imported on 15 Nov, monitoring from 23 Nov 2026.",
+            "readiness": [
+                "Projects imported from disk.",
+                "A vault created for credentials.",
+                "Monitoring switched on for the first live client.",
+            ],
+        },
+        "changes": [
+            "Dependency checks showed known vulnerabilities rising between 23 Nov and 18 Dec 2026 on several projects, which is now tracked per project.",
+            "Site audits were added: nine recorded so far.",
+            "The first monthly client report was produced for November 2026.",
+        ],
+        "feedback": "It has one team as its user: ours.",
+        "next_kind": "proposed",
+        "next": [
+            "Monitor from a second machine, so an outage of ours is not mistaken for a client's.",
+            "Act on the dependency findings project by project.",
+            "Track renewals and confirm none are missed.",
+        ],
+    },
+
+    "kronos-command": {
+        "discovery": [
+            "Each client has its own channels, brand voice and content in progress.",
+            "Playbooks and tools are shared, but the work is not.",
+            "The owner asked for a window to choose which company to work on, opening that company's own command centre.",
+        ],
+        "alternatives": [
+            ("A shared content calendar", "Shows everything at once, which is the problem when working on one client."),
+            ("A separate workspace per client in a general tool", "Keeps clients apart, and duplicates every playbook and connection."),
+        ],
+        "phases": [
+            ("First", "Company picker and a command centre per company", "Built"),
+            ("First", "Separate data, pipeline and brand brief per company", "Built"),
+            ("Design", "Visual direction chosen from rendered previews", "Settled 9 Dec 2026"),
+        ],
+        "stories": [
+            ("an agency lead", "to choose a company first", "I only ever see one client's work", "The first screen is the company picker."),
+            ("an agency lead", "each company's data kept separate", "nothing leaks between clients", "Each company has its own data file, pipeline and brand brief."),
+            ("an agency lead", "connections set up once", "I do not repeat setup per client", "Connections are shared by every company."),
+        ],
+        "launch": {
+            "status": "In development",
+            "rollout": "It has not been launched.",
+            "readiness": [
+                "Still to do: run one client's full week of content through it.",
+                "Still to do: confirm data separation with two real companies.",
+            ],
+        },
+        "changes": [],
+        "feedback": "None yet.",
+        "next_kind": "proposed",
+        "next": [
+            "Use it for one real client for a month.",
+            "Measure the time to resume a client's work before and after.",
+        ],
+    },
+
+    "redmoon-tools": {
+        "discovery": [
+            "Cloud generation tools charge per use and change their terms.",
+            "Characters drift between scenes when generated one image at a time.",
+            "Editing a full photo set to one look by hand takes hours.",
+        ],
+        "alternatives": [
+            ("Cloud generation services", "Fast to start, with a cost on every video and no control over consistency."),
+            ("Editing each photo by hand", "Full control, at hours per set."),
+        ],
+        "phases": [
+            ("Animation Studio", "Story to finished 2D video, offline", "All eight milestones complete"),
+            ("Production Studio", "Narration to a published video with consistent characters", "Built"),
+            ("Darkroom", "Batch RAW editing to one consistent look", "Built"),
+        ],
+        "stories": [
+            ("a producer", "a story prompt turned into a video", "I can publish without a studio", "The pipeline ends in a downloadable MP4."),
+            ("a producer", "a character to look the same throughout", "a story reads as one piece", "An approved character sheet becomes the reference for every scene."),
+            ("a photographer", "looks proposed on my own photos", "I choose from real results", "Four looks are shown on the set before any photo is edited."),
+        ],
+        "launch": {
+            "status": "Used internally; not released to others",
+            "rollout": "These are in-house tools for our own productions, not products offered to clients.",
+            "readiness": [
+                "Each stage can run alone and skips finished work.",
+                "Originals are never modified.",
+                "A legal checklist covers the models used in Production Studio.",
+            ],
+        },
+        "changes": [],
+        "feedback": "Internal use only; no outside feedback.",
+        "next_kind": "proposed",
+        "next": [
+            "Record time from narration to published video across several productions.",
+            "Decide whether any of the three is worth offering outside the studio.",
+        ],
+    },
+}
+
+for _c in CASES:
+    _c.update(LIFECYCLE[_c["slug"]])

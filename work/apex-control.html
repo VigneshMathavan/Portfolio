@@ -46,7 +46,7 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 08 / 10 · Internal product · Operations</p>
+      <p class="eyebrow" data-reveal>Case study 07 / 09 · Internal product · Operations</p>
       <h1 data-reveal><span>One dashboard for every project</span> <em>we look after.</em></h1>
       <p class="case-summary" data-reveal>The tool Apex Digital Systems runs on: every project, its sites and uptime, releases, tasks, invoices and renewals in one place, with a monthly report for each client.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>Apex Digital Systems, internally</dd></div><div><dt>Timeline</dt><dd>From Nov 2026</dd></div><div><dt>Status</dt><dd>In daily use</dd></div><div><dt>Built with</dt><dd>Desktop app, SQLite</dd></div></dl>
@@ -54,7 +54,17 @@
       <li><strong>10</strong><span>projects tracked</span></li><li><strong>432</strong><span>uptime checks recorded since 23 Nov 2026</span></li><li><strong>43</strong><span>priced items in the quoting catalogue</span></li>
     </ul>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -64,17 +74,25 @@
           <div><dt>Trying to</dt><dd>Know the state of every project without opening each one.</dd></div>
           <div><dt>But</dt><dd><ul><li>Uptime, releases, tasks and invoices live in different places.</li><li>A client asking “is it up, and what changed?” takes digging to answer.</li><li>Domain and service renewals are easy to miss.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Each project was set up separately, so there was no single record of what we are responsible for.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From running the studio. This is my own problem, so the user research is first-hand.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>Uptime, releases, tasks and invoices for each client lived in different places.</li><li>Answering “is it up, and what changed?” meant looking in several of them.</li><li>This is my own problem, so the research is first-hand and has no outside users.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From running the studio. This is my own problem, so the user research is first-hand.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>An uptime service, a task board and a spreadsheet</dt><dd>Each good at one thing; none produces the monthly account a client reads.</dd></div><div><dt>A general project management tool</dt><dd>Tracks tasks, but not monitoring, releases, renewals and billing together.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>See at a glance whether every client&#x27;s site is up.</li><li>Record what was released, and when.</li><li>Send a client a monthly account of uptime and changes.</li><li>Quote a new project from a consistent price list.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a small studio maintaining several client products</b> who need <b>one record of what it runs and owes</b>,
@@ -83,43 +101,104 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>A project register with stage, stack and links.</li><li>Uptime checks for each monitored site, with response times and alerts.</li><li>Site audits with a score.</li><li>Releases, tasks, leads, invoices and renewals per project.</li><li>A priced feature catalogue for quotations.</li><li>A monthly report per client.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Build around the monthly report</h3><p>If a figure is not worth reporting to a client, it is not worth collecting.</p></article><article data-reveal><h3>A desktop app with a local database</h3><p>Client and billing data stays on the studio&#x27;s own machine.</p></article><article data-reveal><h3>Monitoring in the same tool</h3><p>Uptime next to releases shows whether a change caused a problem.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">First</th><td>Project register, imported from the projects on disk</td><td class="is-done">Done 15 Nov 2026</td></tr><tr><th scope="row">Then</th><td>Uptime checks, audits and dependency checks</td><td class="is-done">Running from 23 Nov 2026</td></tr><tr><th scope="row">Then</th><td>Releases, tasks, invoices, renewals and the monthly report</td><td class="is-done">Built</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Client logins.</li><li>Time tracking.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>the founder</b>, I want <b>every project in one register</b>, so that I know what we are responsible for.</p><p class="accept"><span>Accepted when</span>Ten projects imported with their stage, stack and location.</p></article><article data-reveal><p>As <b>the founder</b>, I want <b>each client site checked automatically</b>, so that I hear about an outage before the client does.</p><p class="accept"><span>Accepted when</span>Checks record success, response time and any error.</p></article><article data-reveal><p>As <b>the founder</b>, I want <b>a monthly report per client</b>, so that they see uptime and changes without asking.</p><p class="accept"><span>Accepted when</span>A report is produced for each month.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Build around the monthly report</h3><p>If a figure is not worth reporting to a client, it is not worth collecting.</p></article><article data-reveal><h3>A desktop app with a local database</h3><p>Client and billing data stays on the studio&#x27;s own machine.</p></article><article data-reveal><h3>Monitoring in the same tool</h3><p>Uptime next to releases shows whether a change caused a problem.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Monitored uptime</th><td>Reported monthly</td><td class="is-done">100% of 432 checks on the first monitored client</td></tr><tr><th scope="row">Monthly reports sent on time</th><td>Every month</td><td class="is-done">First report produced for November 2026</td></tr><tr><th scope="row">Renewals missed</th><td>Zero</td><td class="is-open">Not measured yet</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Monitored uptime</th><td>Reported monthly</td></tr><tr><th scope="row">Monthly reports sent on time</th><td>Every month</td></tr><tr><th scope="row">Renewals missed</th><td>Zero</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>A project register with stage, stack and links.</li><li>Uptime checks for each monitored site, with response times and alerts.</li><li>Site audits with a score.</li><li>Releases, tasks, leads, invoices and renewals per project.</li><li>A priced feature catalogue for quotations.</li><li>A monthly report per client.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>In use from Nov 2026</p>
+        <p class="case-after" data-reveal>It was put to work on the studio&#x27;s own projects: imported on 15 Nov, monitoring from 23 Nov 2026.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">Projects imported from disk.</li><li class="">A vault created for credentials.</li><li class="">Monitoring switched on for the first live client.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Monitored uptime</th><td class="is-done">100% of 432 checks on the first monitored client</td></tr><tr><th scope="row">Monthly reports sent on time</th><td class="is-done">First report produced for November 2026</td></tr><tr><th scope="row">Renewals missed</th><td class="is-open">Not measured yet</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>The uptime figures on this portfolio&#x27;s homepage are read from Apex Control.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <ul class="built built--one" data-reveal><li>Dependency checks showed known vulnerabilities rising between 23 Nov and 18 Dec 2026 on several projects, which is now tracked per project.</li><li>Site audits were added: nine recorded so far.</li><li>The first monthly client report was produced for November 2026.</li></ul>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>It has one team as its user: ours.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>It monitors from one machine, so an outage of that machine looks like a gap in the data.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Starting from the report a client reads made it obvious which features mattered.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>Starting from the report a client reads made it obvious which features mattered.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Monitor from a second machine, so an outage of ours is not mistaken for a client&#x27;s.</li><li>Act on the dependency findings project by project.</li><li>Track renewals and confirm none are missed.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The product&#x27;s own data.</p></div>
     </section>
 
     <nav class="case-nav" aria-label="More case studies">
-      <a href="kadhaisolai-publications.html"><span class="eyebrow">Previous</span><strong>KadhaiSolai Publications</strong></a>
+      <a href="kadhaisolai-live.html"><span class="eyebrow">Previous</span><strong>KadhaiSolai Live</strong></a>
       <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
       <a href="kronos-command.html"><span class="eyebrow">Next</span><strong>Kronos Command <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
     </nav>

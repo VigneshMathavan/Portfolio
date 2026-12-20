@@ -46,12 +46,22 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 05 / 10 · Client product · Inventory</p>
+      <p class="eyebrow" data-reveal>Case study 05 / 09 · Client product · Inventory</p>
       <h1 data-reveal><span>From a government tender</span> <em>to a quotation.</em></h1>
       <p class="case-summary" data-reveal>Inventory management for a pharmaceutical distributor in Ghana. Upload a tender in almost any format and get a quotation of what can be supplied from current stock, with unavailable items highlighted.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: spec and build</dd></div><div><dt>For</dt><dd>A pharmaceutical distributor in Ghana</dd></div><div><dt>Timeline</dt><dd>From 12 Nov 2026</dd></div><div><dt>Status</dt><dd>Built and packaged for installation</dd></div><div><dt>Built with</dt><dd>Python, React, TypeScript, SQLite, offline OCR</dd></div></dl>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -61,17 +71,25 @@
           <div><dt>Trying to</dt><dd>Answer a tender quickly with a quotation I can stand behind.</dd></div>
           <div><dt>But</dt><dd><ul><li>Tenders arrive as PDFs, scans, photos, Word files and spreadsheets.</li><li>Each line has to be matched to a medicine by name, strength and dosage form.</li><li>Stock must also clear the tender&#x27;s shelf-life rule, batch by batch.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Matching tender lines to stock and checking expiry is done by hand, so a quotation is slow and a wrong strength is an easy mistake.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From the client&#x27;s description of the tender process. Time saved per tender has not been measured.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>Tenders arrive in many formats: PDF, scanned PDF, photo, Word, Excel and CSV.</li><li>Each line has to be matched on name, strength and dosage form.</li><li>Stock must also clear the tender&#x27;s shelf-life rule, batch by batch.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From the client&#x27;s description of the tender process. Time saved per tender has not been measured.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>A spreadsheet</dt><dd>Flexible, but matching and expiry checks are done by eye.</dd></div><div><dt>General inventory software</dt><dd>Tracks stock, but does not read a tender or allocate by expiry against a shelf-life rule.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Turn a tender document into a list of lines I can check.</li><li>See which lines can be supplied in full, in part, or not at all.</li><li>Quote from the batches that expire first but still meet the shelf-life rule.</li><li>Hand over a quotation as a PDF or spreadsheet.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a pharmaceutical distributor answering government tenders</b> who need <b>a quotation built from real stock, not from memory</b>,
@@ -80,38 +98,99 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>Upload of PDF, scanned PDF, photo, Word, Excel or CSV; scans go through offline OCR.</li><li>Parsing that finds the item table, quantities and, where possible, the reference, closing date and shelf-life rule.</li><li>Matching scored on name, strength and dosage form, with every match confirmed by a person.</li><li>Corrections remembered for the next tender.</li><li>Stock allocated earliest-expiry-first, skipping batches that fail the shelf-life rule.</li><li>Lines marked available, partly available or not available; download as PDF or Excel.</li><li>A vehicle cost module: fuel, servicing, parts, trips, drivers, incidents and reminders.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>A person confirms every match</h3><p>A wrong medicine in a tender quotation is not an acceptable error, so automation proposes and a person decides.</p></article><article data-reveal><h3>Never auto-match a different strength</h3><p>The most dangerous near-miss is the same drug at another strength.</p></article><article data-reveal><h3>Stock is a ledger</h3><p>Every change writes a row that is never edited or deleted, so any quantity can be traced.</p></article><article data-reveal><h3>Quotations are snapshots</h3><p>Details and prices are copied onto the quotation, so an issued document does not change when the catalogue does.</p></article><article data-reveal><h3>Runs on one PC, offline</h3><p>No paid services and no dependence on the office&#x27;s internet connection.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">Core</th><td>Tender upload, extraction, matching, review, quotation</td><td class="is-done">Built</td></tr><tr><th scope="row">Added</th><td>Vehicle costs: fuel, servicing, parts, trips, drivers, reminders</td><td class="is-done">Built</td></tr><tr><th scope="row">Locked</th><td>Proforma and tax invoices</td><td class="is-open">Buttons present, templates not added</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Proforma and tax invoices: the buttons are present but locked until their templates are added.</li><li>Cloud hosting or multi-site sync.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>a tender officer</b>, I want <b>to upload a tender in whatever format it arrived</b>, so that I do not retype it.</p><p class="accept"><span>Accepted when</span>Tables are read directly and scans go through offline OCR.</p></article><article data-reveal><p>As <b>a tender officer</b>, I want <b>to confirm or correct each match</b>, so that nothing wrong reaches a quotation.</p><p class="accept"><span>Accepted when</span>No line is quoted until a person has confirmed it, and corrections are remembered.</p></article><article data-reveal><p>As <b>an inventory manager</b>, I want <b>stock allocated from the earliest expiry that still qualifies</b>, so that old stock moves first without breaking the tender&#x27;s rule.</p><p class="accept"><span>Accepted when</span>Batches failing the shelf-life rule are skipped.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>A person confirms every match</h3><p>A wrong medicine in a tender quotation is not an acceptable error, so automation proposes and a person decides.</p></article><article data-reveal><h3>Never auto-match a different strength</h3><p>The most dangerous near-miss is the same drug at another strength.</p></article><article data-reveal><h3>Stock is a ledger</h3><p>Every change writes a row that is never edited or deleted, so any quantity can be traced.</p></article><article data-reveal><h3>Quotations are snapshots</h3><p>Details and prices are copied onto the quotation, so an issued document does not change when the catalogue does.</p></article><article data-reveal><h3>Runs on one PC, offline</h3><p>No paid services and no dependence on the office&#x27;s internet connection.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Time from tender to quotation</th><td>Shorter than the manual process</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Lines matched without correction</th><td>Rising as corrections are remembered</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Quotations issued with a wrong strength</th><td>Zero</td><td class="is-design">Prevented by design; not yet counted in use</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Time from tender to quotation</th><td>Shorter than the manual process</td></tr><tr><th scope="row">Lines matched without correction</th><td>Rising as corrections are remembered</td></tr><tr><th scope="row">Quotations issued with a wrong strength</th><td>Zero</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>Upload of PDF, scanned PDF, photo, Word, Excel or CSV; scans go through offline OCR.</li><li>Parsing that finds the item table, quantities and, where possible, the reference, closing date and shelf-life rule.</li><li>Matching scored on name, strength and dosage form, with every match confirmed by a person.</li><li>Corrections remembered for the next tender.</li><li>Stock allocated earliest-expiry-first, skipping batches that fail the shelf-life rule.</li><li>Lines marked available, partly available or not available; download as PDF or Excel.</li><li>A vehicle cost module: fuel, servicing, parts, trips, drivers, incidents and reminders.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>Built; use not yet confirmed</p>
+        <p class="case-after" data-reveal>It is built to be installed on one office PC, with an option to reach it from other devices on the office network.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">Done: a demo mode with sample medicines and a sample tender, kept apart from real data.</li><li class="">Done: one command to start it, and a first visit that sets up the administrator account.</li><li class="is-todo">Still to do: load the real catalogue and stock, and run one real tender end to end.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Time from tender to quotation</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Lines matched without correction</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Quotations issued with a wrong strength</th><td class="is-design">Prevented by design; not yet counted in use</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>None recorded yet.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>No usage data yet. Whether it has replaced the manual process is unverified.</li><li>OCR on poor scans will need a person to correct more lines.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>In a regulated domain, the right role for automation is to propose, and to make the human check fast.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>In a regulated domain, the right role for automation is to propose, and to make the human check fast.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Time one real tender against the manual process.</li><li>Track how many lines need correcting, tender by tender.</li><li>Add the proforma and tax invoice templates.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The product&#x27;s own documentation.</p></div>
     </section>
 

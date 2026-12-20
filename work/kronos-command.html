@@ -46,12 +46,22 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 09 / 10 · Internal product · Marketing</p>
+      <p class="eyebrow" data-reveal>Case study 08 / 09 · Internal product · Marketing</p>
       <h1 data-reveal><span>A command centre</span> <em>for each client we market.</em></h1>
       <p class="case-summary" data-reveal>The working tool of Kronos Digital, a marketing agency: choose a company, and open its own command centre with channels, content pipeline, playbooks and brand brief.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>Kronos Digital, internally</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Desktop app</dd></div></dl>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -61,17 +71,25 @@
           <div><dt>Trying to</dt><dd>Switch from one client to the next and pick up exactly where I left off.</dd></div>
           <div><dt>But</dt><dd><ul><li>Each client has its own channels, brand voice and content in progress.</li><li>Playbooks and tools are shared, but the work is not.</li><li>Context is lost every time I switch.</li></ul></dd></div>
           <div><dt>Because</dt><dd>General tools organise by channel or by task, not by client, so the client&#x27;s whole picture is never on one screen.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From my own agency work. Not yet validated with other agencies.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>Each client has its own channels, brand voice and content in progress.</li><li>Playbooks and tools are shared, but the work is not.</li><li>The owner asked for a window to choose which company to work on, opening that company&#x27;s own command centre.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From my own agency work. Not yet validated with other agencies.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>A shared content calendar</dt><dd>Shows everything at once, which is the problem when working on one client.</dd></div><div><dt>A separate workspace per client in a general tool</dt><dd>Keeps clients apart, and duplicates every playbook and connection.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Choose which company I am working for and see only its work.</li><li>See what content is planned, in progress and published.</li><li>Reuse a playbook without copying a client&#x27;s data into another&#x27;s.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a small marketing agency with several clients</b> who need <b>each client&#x27;s work kept whole and separate</b>,
@@ -80,38 +98,99 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>A company picker as the first screen.</li><li>A command centre per company: channels, content pipeline, playbooks and tools.</li><li>A separate data file, pipeline and brand brief for each company.</li><li>Connections shared across companies.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Organise by company first</h3><p>The switch between clients is the moment context is lost, so it became the first screen.</p></article><article data-reveal><h3>Separate data per company</h3><p>One client&#x27;s material should never appear in another&#x27;s workspace.</p></article><article data-reveal><h3>Shared connections</h3><p>Setting up the same integration once per client would be wasted work.</p></article><article data-reveal><h3>Design direction set by the owner</h3><p>The visual style was chosen from rendered previews, and recorded with the reason for each choice.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">First</th><td>Company picker and a command centre per company</td><td class="is-done">Built</td></tr><tr><th scope="row">First</th><td>Separate data, pipeline and brand brief per company</td><td class="is-done">Built</td></tr><tr><th scope="row">Design</th><td>Visual direction chosen from rendered previews</td><td class="is-done">Settled 9 Dec 2026</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Client-facing logins.</li><li>Billing.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>an agency lead</b>, I want <b>to choose a company first</b>, so that I only ever see one client&#x27;s work.</p><p class="accept"><span>Accepted when</span>The first screen is the company picker.</p></article><article data-reveal><p>As <b>an agency lead</b>, I want <b>each company&#x27;s data kept separate</b>, so that nothing leaks between clients.</p><p class="accept"><span>Accepted when</span>Each company has its own data file, pipeline and brand brief.</p></article><article data-reveal><p>As <b>an agency lead</b>, I want <b>connections set up once</b>, so that I do not repeat setup per client.</p><p class="accept"><span>Accepted when</span>Connections are shared by every company.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Organise by company first</h3><p>The switch between clients is the moment context is lost, so it became the first screen.</p></article><article data-reveal><h3>Separate data per company</h3><p>One client&#x27;s material should never appear in another&#x27;s workspace.</p></article><article data-reveal><h3>Shared connections</h3><p>Setting up the same integration once per client would be wasted work.</p></article><article data-reveal><h3>Design direction set by the owner</h3><p>The visual style was chosen from rendered previews, and recorded with the reason for each choice.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Time to resume a client&#x27;s work</th><td>Shorter than before</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Content shipped per client per week</th><td>Tracked</td><td class="is-open">Not measured yet</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Time to resume a client&#x27;s work</th><td>Shorter than before</td></tr><tr><th scope="row">Content shipped per client per week</th><td>Tracked</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>A company picker as the first screen.</li><li>A command centre per company: channels, content pipeline, playbooks and tools.</li><li>A separate data file, pipeline and brand brief for each company.</li><li>Connections shared across companies.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>In development</p>
+        <p class="case-after" data-reveal>It has not been launched.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="is-todo">Still to do: run one client&#x27;s full week of content through it.</li><li class="is-todo">Still to do: confirm data separation with two real companies.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Time to resume a client&#x27;s work</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Content shipped per client per week</th><td class="is-open">Not measured yet</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>None yet.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>It is still in development and has no usage data.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Recording each design decision with its one reason made later changes faster to judge.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>Recording each design decision with its one reason made later changes faster to judge.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Use it for one real client for a month.</li><li>Measure the time to resume a client&#x27;s work before and after.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The product&#x27;s own design record.</p></div>
     </section>
 

@@ -932,27 +932,27 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
   left: -10vw; top: 8%; width: 70vw; height: 90%;
   background: radial-gradient(closest-side, rgba(23,193,254,0.13), rgba(12,71,127,0.16) 38%, transparent 78%);
 }
-.stats-grid {
+#statsGrid {
   grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
   grid-template-rows: auto auto; border: 1px solid var(--line-strong);
   background: rgba(3, 6, 10, 0.55);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.stats-grid li, .stats-grid li:first-child, .stats-grid li:nth-child(4) {
+#statsGrid li, #statsGrid li:first-child, #statsGrid li:nth-child(4) {
   margin: 0; padding: 30px 28px 26px; border: 0; border-left: 1px solid var(--line-strong);
 }
-.stats-grid li:nth-child(n+4) { border-top: 1px solid var(--line-strong); }
-.stats-grid li:first-child {
+#statsGrid li:nth-child(n+4) { border-top: 1px solid var(--line-strong); }
+#statsGrid li:first-child {
   grid-row: 1 / span 2; border-left: 0; justify-content: flex-end; padding: 36px 34px 32px;
   background: linear-gradient(200deg, rgba(23,193,254,0.20), rgba(12,71,127,0.10) 46%, transparent 78%);
 }
-.stats-grid li:first-child strong {
+#statsGrid li:first-child strong {
   font-size: clamp(64px, 8.6vw, 148px); letter-spacing: -0.06em; line-height: 0.86;
   background: linear-gradient(180deg, #fff 30%, #9fe2ff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.stats-grid li:first-child span { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; color: #dff3fd; max-width: 12em; }
-.stats-grid strong { font-size: clamp(38px, 3.6vw, 58px); }
+#statsGrid li:first-child span { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; color: #dff3fd; max-width: 12em; }
+#statsGrid strong { font-size: clamp(38px, 3.6vw, 58px); }
 
 .stats-chart {
   margin-top: 1px; padding: 26px 28px 22px; border: 1px solid var(--line-strong); border-top: 0;
@@ -981,15 +981,22 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 #statsChartPeak { margin-left: auto; color: #d5dce1; }
 
 @media (max-width: 1100px) {
-  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-  .stats-grid li:first-child { grid-row: auto; grid-column: 1 / -1; }
-  .stats-grid li:nth-child(n+2) { border-top: 1px solid var(--line-strong); }
-  .stats-grid li:nth-child(even) { border-left: 0; }
+  #statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  #statsGrid li:first-child { grid-row: auto; grid-column: 1 / -1; }
+  #statsGrid li:nth-child(n+2) { border-top: 1px solid var(--line-strong); }
+  #statsGrid li:nth-child(even) { border-left: 0; }
 }
 @media (max-width: 800px) {
-  .stats-grid li, .stats-grid li:first-child, .stats-grid li:nth-child(4) { padding: 22px 18px; }
+  #statsGrid li, #statsGrid li:first-child, #statsGrid li:nth-child(4) { padding: 22px 18px; }
   .stats-chart { padding: 20px 18px; }
   .stats-bars { height: 110px; }
   #statsChartPeak { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stats-bars i { transform: none; transition: none; } }
+
+/* Lead card when the work grid has an odd number of projects: wide, not tall */
+@media (min-width: 801px) {
+  .work-row--feature .project-image { aspect-ratio: 21 / 8; }
+  .work-row--feature .poster b { font-size: clamp(88px, 11vw, 190px); }
+  .work-row--feature .poster span { font-size: clamp(26px, 2.4vw, 38px); }
+}

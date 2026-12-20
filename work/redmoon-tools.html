@@ -46,7 +46,7 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 10 / 10 · Internal products · Film and photo</p>
+      <p class="eyebrow" data-reveal>Case study 09 / 09 · Internal products · Film and photo</p>
       <h1 data-reveal><span>A production house</span> <em>that runs on its own tools.</em></h1>
       <p class="case-summary" data-reveal>Three local tools built for The Red Moon Productions: a studio that turns a story prompt into a 2D animated video, a pipeline from narration to a finished YouTube video, and a batch editor for RAW photos.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>The Red Moon Productions, internally</dd></div><div><dt>Timeline</dt><dd>From Jul 2026</dd></div><div><dt>Status</dt><dd>In use for our own productions</dd></div><div><dt>Built with</dt><dd>Node, Python, FFmpeg, local AI models</dd></div></dl>
@@ -54,7 +54,17 @@
       <li><strong>8 of 8</strong><span>milestones complete in the animation studio</span></li><li><strong>16</strong><span>looks in the photo editor: seven hand-built, nine film stocks</span></li>
     </ul>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -64,17 +74,25 @@
           <div><dt>Trying to</dt><dd>Get from a script or a shoot to a finished piece without a studio&#x27;s budget.</dd></div>
           <div><dt>But</dt><dd><ul><li>Cloud AI tools charge per use and change their terms.</li><li>Characters drift from scene to scene when generated one image at a time.</li><li>Editing a full photo set to one consistent look takes hours by hand.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Each step used a different paid service, so cost and consistency were both out of our hands.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From our own productions. These tools were built to remove costs we were paying.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>Cloud generation tools charge per use and change their terms.</li><li>Characters drift between scenes when generated one image at a time.</li><li>Editing a full photo set to one look by hand takes hours.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From our own productions. These tools were built to remove costs we were paying.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>Cloud generation services</dt><dd>Fast to start, with a cost on every video and no control over consistency.</dd></div><div><dt>Editing each photo by hand</dt><dd>Full control, at hours per set.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Turn a story into a video I can publish.</li><li>Keep a character looking the same for a whole story.</li><li>Give a folder of photos one consistent grade without touching the originals.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a small production house</b> who need <b>repeatable output without per-use fees</b>,
@@ -83,38 +101,99 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>Animation Studio: story, screenplay, scenes, characters, animation, voice and render, ending in an MP4.</li><li>Production Studio: narration to a YouTube video, short clips, subtitles and thumbnail, with characters that stay consistent.</li><li>Darkroom: scene grouping, four proposed looks shown on your own photos, then a uniform edit across the set.</li><li>In all three, originals are never modified.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Offline first</h3><p>No cloud services and no paid APIs, so cost per video is the electricity.</p></article><article data-reveal><h3>Commercially licensed models only, in Production Studio</h3><p>A legal checklist is kept with the pipeline, because the output is published.</p></article><article data-reveal><h3>Characters as layered, riggable parts</h3><p>Parts that can be animated independently are what keep a character consistent.</p></article><article data-reveal><h3>Propose looks on the user&#x27;s own photos</h3><p>A look is only meaningful on the pictures it will be applied to.</p></article><article data-reveal><h3>Each stage can run alone and skips finished work</h3><p>A long render can be resumed instead of restarted.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">Animation Studio</th><td>Story to finished 2D video, offline</td><td class="is-done">All eight milestones complete</td></tr><tr><th scope="row">Production Studio</th><td>Narration to a published video with consistent characters</td><td class="is-done">Built</td></tr><tr><th scope="row">Darkroom</th><td>Batch RAW editing to one consistent look</td><td class="is-done">Built</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Cloud rendering.</li><li>Collaboration between several editors.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>a producer</b>, I want <b>a story prompt turned into a video</b>, so that I can publish without a studio.</p><p class="accept"><span>Accepted when</span>The pipeline ends in a downloadable MP4.</p></article><article data-reveal><p>As <b>a producer</b>, I want <b>a character to look the same throughout</b>, so that a story reads as one piece.</p><p class="accept"><span>Accepted when</span>An approved character sheet becomes the reference for every scene.</p></article><article data-reveal><p>As <b>a photographer</b>, I want <b>looks proposed on my own photos</b>, so that I choose from real results.</p><p class="accept"><span>Accepted when</span>Four looks are shown on the set before any photo is edited.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Offline first</h3><p>No cloud services and no paid APIs, so cost per video is the electricity.</p></article><article data-reveal><h3>Commercially licensed models only, in Production Studio</h3><p>A legal checklist is kept with the pipeline, because the output is published.</p></article><article data-reveal><h3>Characters as layered, riggable parts</h3><p>Parts that can be animated independently are what keep a character consistent.</p></article><article data-reveal><h3>Propose looks on the user&#x27;s own photos</h3><p>A look is only meaningful on the pictures it will be applied to.</p></article><article data-reveal><h3>Each stage can run alone and skips finished work</h3><p>A long render can be resumed instead of restarted.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Cost per finished video</th><td>No per-use fees</td><td class="is-design">Met by design</td></tr><tr><th scope="row">Time from narration to published video</th><td>Tracked</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Animation pipeline</th><td>End to end, offline</td><td class="is-done">All eight milestones complete</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Cost per finished video</th><td>No per-use fees</td></tr><tr><th scope="row">Time from narration to published video</th><td>Tracked</td></tr><tr><th scope="row">Animation pipeline</th><td>End to end, offline</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>Animation Studio: story, screenplay, scenes, characters, animation, voice and render, ending in an MP4.</li><li>Production Studio: narration to a YouTube video, short clips, subtitles and thumbnail, with characters that stay consistent.</li><li>Darkroom: scene grouping, four proposed looks shown on your own photos, then a uniform edit across the set.</li><li>In all three, originals are never modified.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>Used internally; not released to others</p>
+        <p class="case-after" data-reveal>These are in-house tools for our own productions, not products offered to clients.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">Each stage can run alone and skips finished work.</li><li class="">Originals are never modified.</li><li class="">A legal checklist covers the models used in Production Studio.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Cost per finished video</th><td class="is-design">Met by design</td></tr><tr><th scope="row">Time from narration to published video</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Animation pipeline</th><td class="is-done">All eight milestones complete</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>Internal use only; no outside feedback.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Film looks are approximations of the stocks, not measured profiles.</li><li>Local models need a capable machine; this does not travel to a laptop.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Owning the pipeline traded subscription cost for setup time, which suits a team that produces every week.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>Owning the pipeline traded subscription cost for setup time, which suits a team that produces every week.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Record time from narration to published video across several productions.</li><li>Decide whether any of the three is worth offering outside the studio.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> Each tool&#x27;s own documentation.</p></div>
     </section>
 

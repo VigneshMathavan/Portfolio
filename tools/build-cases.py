@@ -40,84 +40,165 @@ def section(num, label, body, cls=''):
     </section>'''
 
 
+def stage(num, sid, title, note):
+    return f"""
+    <div class="case-stage" id="{sid}">
+      <p class="eyebrow" data-reveal>Stage {num} of 3</p>
+      <h2 data-reveal>{title}</h2>
+      <p data-reveal>{e(note)}</p>
+    </div>"""
+
+
+def metric_state(r):
+    low = r.lower()
+    if low.startswith(('not measured', 'still open', 'none so far', 'not proven')):
+        return 'is-open'                      # no evidence yet
+    if 'by design' in low or low.startswith('enforced'):
+        return 'is-design'                    # built in, but not a measurement
+    return 'is-done'                          # a measured result
+
+
+def phase_state(s):
+    low = s.lower()
+    if low.startswith(('shipped', 'done', 'built', 'running', 'all ', 'settled')):
+        return 'is-done'
+    if low.startswith(('still open', 'planned', 'not built', 'buttons')):
+        return 'is-open'
+    return 'is-design'                        # deferred or left out on purpose
+
+
 def page(c, i):
     prev_c, next_c = CASES[i - 1], CASES[(i + 1) % N]
-    p, pos = c['problem'], c['positioning']
+    p, pos, L = c['problem'], c['positioning'], c['launch']
     n = 0
     out = []
+    li = lambda items: ''.join(f'<li>{e(x)}</li>' for x in items)
 
     def add(label, body, cls=''):
         nonlocal n
         n += 1
         out.append(section(n, label, body, cls))
 
-    # 1 — problem framing narrative
-    but = ''.join(f'<li>{e(b)}</li>' for b in p['but'])
-    add('The problem', f'''
+    # ───────────── Stage 1: before launch ─────────────
+    out.append(stage(1, 'before', '<span>Before</span> <em>launch.</em>',
+                     'Understanding the problem, choosing what to build, and deciding how success would be judged.'))
+
+    but = li(p['but'])
+    add('The problem', f"""
         <h2 data-reveal><span>Who has the problem,</span> <em>and why.</em></h2>
         <dl class="frame" data-reveal>
           <div><dt>I am</dt><dd>{e(p['iam'])}</dd></div>
           <div><dt>Trying to</dt><dd>{e(p['trying'])}</dd></div>
           <div><dt>But</dt><dd><ul>{but}</ul></dd></div>
           <div><dt>Because</dt><dd>{e(p['because'])}</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> {e(p['evidence'])}</p>''')
+        </dl>""")
 
-    # 2 — jobs to be done
-    add('Jobs to be done', f'''
+    add('Discovery', f"""
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal>{li(c['discovery'])}</ol>
+        <p class="case-note" data-reveal><b>How I know.</b> {e(p['evidence'])}</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(w)}</dd></div>' for a, w in c['alternatives'])}</dl>""")
+
+    add('Jobs to be done', f"""
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
-        <ol class="jobs" data-reveal>{''.join(f'<li>{e(j)}</li>' for j in c['jobs'])}</ol>''')
+        <ol class="jobs" data-reveal>{li(c['jobs'])}</ol>""")
 
-    # 3 — positioning statement
-    add('Positioning', f'''
+    add('Positioning', f"""
         <p class="positioning" data-reveal>
           For <b>{e(pos['for'])}</b> who need <b>{e(pos['need'])}</b>,
           {e(c['name'])} is <b>{e(pos['category'])}</b> that {e(pos['benefit'])}.
           Unlike {e(pos['unlike'])}, {e(pos['differ'])}.
-        </p>''')
+        </p>""")
 
-    # 4 — solution
-    add('What I built', f'''
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal>{''.join(f'<li>{e(b)}</li>' for b in c['built'])}</ul>''')
-
-    # 5 — decisions
-    add('Decisions and trade-offs', f'''
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions">{''.join(f'<article data-reveal><h3>{e(d)}</h3><p>{e(w)}</p></article>' for d, w in c['decisions'])}</div>
+    phases = ''.join(
+        f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td class="{phase_state(s)}">{e(s)}</td></tr>'
+        for a, b, s in c['phases'])
+    add('Scope and phasing', f"""
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody>{phases}</tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
-        <ul class="out" data-reveal>{''.join(f'<li>{e(o)}</li>' for o in c['out'])}</ul>''')
+        <ul class="out" data-reveal>{li(c['out'])}</ul>""")
 
-    # 6 — success metrics
-    def state(r):
-        low = r.lower()
-        if low.startswith(('not measured', 'still open', 'none so far', 'not proven')):
-            return 'is-open'                      # no evidence yet
-        if 'by design' in low or low.startswith('enforced'):
-            return 'is-design'                    # built in, but not a measurement
-        return 'is-done'                          # a measured result
+    stories = ''.join(
+        f'<article data-reveal><p>As <b>{e(who)}</b>, I want <b>{e(want)}</b>, so that {e(so)}.</p>'
+        f'<p class="accept"><span>Accepted when</span>{e(acc)}</p></article>'
+        for who, want, so, acc in c['stories'])
+    add('Requirements', f"""
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories">{stories}</div>""")
 
-    rows = ''.join(
-        f'<tr><th scope="row">{e(m)}</th><td>{e(g)}</td><td class="{state(r)}">{e(r)}</td></tr>'
-        for m, g, r in c['metrics'])
-    after = f'<p class="case-after" data-reveal>{e(c["after"])}</p>' if c['after'] else ''
-    add('Success metrics', f'''
+    add('Decisions and trade-offs', f"""
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions">{''.join(f'<article data-reveal><h3>{e(d)}</h3><p>{e(w)}</p></article>' for d, w in c['decisions'])}</div>""")
+
+    targets = ''.join(f'<tr><th scope="row">{e(m)}</th><td>{e(g)}</td></tr>' for m, g, _ in c['metrics'])
+    add('Success metrics', f"""
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody>{targets}</tbody>
+          </table>
+        </div>""")
+
+    # ───────────── Stage 2: launch ─────────────
+    out.append(stage(2, 'launch', '<span>The</span> <em>launch.</em>',
+                     'What shipped, how it was rolled out, and what had to be true first.'))
+
+    add('What I built', f"""
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal>{li(c['built'])}</ul>""")
+
+    add('Rollout and readiness', f"""
+        <p class="launch-status" data-reveal><span>Status</span>{e(L['status'])}</p>
+        <p class="case-after" data-reveal>{e(L['rollout'])}</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal>{''.join(f'<li class="{"is-todo" if x.startswith("Still to do") else ""}">{e(x)}</li>' for x in L['readiness'])}</ul>""")
+
+    # ───────────── Stage 3: after launch ─────────────
+    out.append(stage(3, 'after', '<span>After</span> <em>launch.</em>',
+                     'Results against the metrics, what changed, what is still unknown, and what comes next.'))
+
+    rows = ''.join(
+        f'<tr><th scope="row">{e(m)}</th><td class="{metric_state(r)}">{e(r)}</td></tr>'
+        for m, _, r in c['metrics'])
+    after = f'<p class="case-after" data-reveal>{e(c["after"])}</p>' if c['after'] else ''
+    add('Results', f"""
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
             <tbody>{rows}</tbody>
           </table>
         </div>
-        <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p>{after}''')
+        <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p>{after}""")
 
-    # 7 — risks and lessons
-    add('Risks and lessons', f'''
+    changes = (f'<ul class="built built--one" data-reveal>{li(c["changes"])}</ul>' if c['changes']
+               else '<p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>')
+    add('Since launch', f"""
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        {changes}
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>{e(c['feedback'])}</p>""")
+
+    add('Risks and lessons', f"""
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
-        <ul class="risks" data-reveal>{''.join(f'<li>{e(r)}</li>' for r in c['risks'])}</ul>
+        <ul class="risks" data-reveal>{li(c['risks'])}</ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal>{''.join(f'<li><em>{e(l)}</em></li>' for l in c['learned'])}</ul>
-        <p class="case-note" data-reveal><b>Sources.</b> {e(c['sources'])}</p>''')
+        <ul class="learned" data-reveal>{''.join(f'<li><em>{e(l)}</em></li>' for l in c['learned'])}</ul>""")
+
+    next_label = 'From the product backlog' if c['next_kind'] == 'backlog' else 'Proposed next steps'
+    add('What is next', f"""
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>{next_label}</h3>
+        <ol class="jobs" data-reveal>{li(c['next'])}</ol>
+        <p class="case-note" data-reveal><b>Sources.</b> {e(c['sources'])}</p>""")
 
     figs = ''
     if c['figures']:
@@ -179,6 +260,11 @@ def page(c, i):
       <p class="case-summary" data-reveal>{e(c['summary'])}</p>
       <dl class="case-meta" data-reveal>{meta}</dl>{figs}
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 {''.join(out)}
 
     <nav class="case-nav" aria-label="More case studies">
@@ -229,8 +315,11 @@ def card(c, i):
 
 
 def work_block():
-    rows = []
-    for i in range(0, N, 2):
+    rows, start = [], 0
+    if N % 2:                               # odd count: lead with one full-width card
+        rows.append(f'      <div class="work-row work-row--feature">\n{card(CASES[0], 0)}\n      </div>')
+        start = 1
+    for i in range(start, N, 2):
         pair = '\n'.join(card(c, i + k) for k, c in enumerate(CASES[i:i + 2]))
         rows.append(f'      <div class="work-row">\n{pair}\n      </div>')
     research = '\n'.join(

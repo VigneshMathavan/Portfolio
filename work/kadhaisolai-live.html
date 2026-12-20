@@ -46,12 +46,22 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 06 / 10 · Internal product · Media</p>
+      <p class="eyebrow" data-reveal>Case study 06 / 09 · Internal product · Media</p>
       <h1 data-reveal><span>A 24/7 radio stream</span> <em>from a free server.</em></h1>
       <p class="case-summary" data-reveal>A small server that keeps a Tamil audiobook channel playing as a continuous live stream on YouTube, in upload order, without downloading or storing a single file.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>KadhaiSolai, a Tamil audiobook channel</dd></div><div><dt>Timeline</dt><dd>From 8 Nov 2026</dd></div><div><dt>Status</dt><dd>Built; designed to run on a free cloud server</dd></div><div><dt>Built with</dt><dd>Python, Docker, React, TypeScript</dd></div></dl>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -61,17 +71,25 @@
           <div><dt>Trying to</dt><dd>Keep the channel playing around the clock so listeners can tune in at any time.</dd></div>
           <div><dt>But</dt><dd><ul><li>A live stream needs a machine that is always on.</li><li>Multi-part stories must play in order, and new uploads should join the queue.</li><li>Long audiobooks outlast the six-hour links the platform issues.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Streaming from a home PC ties the channel to that PC being on, and re-hosting the audio would mean storing the whole catalogue.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From running the channel. Listener demand for a live stream has not been measured.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>A live stream needs a machine that is always on.</li><li>Multi-part stories must play in order, with new uploads joining the queue.</li><li>Long audiobooks outlast the six-hour links the platform issues.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From running the channel. Listener demand for a live stream has not been measured.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>Streaming from a desktop app</dt><dd>Works, as long as the home PC never sleeps or restarts.</dd></div><div><dt>A paid streaming service</dt><dd>Removes the PC, at a monthly cost the channel does not carry today.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Go live and stay live without keeping my computer on.</li><li>Play parts 1, 2 and 3 in order.</li><li>Reorder the queue when I want a particular story next.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a channel owner with a long audio back catalogue</b> who need <b>a continuous live stream without a machine left running at home</b>,
@@ -80,45 +98,106 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>Playback of the channel&#x27;s videos in upload order, with new uploads added next.</li><li>Audio read straight from the source at playback speed; long stories refreshed in parts before links expire.</li><li>A vertical live scene: logo, clock, now-playing card, progress bar and what is next.</li><li>A dashboard to go live, reorder the queue and change settings.</li><li>An optional second destination on Instagram.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Store nothing</h3><p>Reading audio at playback speed avoids hosting a copy of the catalogue.</p></article><article data-reveal><h3>Free cloud tier</h3><p>The stream uses about 1 TB of traffic a month, inside the free allowance.</p></article><article data-reveal><h3>Dashboard not exposed to the internet</h3><p>It is reached through a secure tunnel, so there is no public login to attack.</p></article><article data-reveal><h3>Run it locally first</h3><p>The same container runs on a PC, so it can be proven before moving to a server.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">Core</th><td>Queue in upload order, audio read at playback speed, the live scene</td><td class="is-done">Built</td></tr><tr><th scope="row">Control</th><td>Dashboard: go live, reorder, settings</td><td class="is-done">Built</td></tr><tr><th scope="row">Optional</th><td>Instagram as a second destination</td><td class="is-done">Built</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Live chat moderation.</li><li>Scheduling specific stories for specific hours.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>a channel owner</b>, I want <b>the stream to keep playing with my PC off</b>, so that listeners can tune in at any hour.</p><p class="accept"><span>Accepted when</span>The server runs in a container on a cloud machine.</p></article><article data-reveal><p>As <b>a channel owner</b>, I want <b>parts to play in order</b>, so that a story is never heard out of sequence.</p><p class="accept"><span>Accepted when</span>Videos play in upload order and new uploads play next.</p></article><article data-reveal><p>As <b>a channel owner</b>, I want <b>to reorder the queue</b>, so that I can put a story on next.</p><p class="accept"><span>Accepted when</span>The dashboard changes the order without stopping the stream.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Store nothing</h3><p>Reading audio at playback speed avoids hosting a copy of the catalogue.</p></article><article data-reveal><h3>Free cloud tier</h3><p>The stream uses about 1 TB of traffic a month, inside the free allowance.</p></article><article data-reveal><h3>Dashboard not exposed to the internet</h3><p>It is reached through a secure tunnel, so there is no public login to attack.</p></article><article data-reveal><h3>Run it locally first</h3><p>The same container runs on a PC, so it can be proven before moving to a server.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Hours live without intervention</th><td>Continuous</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Concurrent listeners</th><td>Tracked</td><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Monthly cost</th><td>Zero</td><td class="is-design">Within the free tier by design</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Hours live without intervention</th><td>Continuous</td></tr><tr><th scope="row">Concurrent listeners</th><td>Tracked</td></tr><tr><th scope="row">Monthly cost</th><td>Zero</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>Playback of the channel&#x27;s videos in upload order, with new uploads added next.</li><li>Audio read straight from the source at playback speed; long stories refreshed in parts before links expire.</li><li>A vertical live scene: logo, clock, now-playing card, progress bar and what is next.</li><li>A dashboard to go live, reorder the queue and change settings.</li><li>An optional second destination on Instagram.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>Built; continuous running not yet confirmed</p>
+        <p class="case-after" data-reveal>The same container runs on a PC first, then on a free cloud server.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">Done: runs locally in one command.</li><li class="">Done: the dashboard sits behind a password.</li><li class="is-todo">Still to do: a full week live without intervention.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Hours live without intervention</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Concurrent listeners</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Monthly cost</th><td class="is-design">Within the free tier by design</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <p class="case-after" data-reveal>Nothing to report yet: there has been no launch to learn from.</p>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>None recorded yet.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>It depends on the source platform continuing to serve audio links the same way.</li><li>A free tier can be reclaimed or changed by the provider.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Constraints did the design work here: no budget and no storage led directly to the architecture.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>Constraints did the design work here: no budget and no storage led directly to the architecture.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Log hours live and any restarts.</li><li>Track concurrent listeners to see whether a live stream is wanted.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The product&#x27;s own documentation.</p></div>
     </section>
 
     <nav class="case-nav" aria-label="More case studies">
       <a href="eskay.html"><span class="eyebrow">Previous</span><strong>Eskay Therapeutics</strong></a>
       <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
-      <a href="kadhaisolai-publications.html"><span class="eyebrow">Next</span><strong>KadhaiSolai Publications <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+      <a href="apex-control.html"><span class="eyebrow">Next</span><strong>Apex Control <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
     </nav>
   </main>
 

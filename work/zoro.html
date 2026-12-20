@@ -46,7 +46,7 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 02 / 10 · Client product · Operations</p>
+      <p class="eyebrow" data-reveal>Case study 02 / 09 · Client product · Operations</p>
       <h1 data-reveal><span>A counter system that times,</span> <em>bills and books.</em></h1>
       <p class="case-summary" data-reveal>A command centre for a gaming lounge that replaced hand-timed sessions: it starts, times and bills every station, and takes bookings from customers&#x27; phones.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Zoro Gaming Multiverse</dd></div><div><dt>Timeline</dt><dd>Started 14 Nov 2026; in use from 15 Nov 2026</dd></div><div><dt>Status</dt><dd>Live and used every day</dd></div><div><dt>Built with</dt><dd>React, Electron, TypeScript, Cloudflare</dd></div></dl>
@@ -54,7 +54,17 @@
       <li><strong>223</strong><span>sessions timed and billed, 15 Nov to 7 Dec 2026</span></li><li><strong>₹73,040</strong><span>billed through the system in those 23 days</span></li><li><strong>₹328</strong><span>average bill per session</span></li><li><strong>78 min</strong><span>average time booked per session</span></li>
     </ul>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -64,17 +74,25 @@
           <div><dt>Trying to</dt><dd>Start each session, know when it ends, and charge the right amount without arguing about the clock.</dd></div>
           <div><dt>But</dt><dd><ul><li>Sessions were timed by hand.</li><li>Snacks, extra players and extensions had to be added up at the end.</li><li>Customers had no way to book a slot before turning up.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Timing, billing and bookings were separate manual steps, so the bill depended on someone remembering when a session started.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> From watching the counter run before launch and from the owner&#x27;s own description of the hand-timed process.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>Sessions were started and timed by hand, and the bill was worked out at the end.</li><li>The lounge runs four PS5 consoles and a racing sim from one counter.</li><li>Customers pay at the counter, by cash or UPI.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> From watching the counter run before launch and from the owner&#x27;s own description of the hand-timed process.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>A stopwatch and a notebook</dt><dd>What the lounge already did: free, and dependent on someone remembering each start time.</dd></div><div><dt>A general billing app</dt><dd>Bills items well but has no idea a station is running, so time still has to be worked out by hand.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Start a session on a station and see at a glance when each one ends.</li><li>Produce one bill for time, players and snacks.</li><li>See the day&#x27;s takings without counting a drawer.</li><li>Let regulars book a console or the theatre room from their phone.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a gaming lounge owner running four PS5 consoles and a racing sim from one counter</b> who need <b>to stop timing sessions by hand</b>,
@@ -83,38 +101,99 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>A command centre on the shop PC that starts, times and bills each station.</li><li>Billing for time, number of players, snacks and drinks, discounts and advances, paid by cash or UPI.</li><li>Daily takings and an expenses record.</li><li>A customer app, installed from the browser, to book game time or the theatre room and add snacks.</li><li>The app shows the shop as open only while the counter system has checked in within the last two minutes; out-of-hours bookings wait for the owner to accept.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Pay at the counter</h3><p>Bookings are taken online but paid in person. It keeps the lounge&#x27;s existing cash and UPI habits and avoids refunds for no-shows.</p></article><article data-reveal><h3>An installable web app, not an app-store app</h3><p>Customers install it from the browser in one tap, with no store listing to maintain.</p></article><article data-reveal><h3>Bookings wait for the owner when the shop is closed</h3><p>A booking should never be confirmed by a system the owner is not watching.</p></article><article data-reveal><h3>Its own cloud account</h3><p>The lounge&#x27;s data is kept entirely separate from other clients&#x27;.</p></article><article data-reveal><h3>Fix on day one, same day</h3><p>Two problems found on the first day of real use were fixed and shipped that day.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">First</th><td>Counter system: start, time and bill each station; daily takings</td><td class="is-done">Shipped 15 Nov 2026</td></tr><tr><th scope="row">Then</th><td>Customer app: book game time or the theatre room, add snacks</td><td class="is-done">Built</td></tr><tr><th scope="row">Not planned</th><td>Online payment: customers pay at the counter</td><td class="is-design">Left out on purpose</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Online payment.</li><li>Loyalty points or memberships.</li><li>Multi-branch support.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>the person at the counter</b>, I want <b>to start a session on a station with one action</b>, so that the clock is never in dispute.</p><p class="accept"><span>Accepted when</span>The station shows its running time and when it ends.</p></article><article data-reveal><p>As <b>the person at the counter</b>, I want <b>one bill for time, players, snacks, discounts and advances</b>, so that nothing is added up by hand.</p><p class="accept"><span>Accepted when</span>Closing a session produces the total and records how it was paid.</p></article><article data-reveal><p>As <b>a customer</b>, I want <b>to book game time or the theatre room from my phone</b>, so that I do not turn up to a full lounge.</p><p class="accept"><span>Accepted when</span>A booking shows free times and is confirmed by the shop.</p></article><article data-reveal><p>As <b>the owner</b>, I want <b>bookings made while the shop is closed to wait for me</b>, so that nothing is promised that I have not seen.</p><p class="accept"><span>Accepted when</span>Bookings made while the shop is closed wait for the shop to confirm, even with instant confirmation on.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>Pay at the counter</h3><p>Bookings are taken online but paid in person. It keeps the lounge&#x27;s existing cash and UPI habits and avoids refunds for no-shows.</p></article><article data-reveal><h3>An installable web app, not an app-store app</h3><p>Customers install it from the browser in one tap, with no store listing to maintain.</p></article><article data-reveal><h3>Bookings wait for the owner when the shop is closed</h3><p>A booking should never be confirmed by a system the owner is not watching.</p></article><article data-reveal><h3>Its own cloud account</h3><p>The lounge&#x27;s data is kept entirely separate from other clients&#x27;.</p></article><article data-reveal><h3>Fix on day one, same day</h3><p>Two problems found on the first day of real use were fixed and shipped that day.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Daily use</th><td>Used on every trading day</td><td class="is-done">23 of 23 days from 15 Nov to 7 Dec 2026</td></tr><tr><th scope="row">Sessions billed through the system</th><td>All sessions, none on paper</td><td class="is-done">223 sessions, ₹73,040</td></tr><tr><th scope="row">Payment mix</th><td>Tracked, no target</td><td class="is-done">69% cash, 31% UPI (154 and 69 sessions)</td></tr><tr><th scope="row">Busiest day handled</th><td>No fallback to hand timing</td><td class="is-done">28 Nov 2026: 22 sessions, ₹9,400</td></tr><tr><th scope="row">Bookings from the customer app</th><td>Share of sessions booked ahead</td><td class="is-open">Not measured yet</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Daily use</th><td>Used on every trading day</td></tr><tr><th scope="row">Sessions billed through the system</th><td>All sessions, none on paper</td></tr><tr><th scope="row">Payment mix</th><td>Tracked, no target</td></tr><tr><th scope="row">Peak days handled</th><td>No fallback to hand timing</td></tr><tr><th scope="row">Bookings from the customer app</th><td>Share of sessions booked ahead</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>A command centre on the shop PC that starts, times and bills each station.</li><li>Billing for time, number of players, snacks and drinks, discounts and advances, paid by cash or UPI.</li><li>Daily takings and an expenses record.</li><li>A customer app, installed from the browser, to book game time or the theatre room and add snacks.</li><li>The app shows the shop as open only while the counter system has checked in within the last two minutes; out-of-hours bookings wait for the owner to accept.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>In use from 15 Nov 2026</p>
+        <p class="case-after" data-reveal>It went straight onto the shop PC on 15 Nov 2026 and has been used on every trading day since.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">Running on the shop PC at the counter.</li><li class="">The shop&#x27;s data kept in its own cloud account, with exports of sessions, takings and expenses.</li><li class="">Two problems found on the first day, fixed and shipped the same day.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Daily use</th><td class="is-done">23 of 23 days from 15 Nov to 7 Dec 2026</td></tr><tr><th scope="row">Sessions billed through the system</th><td class="is-done">223 sessions, ₹73,040</td></tr><tr><th scope="row">Payment mix</th><td class="is-done">69% cash, 31% UPI (154 and 69 sessions)</td></tr><tr><th scope="row">Peak days handled</th><td class="is-done">Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov</td></tr><tr><th scope="row">Bookings from the customer app</th><td class="is-open">Not measured yet</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <ul class="built built--one" data-reveal><li>The system is now on version 1.2.2.</li><li>23 trading days of data now show the weekly pattern: the four highest-takings days were all Saturdays or Sundays.</li></ul>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>No structured feedback has been recorded yet.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>The figures come from a data export dated 8 Dec 2026, not a live feed.</li><li>Whether the customer app changes how busy the quiet weekdays are is still unknown.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Weekends carry the week: the four busiest days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.</em></li><li><em>Shipping fixes the same day bought more trust than any feature.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.</em></li><li><em>Shipping fixes the same day bought more trust than any feature.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Measure how many sessions arrive through the customer app.</li><li>Use the weekday and weekend pattern to test an offer on quiet days.</li><li>Replace the dated export with a live feed of the figures.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The system&#x27;s own session and daily-takings export, dated 8 Dec 2026, and the product&#x27;s documentation.</p></div>
     </section>
 

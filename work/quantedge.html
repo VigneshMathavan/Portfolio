@@ -46,7 +46,7 @@
   <main id="case" tabindex="-1">
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>Case study 03 / 10 · MBA capstone · Fintech</p>
+      <p class="eyebrow" data-reveal>Case study 03 / 09 · MBA capstone · Fintech</p>
       <h1 data-reveal><span>A trading co-pilot,</span> <em>measured honestly.</em></h1>
       <p class="case-summary" data-reveal>A decision-support desk for NIFTY and SENSEX options buyers. It never places an order. The main result was finding that its own headline numbers were wrong, and rebuilding it around exits.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Sole builder and product owner</dd></div><div><dt>For</dt><dd>MBA capstone; my own trading</dd></div><div><dt>Timeline</dt><dd>May 2026 to present; version 2 from Nov 2026</dd></div><div><dt>Status</dt><dd>In use; no setup yet proven</dd></div><div><dt>Built with</dt><dd>Node, Python, Electron, market data API</dd></div></dl>
@@ -54,7 +54,17 @@
       <li><strong>53%</strong><span>true win rate, once 205K “no trade” results were no longer counted as wins</span></li><li><strong>74%</strong><span>what the first version reported</span></li><li><strong>487</strong><span>trades in the two-year replay of version 2, 44.1% winners</span></li>
     </ul>
     </section>
+    <nav class="stage-nav" aria-label="Stages of this case study" data-reveal>
+      <a href="#before"><span>01</span>Before launch</a>
+      <a href="#launch"><span>02</span>Launch</a>
+      <a href="#after"><span>03</span>After launch</a>
+    </nav>
 
+    <div class="case-stage" id="before">
+      <p class="eyebrow" data-reveal>Stage 1 of 3</p>
+      <h2 data-reveal><span>Before</span> <em>launch.</em></h2>
+      <p data-reveal>Understanding the problem, choosing what to build, and deciding how success would be judged.</p>
+    </div>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The problem</p>
       <div class="case-body">
@@ -64,17 +74,25 @@
           <div><dt>Trying to</dt><dd>Know when to hold, when to book profit and when to get out.</dd></div>
           <div><dt>But</dt><dd><ul><li>My own real-money trades showed the losses came from late exits, not from entries.</li><li>Tools and vendor pages advertise high win rates that do not survive costs.</li><li>A signal with no exit plan leaves the hardest decision to the moment it is made.</li></ul></dd></div>
           <div><dt>Because</dt><dd>Most retail tooling is built to find entries, and is judged on win rate instead of rupees after costs.</dd></div>
-        </dl>
-        <p class="case-note" data-reveal><b>How I know.</b> My own trade history, then tests on two years of stored market data.</p></div>
+        </dl></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / Jobs to be done</p>
+      <p class="eyebrow" data-reveal>02 / Discovery</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
+        <ol class="jobs" data-reveal><li>My own real-money trades showed the losses came from late exits, not from entries.</li><li>The first version reported a 74% win rate. Checking the scoring found 205K “no trade” results counted as wins; the true figure was 53%.</li><li>Random entries with a 3% target and a 30% stop won 78% of the time and lost ₹95 a trade: win rate is produced by the exit.</li><li>With an even exit, every strategy tested won between 42% and 51% of the time, against 45% for random entries.</li></ol>
+        <p class="case-note" data-reveal><b>How I know.</b> My own trade history, then tests on two years of stored market data.</p>
+        <h3 class="case-sub" data-reveal>What they could use instead</h3>
+        <dl class="alts" data-reveal><div><dt>Signal services</dt><dd>Sell a win rate, which the tests showed can be high while the account loses money.</dd></div><div><dt>A broker&#x27;s charts alone</dt><dd>Show the market, but give no instruction and no record of what a rule did in the past.</dd></div></dl></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
         <ol class="jobs" data-reveal><li>Tell me what the market is doing right now, in one screen.</li><li>Give me an instruction with a stop and a target, not just a direction.</li><li>Show me, on past days, whether following it would have made money after costs.</li></ol></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / Positioning</p>
+      <p class="eyebrow" data-reveal>04 / Positioning</p>
       <div class="case-body">
         <p class="positioning" data-reveal>
           For <b>a retail options buyer with a small account</b> who need <b>an honest read on when to exit</b>,
@@ -83,38 +101,99 @@
         </p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / What I built</p>
+      <p class="eyebrow" data-reveal>05 / Scope and phasing</p>
       <div class="case-body">
-        <h2 data-reveal><span>The product,</span> <em>as shipped.</em></h2>
-        <ul class="built" data-reveal><li>A live desk: index prices polled every second, option chain, a signal ticket with strike, lots, stop and target.</li><li>A replay room that plays any stored day through the same logic as the live desk.</li><li>A ledger that replays the rules over two years of data, trade by trade.</li><li>A practice mode on a copy of the account, clearly labelled, that never touches the real one.</li></ul></div>
-    </section>
-    <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / Decisions and trade-offs</p>
-      <div class="case-body">
-        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>It never places an order</h3><p>The app states the instruction; the trader decides and places it. That keeps the risk, and the accountability, with a person.</p></article><article data-reveal><h3>Judge in rupees after costs, not win rate</h3><p>Random entries with a 3% target and a 30% stop won 78% of the time and still lost ₹95 a trade. Win rate comes from the shape of the exit.</p></article><article data-reveal><h3>Rebuild around exits</h3><p>With an even exit, every strategy tested won 42 to 51% of the time against 45% for random entries. No direction edge was found, so version 2 focuses on exits.</p></article><article data-reveal><h3>One code path for live and replay</h3><p>A result is only worth trusting if the replay runs exactly what the live desk runs.</p></article><article data-reveal><h3>Write down what failed</h3><p>A lessons file takes one line per finding, and only when it has been measured.</p></article></div>
+        <h2 data-reveal><span>What came first,</span> <em>and what waited.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Phase</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr><th scope="row">Version 1</th><td>A terminal that scores signals with a rule engine and machine-learning models</td><td class="is-done">Built</td></tr><tr><th scope="row">Audit</th><td>Found the mis-scored results and corrected the win rate</td><td class="is-done">Done</td></tr><tr><th scope="row">Tests</th><td>A strategy exam and pass/fail checks on two years of data</td><td class="is-done">Done, Nov 2026</td></tr><tr><th scope="row">Version 2</th><td>A desk, a replay room and a ledger, rebuilt around exits</td><td class="is-done">Built, Nov 2026</td></tr></tbody>
+          </table>
+        </div>
         <h3 class="case-sub" data-reveal>Left out on purpose</h3>
         <ul class="out" data-reveal><li>Automatic order placement.</li><li>Stocks, futures or option selling.</li><li>Any claim of a guaranteed win rate.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>06 / Success metrics</p>
+      <p class="eyebrow" data-reveal>06 / Requirements</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The stories</span> <em>it had to satisfy.</em></h2>
+        <div class="stories"><article data-reveal><p>As <b>a trader</b>, I want <b>an instruction with a strike, a stop and a target</b>, so that the exit is decided before the trade.</p><p class="accept"><span>Accepted when</span>Every signal ticket shows lots, cost, stop, target and running profit or loss.</p></article><article data-reveal><p>As <b>a trader</b>, I want <b>to replay any stored day</b>, so that I can see what the rules would have done.</p><p class="accept"><span>Accepted when</span>The replay uses the same code as the live desk.</p></article><article data-reveal><p>As <b>a trader</b>, I want <b>a practice mode</b>, so that I can rehearse without risk.</p><p class="accept"><span>Accepted when</span>Practice runs on a copy of the account, is labelled everywhere, and never changes the real one.</p></article><article data-reveal><p>As <b>a trader</b>, I want <b>the app never to place an order</b>, so that the decision stays mine.</p><p class="accept"><span>Accepted when</span>The app can only read prices, option chains and history.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
+        <div class="decisions"><article data-reveal><h3>It never places an order</h3><p>The app states the instruction; the trader decides and places it. That keeps the risk, and the accountability, with a person.</p></article><article data-reveal><h3>Judge in rupees after costs, not win rate</h3><p>Random entries with a 3% target and a 30% stop won 78% of the time and still lost ₹95 a trade. Win rate comes from the shape of the exit.</p></article><article data-reveal><h3>Rebuild around exits</h3><p>With an even exit, every strategy tested won 42 to 51% of the time against 45% for random entries. No direction edge was found, so version 2 focuses on exits.</p></article><article data-reveal><h3>One code path for live and replay</h3><p>A result is only worth trusting if the replay runs exactly what the live desk runs.</p></article><article data-reveal><h3>Write down what failed</h3><p>A lessons file takes one line per finding, and only when it has been measured.</p></article></div></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>08 / Success metrics</p>
       <div class="case-body">
         <h2 data-reveal><span>How I would know</span> <em>it worked.</em></h2>
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
-            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Honest win rate</th><td>Counted only on trades actually taken</td><td class="is-done">53%, corrected from a reported 74%</td></tr><tr><th scope="row">Profit after costs</th><td>Positive over an out-of-sample period</td><td class="is-open">Not proven: none of nine fitted exits held on the next six months</td></tr><tr><th scope="row">Setups passing all six pass/fail checks</th><td>At least one</td><td class="is-open">None so far</td></tr><tr><th scope="row">Worst losing run at one lot</th><td>Smaller than the account</td><td class="is-done">₹25,000 to ₹43,000 against a ₹10,000 account</td></tr></tbody>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
+            <tbody><tr><th scope="row">Honest win rate</th><td>Counted only on trades actually taken</td></tr><tr><th scope="row">Profit after costs</th><td>Positive over an out-of-sample period</td></tr><tr><th scope="row">Setups passing all six pass/fail checks</th><td>At least one</td></tr><tr><th scope="row">Worst losing run at one lot</th><td>Smaller than the account</td></tr></tbody>
+          </table>
+        </div></div>
+    </section>
+    <div class="case-stage" id="launch">
+      <p class="eyebrow" data-reveal>Stage 2 of 3</p>
+      <h2 data-reveal><span>The</span> <em>launch.</em></h2>
+      <p data-reveal>What shipped, how it was rolled out, and what had to be true first.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>09 / What I built</p>
+      <div class="case-body">
+        <h2 data-reveal><span>The product,</span> <em>as built.</em></h2>
+        <ul class="built" data-reveal><li>A live desk: index prices polled every second, option chain, a signal ticket with strike, lots, stop and target.</li><li>A replay room that plays any stored day through the same logic as the live desk.</li><li>A ledger that replays the rules over two years of data, trade by trade.</li><li>A practice mode on a copy of the account, clearly labelled, that never touches the real one.</li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>10 / Rollout and readiness</p>
+      <div class="case-body">
+        <p class="launch-status" data-reveal><span>Status</span>A personal tool; no public release</p>
+        <p class="case-after" data-reveal>There was no launch in the usual sense. It runs on my own machine and is used for my own trading and for the capstone.</p>
+        <h3 class="case-sub" data-reveal>Readiness checklist</h3>
+        <ul class="checklist" data-reveal><li class="">One code path for the live desk and the replay.</li><li class="">Practice mode separated from the real account.</li><li class="">Access keys kept on the machine and never shown or logged.</li></ul></div>
+    </section>
+    <div class="case-stage" id="after">
+      <p class="eyebrow" data-reveal>Stage 3 of 3</p>
+      <h2 data-reveal><span>After</span> <em>launch.</em></h2>
+      <p data-reveal>Results against the metrics, what changed, what is still unknown, and what comes next.</p>
+    </div>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>11 / Results</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the metrics</span> <em>say so far.</em></h2>
+        <div class="metrics-wrap" data-reveal>
+          <table class="metrics">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
+            <tbody><tr><th scope="row">Honest win rate</th><td class="is-done">53%, corrected from a reported 74%</td></tr><tr><th scope="row">Profit after costs</th><td class="is-open">Not proven: none of nine fitted exits held on the next six months</td></tr><tr><th scope="row">Setups passing all six pass/fail checks</th><td class="is-open">None so far</td></tr><tr><th scope="row">Worst losing run at one lot</th><td class="is-done">₹25,000 to ₹43,000 against a ₹10,000 account</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>Version 2&#x27;s two-year replay shows 487 trades with 44.1% winners. That is a backtest on stored data, not a live result, and the page treats it that way.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>07 / Risks and lessons</p>
+      <p class="eyebrow" data-reveal>12 / Since launch</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
+        <ul class="built built--one" data-reveal><li>Live prices moved to a different broker&#x27;s data from 16 Nov 2026.</li><li>Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.</li><li>A lessons file now records each finding, one line at a time, only once measured.</li></ul>
+        <h3 class="case-sub" data-reveal>Feedback</h3>
+        <p class="case-after" data-reveal>This has one user: me. It has not been tested with other traders.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>13 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Backtested growth is not evidence of future profit. No setup has enough trades to be called proven.</li><li>A candle built from one price a second can miss a high or low that lasted less than a second.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>The most valuable release was the one that proved the earlier numbers wrong.</em></li><li><em>A metric that can be gamed by its own definition, like win rate, should not be the headline.</em></li></ul>
+        <ul class="learned" data-reveal><li><em>The most valuable release was the one that proved the earlier numbers wrong.</em></li><li><em>A metric that can be gamed by its own definition, like win rate, should not be the headline.</em></li></ul></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>14 / What is next</p>
+      <div class="case-body">
+        <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
+        <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
+        <ol class="jobs" data-reveal><li>Find one setup that passes all six pass/fail checks.</li><li>Collect enough live trades to compare against the replay.</li><li>Test it with a second trader before drawing any wider conclusion.</li></ol>
         <p class="case-note" data-reveal><b>Sources.</b> The project&#x27;s documentation, its lessons file, and the capstone record.</p></div>
     </section>
 
