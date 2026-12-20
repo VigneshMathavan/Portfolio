@@ -1144,6 +1144,24 @@ SHOTS = {
     "kadhaisolai-live": [
         ("kadhaisolai-live.webp", 720, 1280, "The Live Radio scene: live clock, now playing and next up. Design preview."),
     ],
+    "zoro": [
+        ("zoro-floor.webp", 1600, 1000, "The counter's Floor screen: every station, its rate and its state. Captured from the app with no sessions running."),
+    ],
+    "kadhaisolai-studio": [
+        ("kadhaisolai-studio-home.webp", 1600, 1000, "The narrator's Home screen, including the warning for a recording that may not have saved. The app's built-in demo data."),
+    ],
+    "eskay": [
+        ("eskay-dashboard.webp", 1600, 1000, "The dashboard: stock value, what needs attention, and batches closest to expiry. Demo mode, sample data."),
+        ("eskay-tender.webp", 1600, 1000, "Reviewing a tender: each line matched to the catalogue and checked against free stock. Demo mode, sample data."),
+    ],
+    "apex-control": [
+        ("apex-control-overview.webp", 1600, 1000, "The Overview: the year, uptime, retainers and what needs attention. Sample projects, not client data."),
+        ("apex-control-monitor.webp", 1600, 1000, "The Monitor: each site's last 40 checks, uptime and response time. Sample sites."),
+    ],
+    "kronos-command": [
+        ("kronos-picker.webp", 1600, 1000, "The company picker, the first screen. Sample companies."),
+        ("kronos-command.webp", 1600, 1000, "One company's command centre, with the app's own sample data switched on."),
+    ],
     "redmoon-tools": [
         ("darkroom-looks.webp", 1440, 900, "Darkroom proposing looks on the photographer's own frames. Sample photo."),
         ("darkroom-review.webp", 1440, 900, "Darkroom's before and after review for one frame. Sample photo."),
