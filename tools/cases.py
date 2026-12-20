@@ -28,7 +28,8 @@ CASES = [
         "meta": [
             ("Role", "Product lead: discovery, spec, build, launch"),
             ("For", "Crosslens Studio, Thoothukudi"),
-            ("Timeline", "Planning from 7 Nov 2026; version 1.0.0 on 14 Nov; official launch 25 Dec 2026"),
+            ("Timeline", "Engagement from 25 Oct 2026; dashboard planning from 7 Nov; version 1.0.0 on 14 Nov; official launch 25 Dec 2026"),
+            ("Commercial", "Paid client engagement; the agreed fee is paid in full"),
             ("Status", "In use at the studio ahead of the official launch on 25 Dec 2026"),
             ("Built with", "Cloudflare Workers and D1, PWA, pdf-lib"),
         ],
@@ -87,9 +88,10 @@ CASES = [
             "Offline mode.",
         ],
         "metrics": [
-            ("Money moving through the flow", "The owner uses it for real bookings, not a parallel sheet", "₹2.9L booked in the first 3 days of use; number of bookings not recorded"),
-            ("Availability", "No booking lost to downtime", "432 of 432 checks passed, 386 ms average"),
-            ("Double-booked dates", "Zero", "Not measured yet"),
+            ("Money moving through the flow", "Every booking in the flow, with no parallel sheet, by the official launch", "₹2.9L booked in the first 3 days of use; number of bookings not recorded"),
+            ("Availability", "At least 99.5% of checks passing each month", "432 of 432 checks passed, 386 ms average"),
+            ("Double-booked dates", "Zero in the first 90 days", "Not measured yet"),
+            ("Clients can pay without friction", "No client reports a warning on the pay link", "Not met: payment apps sometimes warn clients about the link, reported in Dec 2026"),
             ("Payments marked paid without a bank check", "Zero, by design", "Enforced by the flow; not separately counted"),
         ],
         "after": "A studio guide and handover pack went out before the dashboard, so the team had written instructions on day one. The studio now gets a monthly report.",
@@ -101,9 +103,10 @@ CASES = [
         "learned": [
             "The cheapest reliable check was a person. Designing around the owner's bank check beat automating it away.",
             "Cutting scope by cost per transaction, not by effort, kept the first version free to run.",
+            "A decision can be right at launch and wrong a month later. “No payment gateway” held until clients' payment apps began warning them about the pay link. I reopened it instead of defending it.",
             "Next time I would record the baseline first: how long reconciling the four tools took each week, so the result could be compared.",
         ],
-        "sources": "Planning notes, the release record, monitoring data and the product's own schema.",
+        "sources": "Dated planning and decision notes, the release record, monitoring data and the product's own schema.",
     },
 
     # ───────────────────────────────────────────────────────────────
@@ -126,7 +129,7 @@ CASES = [
             ("223", "sessions timed and billed, 15 Nov to 7 Dec 2026"),
             ("₹73,040", "billed through the system in those 23 days"),
             ("₹328", "average bill per session"),
-            ("78 min", "average time booked per session"),
+            ("15", "versions released in 24 days, 15 Nov to 8 Dec 2026"),
         ],
         "problem": {
             "iam": "The person behind the counter of a gaming lounge with several consoles running at once.",
@@ -137,7 +140,7 @@ CASES = [
                 "Customers had no way to book a slot before turning up.",
             ],
             "because": "Timing, billing and bookings were separate manual steps, so the bill depended on someone remembering when a session started.",
-            "evidence": "From watching the counter run before launch and from the owner's own description of the hand-timed process.",
+            "evidence": "From the owner's description of the hand-timed process, by phone. I did not watch the counter myself before launch.",
         },
         "jobs": [
             "When players sit down, I want to start their station in one action, so nobody argues about when the clock began.",
@@ -174,10 +177,11 @@ CASES = [
         ],
         "metrics": [
             ("Daily use", "Sessions recorded every day, with no gaps", "Sessions on 23 consecutive days, 15 Nov to 7 Dec 2026"),
-            ("Sessions billed through the system", "All sessions, none on paper", "223 sessions, ₹73,040"),
+            ("Sessions billed through the system", "100% of sessions, none on paper", "223 sessions, ₹73,040"),
             ("Payment mix", "Tracked, no target", "69% cash, 31% UPI (154 and 69 sessions)"),
             ("Peak days handled", "No fallback to hand timing", "Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov"),
-            ("Bookings from the customer app", "Share of sessions booked ahead", "Not measured yet"),
+            ("Bookings from the customer app", "One session in ten booked ahead, within 60 days of the app going out", "Not measured yet"),
+            ("Problems fixed quickly", "A fix released within a day of the owner reporting it", "15 versions in 24 days; four on the first day. Time from report to fix was not logged"),
         ],
         "after": "Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.",
         "risks": [
@@ -188,8 +192,9 @@ CASES = [
             "Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000. One exception: Monday 7 Dec took ₹6,620 from 17 sessions, and I have not yet found out why.",
             "Shipping fixes the same day bought more trust than any feature.",
             "Next time I would time a handful of hand-billed sessions before launch, so the saving at the counter could be stated.",
+            "Next time I would write one line after every call from the owner, and release notes for every version. Fifteen releases went out with no note of why.",
         ],
-        "sources": "The system's own session and daily-takings export, dated 8 Dec 2026, and the product's documentation.",
+        "sources": "The system's own session and daily-takings export, dated 8 Dec 2026, the public release list, and the product's documentation.",
     },
 
     # ───────────────────────────────────────────────────────────────
@@ -303,10 +308,10 @@ CASES = [
             "evidence": "From running the channel's own recording process. Not yet validated with narrators outside it.",
         },
         "jobs": [
-            "Start recording the right book without hunting for the project file.",
-            "Mark chapters as I go.",
-            "Trust that a finished session is actually on disk.",
-            "Pick up cleanly after a crash.",
+            "When I sit down to record, I want to start the right book from the app, so I never hunt for a project file or record into the wrong one.",
+            "When a chapter ends, I want to mark it as I go, so I am not finding chapter breaks afterwards.",
+            "When I finish a session, I want proof the file is on disk, so I can close the recorder without worry.",
+            "When the recorder crashes, I want to be told next time what was interrupted, so I know what to check.",
         ],
         "positioning": {
             "for": "an audiobook narrator working in long sessions",
@@ -378,10 +383,10 @@ CASES = [
             "evidence": "From the client's description of the tender process. Time saved per tender has not been measured.",
         },
         "jobs": [
-            "Turn a tender document into a list of lines I can check.",
-            "See which lines can be supplied in full, in part, or not at all.",
-            "Quote from the batches that expire first but still meet the shelf-life rule.",
-            "Hand over a quotation as a PDF or spreadsheet.",
+            "When a tender arrives, in whatever format, I want it turned into a list of lines, so I check it and do not retype it.",
+            "When I review the lines, I want to see which can be supplied in full, in part or not at all, so I quote only what we hold.",
+            "When stock is allocated, I want the earliest-expiring batches that still meet the shelf-life rule, so old stock moves without breaking the tender.",
+            "When the quotation is ready, I want it as a PDF or spreadsheet, so I can send it as it is.",
         ],
         "positioning": {
             "for": "a pharmaceutical distributor answering government tenders",
@@ -412,8 +417,8 @@ CASES = [
             "Cloud hosting or multi-site sync.",
         ],
         "metrics": [
-            ("Time from tender to quotation", "Shorter than the manual process", "Not measured yet"),
-            ("Lines matched without correction", "Rising as corrections are remembered", "Not measured yet"),
+            ("Time from tender to quotation", "Half the manual time or less, on the same tender", "Not measured yet"),
+            ("Lines matched without correction", "Four lines in five by the fifth tender", "Not measured yet"),
             ("Quotations issued with a wrong strength", "Zero", "Prevented by design; not yet counted in use"),
         ],
         "after": "",
@@ -457,9 +462,9 @@ CASES = [
             "evidence": "From running the channel. Listener demand for a live stream has not been measured.",
         },
         "jobs": [
-            "Go live and stay live without keeping my computer on.",
-            "Play parts 1, 2 and 3 in order.",
-            "Reorder the queue when I want a particular story next.",
+            "When I am away from my computer, I want the stream to stay live, so listeners can tune in at any hour.",
+            "When a story has several parts, I want them played in order, so nobody hears part 3 before part 1.",
+            "When I want a particular story next, I want to reorder the queue, so I do not have to stop the stream.",
         ],
         "positioning": {
             "for": "a channel owner with a long audio back catalogue",
@@ -487,8 +492,8 @@ CASES = [
             "Scheduling specific stories for specific hours.",
         ],
         "metrics": [
-            ("Hours live without intervention", "Continuous", "Not measured yet"),
-            ("Concurrent listeners", "Tracked", "Not measured yet"),
+            ("Hours live without intervention", "168 hours, one full week, with no restart", "Not measured yet"),
+            ("Concurrent listeners", "Measured for the first month, then a target is set", "Not measured yet"),
             ("Monthly cost", "Zero", "Within the free tier by design"),
         ],
         "after": "",
@@ -538,10 +543,10 @@ CASES = [
             "evidence": "From running the studio. This is my own problem, so the user research is first-hand.",
         },
         "jobs": [
-            "See at a glance whether every client's site is up.",
-            "Record what was released, and when.",
-            "Send a client a monthly account of uptime and changes.",
-            "Quote a new project from a consistent price list.",
+            "When a client asks whether their site is up, I want the answer on one screen, so I am not opening each project.",
+            "When something ships, I want it recorded with its date, so I can say what changed and when.",
+            "When the month ends, I want a report of uptime and changes for each client, so they see it without asking.",
+            "When a new project is quoted, I want prices from one list, so two clients are not quoted differently for the same thing.",
         ],
         "positioning": {
             "for": "a small studio maintaining several client products",
@@ -570,7 +575,7 @@ CASES = [
         ],
         "metrics": [
             ("Monitored uptime", "Reported monthly", "100% of 432 checks on the first monitored client"),
-            ("Monthly reports sent on time", "Every month", "First report produced for November 2026; delivery date not recorded"),
+            ("Monthly reports sent on time", "Every client, every month, in the first week", "First report produced for November 2026; delivery date not recorded"),
             ("Renewals missed", "Zero", "Not measured yet"),
         ],
         "after": "The uptime figures on this portfolio's homepage are read from Apex Control.",
@@ -612,9 +617,9 @@ CASES = [
             "evidence": "From my own agency work. Not yet validated with other agencies.",
         },
         "jobs": [
-            "Choose which company I am working for and see only its work.",
-            "See what content is planned, in progress and published.",
-            "Reuse a playbook without copying a client's data into another's.",
+            "When I start work, I want to choose the company first, so I see only that client's work.",
+            "When I pick a client back up, I want to see what is planned, in progress and published, so I resume without rebuilding the picture.",
+            "When a playbook works, I want to reuse it for another client, so nothing of the first client's is copied across.",
         ],
         "positioning": {
             "for": "a small marketing agency with several clients",
@@ -641,8 +646,8 @@ CASES = [
             "Billing.",
         ],
         "metrics": [
-            ("Time to resume a client's work", "Shorter than before", "Not measured yet"),
-            ("Content shipped per client per week", "Tracked", "Not measured yet"),
+            ("Time to resume a client's work", "Under a minute from opening the app to the right client's pipeline", "Not measured yet"),
+            ("Content shipped per client per week", "Counted weekly for a month, then a target is set", "Not measured yet"),
         ],
         "after": "",
         "risks": [
@@ -686,9 +691,9 @@ CASES = [
             "evidence": "From our own productions. These tools were built to remove costs we were paying.",
         },
         "jobs": [
-            "Turn a story into a video I can publish.",
-            "Keep a character looking the same for a whole story.",
-            "Give a folder of photos one consistent grade without touching the originals.",
+            "When I have a story, I want it taken through to a video I can publish, so no step depends on a paid service.",
+            "When a story runs over many scenes, I want each character to look the same throughout, so it reads as one piece.",
+            "When a shoot comes back, I want one consistent grade across the folder, so I am not editing frame by frame and the originals stay untouched.",
         ],
         "positioning": {
             "for": "a small production house",
@@ -717,7 +722,7 @@ CASES = [
         ],
         "metrics": [
             ("Cost per finished video", "No per-use fees", "No per-use fees by design; hardware and time not costed"),
-            ("Time from narration to published video", "Tracked", "Not measured yet"),
+            ("Time from narration to published video", "Measured on the next five productions, then a target is set", "Not measured yet"),
             ("Animation pipeline", "End to end, offline", "All eight milestones complete"),
         ],
         "after": "",
@@ -783,10 +788,15 @@ LIFECYCLE = {
             "Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.",
             "Site audits run from Apex Control, our own monitoring tool, on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.",
             "A monthly report to the studio started with November 2026.",
+            "6 Dec 2026: album picks by family member went live. In use, one family member's photo picks were replacing another's on the same link. The owner chose one link with a “Who is picking?” step and a priority order that only the studio sets. It was checked with 76 local tests and 38 on the hosted version, and links already sent to clients were left as they were.",
+            "17 Dec 2026: a second private link, for finished and edited photos, was agreed with the owner. Planned, not built.",
+            "19 Dec 2026: clients' payment apps sometimes showed a warning on the pay link, because the studio is paid on personal payment IDs, not merchant ones. That cannot be fixed in code. I compared a payment gateway with a free merchant ID and recommended adding the gateway as a second way to pay. Nothing is built yet.",
         ],
-        "feedback": "No structured feedback has been recorded yet.",
+        "feedback": "The owner gives feedback by phone and in planning sessions. Three sessions are kept as dated decision notes (6, 17 and 19 Dec 2026), and each is listed above. The calls have no transcript, so there are no quotes on this page.",
         "next_kind": "backlog",
         "next": [
+            "A verified way to pay online, so clients' payment apps stop warning them.",
+            "The final-photos link agreed on 17 Dec 2026.",
             "A pipeline board to drag bookings from enquiry to closed.",
             "Saved views such as “Owes money” and “Editing this week”.",
             "A client timeline: every note, message, payment and status change on one page.",
@@ -828,10 +838,10 @@ LIFECYCLE = {
             ],
         },
         "changes": [
-            "The system is now on version 1.2.2.",
+            "15 versions were released between 15 Nov and 8 Dec 2026: four on the first day, and five across 7 and 8 Dec. The system is now on version 1.2.2.",
             "23 trading days of data now show the weekly pattern: the four highest-takings days were all Saturdays or Sundays.",
         ],
-        "feedback": "No structured feedback has been recorded yet.",
+        "feedback": "The owner reports problems and requests by phone, and each became a release. The calls were not written down, so there are no quotes on this page and no record of which call led to which version.",
         "next_kind": "proposed",
         "next": [
             "Measure how many sessions arrive through the customer app.",

@@ -50,7 +50,7 @@
       <p class="eyebrow" data-reveal>Case study 01 / 09 · Client product · Payments</p>
       <h1 data-reveal><span>One place for every client,</span> <em>date and rupee.</em></h1>
       <p class="case-summary" data-reveal>A private dashboard for a wedding photography studio that replaced a spreadsheet, a calendar, a personal payment QR and a WhatsApp inbox with one booking-to-payment flow.</p>
-      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Crosslens Studio, Thoothukudi</dd></div><div><dt>Timeline</dt><dd>Planning from 7 Nov 2026; version 1.0.0 on 14 Nov; official launch 25 Dec 2026</dd></div><div><dt>Status</dt><dd>In use at the studio ahead of the official launch on 25 Dec 2026</dd></div><div><dt>Built with</dt><dd>Cloudflare Workers and D1, PWA, pdf-lib</dd></div></dl>
+      <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Crosslens Studio, Thoothukudi</dd></div><div><dt>Timeline</dt><dd>Engagement from 25 Oct 2026; dashboard planning from 7 Nov; version 1.0.0 on 14 Nov; official launch 25 Dec 2026</dd></div><div><dt>Commercial</dt><dd>Paid client engagement; the agreed fee is paid in full</dd></div><div><dt>Status</dt><dd>In use at the studio ahead of the official launch on 25 Dec 2026</dd></div><div><dt>Built with</dt><dd>Cloudflare Workers and D1, PWA, pdf-lib</dd></div></dl>
     <ul class="stats-grid case-figs" style="--cols:3" data-reveal>
       <li><strong>₹2.9L</strong><span>booked through the flow in its first 3 days at the studio</span></li><li><strong>432 of 432</strong><span>uptime checks passed, 23 Nov to 18 Dec 2026</span></li><li><strong>386 ms</strong><span>average response time over those checks</span></li>
     </ul>
@@ -136,7 +136,7 @@
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
-            <tbody><tr><th scope="row">Money moving through the flow</th><td>The owner uses it for real bookings, not a parallel sheet</td></tr><tr><th scope="row">Availability</th><td>No booking lost to downtime</td></tr><tr><th scope="row">Double-booked dates</th><td>Zero</td></tr><tr><th scope="row">Payments marked paid without a bank check</th><td>Zero, by design</td></tr></tbody>
+            <tbody><tr><th scope="row">Money moving through the flow</th><td>Every booking in the flow, with no parallel sheet, by the official launch</td></tr><tr><th scope="row">Availability</th><td>At least 99.5% of checks passing each month</td></tr><tr><th scope="row">Double-booked dates</th><td>Zero in the first 90 days</td></tr><tr><th scope="row">Clients can pay without friction</th><td>No client reports a warning on the pay link</td></tr><tr><th scope="row">Payments marked paid without a bank check</th><td>Zero, by design</td></tr></tbody>
           </table>
         </div></div>
     </section>
@@ -177,7 +177,7 @@
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Money moving through the flow</th><td class="is-done">₹2.9L booked in the first 3 days of use; number of bookings not recorded</td></tr><tr><th scope="row">Availability</th><td class="is-done">432 of 432 checks passed, 386 ms average</td></tr><tr><th scope="row">Double-booked dates</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Payments marked paid without a bank check</th><td class="is-design">Enforced by the flow; not separately counted</td></tr></tbody>
+            <tbody><tr><th scope="row">Money moving through the flow</th><td class="is-done">₹2.9L booked in the first 3 days of use; number of bookings not recorded</td></tr><tr><th scope="row">Availability</th><td class="is-done">432 of 432 checks passed, 386 ms average</td></tr><tr><th scope="row">Double-booked dates</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Clients can pay without friction</th><td class="is-open">Not met: payment apps sometimes warn clients about the link, reported in Dec 2026</td></tr><tr><th scope="row">Payments marked paid without a bank check</th><td class="is-design">Enforced by the flow; not separately counted</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>A studio guide and handover pack went out before the dashboard, so the team had written instructions on day one. The studio now gets a monthly report.</p></div>
@@ -186,9 +186,9 @@
       <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
-        <ul class="built built--one" data-reveal><li>Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.</li><li>Site audits run from Apex Control, our own monitoring tool, on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.</li><li>A monthly report to the studio started with November 2026.</li></ul>
+        <ul class="built built--one" data-reveal><li>Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.</li><li>Site audits run from Apex Control, our own monitoring tool, on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.</li><li>A monthly report to the studio started with November 2026.</li><li>6 Dec 2026: album picks by family member went live. In use, one family member&#x27;s photo picks were replacing another&#x27;s on the same link. The owner chose one link with a “Who is picking?” step and a priority order that only the studio sets. It was checked with 76 local tests and 38 on the hosted version, and links already sent to clients were left as they were.</li><li>17 Dec 2026: a second private link, for finished and edited photos, was agreed with the owner. Planned, not built.</li><li>19 Dec 2026: clients&#x27; payment apps sometimes showed a warning on the pay link, because the studio is paid on personal payment IDs, not merchant ones. That cannot be fixed in code. I compared a payment gateway with a free merchant ID and recommended adding the gateway as a second way to pay. Nothing is built yet.</li></ul>
         <h3 class="case-sub" data-reveal>Feedback</h3>
-        <p class="case-after" data-reveal>No structured feedback has been recorded yet.</p></div>
+        <p class="case-after" data-reveal>The owner gives feedback by phone and in planning sessions. Three sessions are kept as dated decision notes (6, 17 and 19 Dec 2026), and each is listed above. The calls have no transcript, so there are no quotes on this page.</p></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
@@ -196,15 +196,15 @@
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Every payment waits on one person. If volume grows, owner confirmation becomes the bottleneck and a gateway is worth its fee.</li><li>The ₹2.9L figure covers three days, counts bookings and not money received, and has no baseline: the studio would have taken bookings without the dashboard.</li><li>Uptime is sampled about 17 times a day from one machine, and monitoring began nine days after version 1.0.0.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>The cheapest reliable check was a person. Designing around the owner&#x27;s bank check beat automating it away.</em></li><li><em>Cutting scope by cost per transaction, not by effort, kept the first version free to run.</em></li><li><em>Next time I would record the baseline first: how long reconciling the four tools took each week, so the result could be compared.</em></li></ul></div>
+        <ul class="learned" data-reveal><li><em>The cheapest reliable check was a person. Designing around the owner&#x27;s bank check beat automating it away.</em></li><li><em>Cutting scope by cost per transaction, not by effort, kept the first version free to run.</em></li><li><em>A decision can be right at launch and wrong a month later. “No payment gateway” held until clients&#x27; payment apps began warning them about the pay link. I reopened it instead of defending it.</em></li><li><em>Next time I would record the baseline first: how long reconciling the four tools took each week, so the result could be compared.</em></li></ul></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>15 / What is next</p>
       <div class="case-body">
         <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
         <h3 class="case-sub case-sub--first" data-reveal>From the product backlog</h3>
-        <ol class="jobs" data-reveal><li>A pipeline board to drag bookings from enquiry to closed.</li><li>Saved views such as “Owes money” and “Editing this week”.</li><li>A client timeline: every note, message, payment and status change on one page.</li><li>Tasks and notes assigned to a crew member.</li><li>Spreadsheet import with a preview before anything is saved.</li><li>Automatic reminders, such as a balance reminder three days before a shoot.</li><li>Shoot dates kept in step with the studio&#x27;s Google Calendar.</li></ol>
-        <p class="case-note" data-reveal><b>Sources.</b> Planning notes, the release record, monitoring data and the product&#x27;s own schema.</p></div>
+        <ol class="jobs" data-reveal><li>A verified way to pay online, so clients&#x27; payment apps stop warning them.</li><li>The final-photos link agreed on 17 Dec 2026.</li><li>A pipeline board to drag bookings from enquiry to closed.</li><li>Saved views such as “Owes money” and “Editing this week”.</li><li>A client timeline: every note, message, payment and status change on one page.</li><li>Tasks and notes assigned to a crew member.</li><li>Spreadsheet import with a preview before anything is saved.</li><li>Automatic reminders, such as a balance reminder three days before a shoot.</li><li>Shoot dates kept in step with the studio&#x27;s Google Calendar.</li></ol>
+        <p class="case-note" data-reveal><b>Sources.</b> Dated planning and decision notes, the release record, monitoring data and the product&#x27;s own schema.</p></div>
     </section>
 
     <nav class="case-nav" aria-label="More case studies">

@@ -52,7 +52,7 @@
       <p class="case-summary" data-reveal>A command centre for a gaming lounge that replaced hand-timed sessions: it starts, times and bills every station, and takes bookings from customers&#x27; phones.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product lead: discovery, spec, build, launch</dd></div><div><dt>For</dt><dd>Zoro Gaming Multiverse</dd></div><div><dt>Timeline</dt><dd>Started 14 Nov 2026; in use from 15 Nov 2026</dd></div><div><dt>Status</dt><dd>Live and used every day</dd></div><div><dt>Built with</dt><dd>React, Electron, TypeScript, Cloudflare</dd></div></dl>
     <ul class="stats-grid case-figs" style="--cols:4" data-reveal>
-      <li><strong>223</strong><span>sessions timed and billed, 15 Nov to 7 Dec 2026</span></li><li><strong>₹73,040</strong><span>billed through the system in those 23 days</span></li><li><strong>₹328</strong><span>average bill per session</span></li><li><strong>78 min</strong><span>average time booked per session</span></li>
+      <li><strong>223</strong><span>sessions timed and billed, 15 Nov to 7 Dec 2026</span></li><li><strong>₹73,040</strong><span>billed through the system in those 23 days</span></li><li><strong>₹328</strong><span>average bill per session</span></li><li><strong>15</strong><span>versions released in 24 days, 15 Nov to 8 Dec 2026</span></li>
     </ul>
     </section>
     <section class="case-shots" data-count="1" aria-label="Product images">
@@ -85,7 +85,7 @@
       <div class="case-body">
         <h2 data-reveal><span>What I found</span> <em>before designing.</em></h2>
         <ol class="jobs" data-reveal><li>Sessions were started and timed by hand, and the bill was worked out at the end.</li><li>The lounge runs four PS5 consoles and a racing sim from one counter.</li><li>Customers pay at the counter, by cash or UPI.</li></ol>
-        <p class="case-note" data-reveal><b>How I know.</b> From watching the counter run before launch and from the owner&#x27;s own description of the hand-timed process.</p>
+        <p class="case-note" data-reveal><b>How I know.</b> From the owner&#x27;s description of the hand-timed process, by phone. I did not watch the counter myself before launch.</p>
         <h3 class="case-sub" data-reveal>What they could use instead</h3>
         <dl class="alts" data-reveal><div><dt>A stopwatch and a notebook</dt><dd>What the lounge already did: free, and dependent on someone remembering each start time.</dd></div><div><dt>A general billing app</dt><dd>Bills items well but has no idea a station is running, so time still has to be worked out by hand.</dd></div></dl></div>
     </section>
@@ -136,7 +136,7 @@
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">What good looks like</th></tr></thead>
-            <tbody><tr><th scope="row">Daily use</th><td>Sessions recorded every day, with no gaps</td></tr><tr><th scope="row">Sessions billed through the system</th><td>All sessions, none on paper</td></tr><tr><th scope="row">Payment mix</th><td>Tracked, no target</td></tr><tr><th scope="row">Peak days handled</th><td>No fallback to hand timing</td></tr><tr><th scope="row">Bookings from the customer app</th><td>Share of sessions booked ahead</td></tr></tbody>
+            <tbody><tr><th scope="row">Daily use</th><td>Sessions recorded every day, with no gaps</td></tr><tr><th scope="row">Sessions billed through the system</th><td>100% of sessions, none on paper</td></tr><tr><th scope="row">Payment mix</th><td>Tracked, no target</td></tr><tr><th scope="row">Peak days handled</th><td>No fallback to hand timing</td></tr><tr><th scope="row">Bookings from the customer app</th><td>One session in ten booked ahead, within 60 days of the app going out</td></tr><tr><th scope="row">Problems fixed quickly</th><td>A fix released within a day of the owner reporting it</td></tr></tbody>
           </table>
         </div></div>
     </section>
@@ -177,7 +177,7 @@
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Daily use</th><td class="is-done">Sessions on 23 consecutive days, 15 Nov to 7 Dec 2026</td></tr><tr><th scope="row">Sessions billed through the system</th><td class="is-done">223 sessions, ₹73,040</td></tr><tr><th scope="row">Payment mix</th><td class="is-done">69% cash, 31% UPI (154 and 69 sessions)</td></tr><tr><th scope="row">Peak days handled</th><td class="is-done">Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov</td></tr><tr><th scope="row">Bookings from the customer app</th><td class="is-open">Not measured yet</td></tr></tbody>
+            <tbody><tr><th scope="row">Daily use</th><td class="is-done">Sessions on 23 consecutive days, 15 Nov to 7 Dec 2026</td></tr><tr><th scope="row">Sessions billed through the system</th><td class="is-done">223 sessions, ₹73,040</td></tr><tr><th scope="row">Payment mix</th><td class="is-done">69% cash, 31% UPI (154 and 69 sessions)</td></tr><tr><th scope="row">Peak days handled</th><td class="is-done">Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov</td></tr><tr><th scope="row">Bookings from the customer app</th><td class="is-open">Not measured yet</td></tr><tr><th scope="row">Problems fixed quickly</th><td class="is-done">15 versions in 24 days; four on the first day. Time from report to fix was not logged</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.</p></div>
@@ -186,9 +186,9 @@
       <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
-        <ul class="built built--one" data-reveal><li>The system is now on version 1.2.2.</li><li>23 trading days of data now show the weekly pattern: the four highest-takings days were all Saturdays or Sundays.</li></ul>
+        <ul class="built built--one" data-reveal><li>15 versions were released between 15 Nov and 8 Dec 2026: four on the first day, and five across 7 and 8 Dec. The system is now on version 1.2.2.</li><li>23 trading days of data now show the weekly pattern: the four highest-takings days were all Saturdays or Sundays.</li></ul>
         <h3 class="case-sub" data-reveal>Feedback</h3>
-        <p class="case-after" data-reveal>No structured feedback has been recorded yet.</p></div>
+        <p class="case-after" data-reveal>The owner reports problems and requests by phone, and each became a release. The calls were not written down, so there are no quotes on this page and no record of which call led to which version.</p></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
@@ -196,7 +196,7 @@
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>The figures come from a data export dated 8 Dec 2026, not a live feed.</li><li>Whether the customer app changes how busy the quiet weekdays are is still unknown.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000. One exception: Monday 7 Dec took ₹6,620 from 17 sessions, and I have not yet found out why.</em></li><li><em>Shipping fixes the same day bought more trust than any feature.</em></li><li><em>Next time I would time a handful of hand-billed sessions before launch, so the saving at the counter could be stated.</em></li></ul></div>
+        <ul class="learned" data-reveal><li><em>Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000. One exception: Monday 7 Dec took ₹6,620 from 17 sessions, and I have not yet found out why.</em></li><li><em>Shipping fixes the same day bought more trust than any feature.</em></li><li><em>Next time I would time a handful of hand-billed sessions before launch, so the saving at the counter could be stated.</em></li><li><em>Next time I would write one line after every call from the owner, and release notes for every version. Fifteen releases went out with no note of why.</em></li></ul></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>15 / What is next</p>
@@ -204,7 +204,7 @@
         <h2 data-reveal><span>Where it goes</span> <em>from here.</em></h2>
         <h3 class="case-sub case-sub--first" data-reveal>Proposed next steps</h3>
         <ol class="jobs" data-reveal><li>Measure how many sessions arrive through the customer app.</li><li>Use the weekday and weekend pattern to test an offer on quiet days.</li><li>Replace the dated export with a live feed of the figures.</li></ol>
-        <p class="case-note" data-reveal><b>Sources.</b> The system&#x27;s own session and daily-takings export, dated 8 Dec 2026, and the product&#x27;s documentation.</p></div>
+        <p class="case-note" data-reveal><b>Sources.</b> The system&#x27;s own session and daily-takings export, dated 8 Dec 2026, the public release list, and the product&#x27;s documentation.</p></div>
     </section>
 
     <nav class="case-nav" aria-label="More case studies">

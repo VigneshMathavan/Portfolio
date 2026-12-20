@@ -52,7 +52,7 @@ def stage(num, sid, title, note):
 
 def metric_state(r):
     low = r.lower()
-    if low.startswith(('not measured', 'still open', 'none so far', 'not proven')):
+    if low.startswith(('not measured', 'still open', 'none so far', 'not proven', 'not met')):
         return 'is-open'                      # no evidence yet
     if 'by design' in low or low.startswith('enforced'):
         return 'is-design'                    # built in, but not a measurement
