@@ -326,3 +326,6 @@
   .case-shots figure, .case-shots[data-count="1"] figure, .case-shots[data-count="1"] figure.is-tall, .case-shots figure:only-of-type { grid-column: 1 / -1; }
   .case-shots figure.is-offset { margin-top: 0; }
 }
+
+.case-logo { filter: grayscale(1) brightness(1.15); }
+.case-logo[src$="apex.svg"], .case-logo[src$="crosslens.svg"], .case-logo[src$="kronos.svg"], .case-logo[src$="kadhaisolai.png"] { filter: brightness(0) invert(1); }

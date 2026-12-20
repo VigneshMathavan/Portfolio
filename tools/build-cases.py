@@ -16,7 +16,6 @@ from html import escape as e
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cases import CASES, RESEARCH
-from art import ART
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pad = lambda n: str(n).zfill(2)
@@ -325,10 +324,11 @@ def page(c, i):
 
 def card(c, i):
     big, small = c['poster']
-    pshot = ART[c['slug']]() if c['slug'] in ART else ''          # a drawn illustration, not a screenshot
-    plogo = f'<img class="poster-logo" src="assets/logos/{c["logo"][0]}" alt="" loading="lazy" />' if c['logo'] else ''
+    has_art = os.path.exists(os.path.join(ROOT, 'assets', 'art', c['slug'] + '.webp'))
+    pshot = f'<img class="poster-art" src="assets/art/{c["slug"]}.webp" alt="" loading="lazy" />' if has_art else ''   # made on the Red Moon studio engine
+    plogo = f'<img class="poster-logo" src="assets/logos/{c["logo"][0]}" alt="" loading="lazy" />' if c['logo'] and not has_art else ''   # the logo is set into the visual itself
     return f'''        <a class="project-card" href="work/{c['slug']}.html" data-format="tile">
-          <div class="project-image poster-panel{" has-art" if c["slug"] in ART else ""}" data-reveal data-interactive>
+          <div class="project-image poster-panel{" has-art" if has_art else ""}" data-reveal data-interactive>
             {pshot}{plogo}<div class="poster"><b>{e(big)}</b><span>{e(small)}</span></div>
             <ul class="project-tags">{''.join(f'<li>{e(t.strip())}</li>' for t in c['kind'].split('·'))}</ul>
             <span class="image-action" aria-hidden="true"><span class="image-action-arrow">{ARROW}</span><span class="image-action-label">View</span></span>
