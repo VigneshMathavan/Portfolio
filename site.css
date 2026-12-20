@@ -1044,3 +1044,10 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 .project-stat b { font-weight: 500; color: #fff; margin-right: 4px; }
 @media (max-width: 800px) { .project-stat { padding-left: 0; } .poster-logo { height: 24px; left: 16px; bottom: 16px; } }
 [data-format="tile"] .project-image.has-art { aspect-ratio: 16 / 10; }
+
+/* Second group of work: internal tools and work in progress */
+.work-sub { margin: 110px 0 56px; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 40px; }
+.work-sub h3 { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+.work-sub p { margin: 0; max-width: 56ch; font-size: 15px; color: var(--muted); }
+.work-sub + .work-row { margin-top: 0; }
+@media (max-width: 900px) { .work-sub { margin: 72px 0 40px; } }

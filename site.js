@@ -56,6 +56,11 @@
           `<li><strong data-v="${h.value}" data-f="${esc(h.format)}">${fmt(h.value, h.format)}</strong>` +
           `<span>${esc(h.label)}</span><em>${esc(h.source || '')}</em></li>`).join('');
 
+        const asOf = document.getElementById('statsAsOf'), P = data.products || {};
+        const dm = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        if (asOf && P.zoro && P.zoro.as_of && P.crosslens && P.crosslens.as_of) {
+          asOf.textContent = ` · Zoro to ${dm(P.zoro.as_of)}, Crosslens to ${dm(P.crosslens.as_of)}`;
+        }
         const when = new Date(data.updated);
         const out = document.getElementById('statsUpdated');
         if (out && !isNaN(when)) {

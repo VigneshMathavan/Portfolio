@@ -100,19 +100,19 @@ def main():
     H = stats['headline']
     if gmv:
         H.append({'key': 'gmv', 'value': gmv, 'format': 'inr',
-                  'label': 'Paid through products I built', 'source': 'Crosslens + Zoro'})
+                  'label': 'Booked and billed through products I built', 'source': 'Crosslens booked + Zoro billed'})
     if z:
         H.append({'key': 'sessions', 'value': z['sessions'], 'format': 'int',
                   'label': 'Gaming sessions timed and billed', 'source': 'Zoro Gaming'})
     if cx:
         H.append({'key': 'uptime', 'value': cx['uptime_pct'], 'format': 'pct',
-                  'label': 'Uptime across %s checks' % f"{cx['checks']:,}", 'source': 'Crosslens Studio'})
+                  'label': 'Of %s uptime checks passed' % f"{cx['checks']:,}", 'source': 'Crosslens Studio'})
     if manual.get('kadhaisolai_chapters'):
         H.append({'key': 'chapters', 'value': int(manual['kadhaisolai_chapters']), 'format': 'int',
-                  'label': 'Audiobook chapters produced', 'source': 'KadhaiSolai'})
+                  'label': 'Audiobook chapters produced', 'source': 'KadhaiSolai Dashboard'})
     if manual.get('live_products'):
         H.append({'key': 'live', 'value': int(manual['live_products']), 'format': 'int',
-                  'label': 'Products in daily use', 'source': 'Apex Digital Systems'})
+                  'label': 'Products in daily use', 'source': manual.get('live_products_names', 'Apex Digital Systems')})
 
     if z:
         stats['products']['zoro'] = z

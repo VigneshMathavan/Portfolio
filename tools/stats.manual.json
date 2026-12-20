@@ -1,10 +1,12 @@
 {
   "_note": "Figures the updater cannot read automatically. Edit these by hand, then run: python tools/update-stats.py",
   "crosslens_booked_inr": 290000,
-  "crosslens_booked_note": "booked in the first 3 days after launch",
-  "crosslens_launched": "2026-11-13",
+  "crosslens_booked_note": "booked in its first 3 days of use",
+  "crosslens_launched": "2026-11-14",
+  "crosslens_official_launch": "2026-12-25",
   "zoro_launched": "2026-11-15",
   "kadhaisolai_chapters": 100,
   "kadhaisolai_since": "2026-10",
-  "live_products": 3
+  "live_products": 3,
+  "live_products_names": "Crosslens, Zoro, Apex Control"
 }

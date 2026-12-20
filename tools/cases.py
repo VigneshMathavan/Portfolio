@@ -23,18 +23,18 @@ CASES = [
         "title": ("One place for every client,", "date and rupee."),
         "kind": "Client product · Payments",
         "year": "2026",
-        "poster": ("₹2.9L", "booked in the first 3 days"),
+        "poster": ("₹2.9L", "booked in its first 3 days of use"),
         "summary": "A private dashboard for a wedding photography studio that replaced a spreadsheet, a calendar, a personal payment QR and a WhatsApp inbox with one booking-to-payment flow.",
         "meta": [
             ("Role", "Product lead: discovery, spec, build, launch"),
             ("For", "Crosslens Studio, Thoothukudi"),
-            ("Timeline", "Planning from 7 Nov 2026; version 1.0.0 in mid-November 2026"),
-            ("Status", "Live and in daily use"),
+            ("Timeline", "Planning from 7 Nov 2026; version 1.0.0 on 14 Nov; official launch 25 Dec 2026"),
+            ("Status", "In use at the studio ahead of the official launch on 25 Dec 2026"),
             ("Built with", "Cloudflare Workers and D1, PWA, pdf-lib"),
         ],
         "figures": [
-            ("₹2.9L", "booked through the flow in the first 3 days after launch"),
-            ("100%", "uptime across 432 monitoring checks since 23 Nov 2026"),
+            ("₹2.9L", "booked through the flow in its first 3 days at the studio"),
+            ("432 of 432", "uptime checks passed, 23 Nov to 18 Dec 2026"),
             ("386 ms", "average response time over those checks"),
         ],
         "problem": {
@@ -49,11 +49,11 @@ CASES = [
             "evidence": "From the planning sessions with the owner in November 2026, which listed the four tools and what each one held.",
         },
         "jobs": [
-            "See whether a date is already taken before confirming a shoot.",
-            "Know, per client, what has been paid and what is still owed.",
-            "Be certain a payment really arrived before marking it paid.",
-            "Send a quotation or invoice without retyping the booking.",
-            "Let a client choose their photos without sharing a public folder.",
+            "When an enquiry comes in, I want to see whether the date is already taken, so I can say yes without checking a second calendar.",
+            "When a client asks what they owe, I want one figure per client for paid and outstanding, so I am not adding up a sheet mid-call.",
+            "When a client says they have paid, I want the payment held until I have checked the bank, so I never deliver against money that did not arrive.",
+            "When a booking is agreed, I want the quotation or invoice made from it, so nothing is retyped.",
+            "When the photos are ready, I want the family to choose theirs on a private link, so no folder is public.",
         ],
         "positioning": {
             "for": "a studio owner who runs bookings and payments personally",
@@ -74,7 +74,7 @@ CASES = [
             "Owner and staff roles, two-step login, an audit log, and daily backups.",
         ],
         "decisions": [
-            ("No payment gateway", "Every gateway payment carries a fee and the studio is paid mostly in cash and personal UPI. A UPI QR plus owner confirmation is free and just as safe."),
+            ("No payment gateway", "Every gateway payment carries a fee and the studio is paid mostly in cash and personal UPI. A UPI QR plus owner confirmation is free, and the owner's bank check is the control."),
             ("A customer's screenshot is never proof", "Money is marked paid only after the owner checks the bank or UPI app. The flow is built around that check instead of trying to skip it."),
             ("A web app, not a desktop installer", "Nothing to install or update on the studio's machines, and the owner can open it on a phone during a shoot."),
             ("No offline copy of client data", "Client data saved on a PC is the easiest thing to steal. It was dropped from the first version."),
@@ -87,19 +87,21 @@ CASES = [
             "Offline mode.",
         ],
         "metrics": [
-            ("Money moving through the flow", "The owner uses it for real bookings, not a parallel sheet", "₹2.9L booked in the first 3 days"),
-            ("Availability", "No booking lost to downtime", "100% of 432 checks, 386 ms average"),
+            ("Money moving through the flow", "The owner uses it for real bookings, not a parallel sheet", "₹2.9L booked in the first 3 days of use; number of bookings not recorded"),
+            ("Availability", "No booking lost to downtime", "432 of 432 checks passed, 386 ms average"),
             ("Double-booked dates", "Zero", "Not measured yet"),
             ("Payments marked paid without a bank check", "Zero, by design", "Enforced by the flow; not separately counted"),
         ],
         "after": "A studio guide and handover pack went out before the dashboard, so the team had written instructions on day one. The studio now gets a monthly report.",
         "risks": [
             "Every payment waits on one person. If volume grows, owner confirmation becomes the bottleneck and a gateway is worth its fee.",
-            "The ₹2.9L figure covers three days. A longer window is needed before calling adoption settled.",
+            "The ₹2.9L figure covers three days, counts bookings and not money received, and has no baseline: the studio would have taken bookings without the dashboard.",
+            "Uptime is sampled about 17 times a day from one machine, and monitoring began nine days after version 1.0.0.",
         ],
         "learned": [
             "The cheapest reliable check was a person. Designing around the owner's bank check beat automating it away.",
             "Cutting scope by cost per transaction, not by effort, kept the first version free to run.",
+            "Next time I would record the baseline first: how long reconciling the four tools took each week, so the result could be compared.",
         ],
         "sources": "Planning notes, the release record, monitoring data and the product's own schema.",
     },
@@ -138,17 +140,17 @@ CASES = [
             "evidence": "From watching the counter run before launch and from the owner's own description of the hand-timed process.",
         },
         "jobs": [
-            "Start a session on a station and see at a glance when each one ends.",
-            "Produce one bill for time, players and snacks.",
-            "See the day's takings without counting a drawer.",
-            "Let regulars book a console or the theatre room from their phone.",
+            "When players sit down, I want to start their station in one action, so nobody argues about when the clock began.",
+            "When a session ends, I want one bill for time, players and snacks, so nothing is added up by hand.",
+            "When the day closes, I want the takings on screen, so I am not counting a drawer.",
+            "When a regular wants a console or the theatre room, I want them to book from their phone, so they do not turn up to a full lounge.",
         ],
         "positioning": {
             "for": "a gaming lounge owner running four PS5 consoles and a racing sim from one counter",
             "need": "to stop timing sessions by hand",
             "category": "a counter system for station timing, billing and bookings",
             "benefit": "starts, times and bills every station from one screen",
-            "unlike": "a stopwatch and a notebook",
+            "unlike": "a general billing app, or a stopwatch and a notebook",
             "differ": "the bill is worked out from the session itself, and the same system takes bookings from customers' phones",
         },
         "built": [
@@ -171,7 +173,7 @@ CASES = [
             "Multi-branch support.",
         ],
         "metrics": [
-            ("Daily use", "Used on every trading day", "23 of 23 days from 15 Nov to 7 Dec 2026"),
+            ("Daily use", "Sessions recorded every day, with no gaps", "Sessions on 23 consecutive days, 15 Nov to 7 Dec 2026"),
             ("Sessions billed through the system", "All sessions, none on paper", "223 sessions, ₹73,040"),
             ("Payment mix", "Tracked, no target", "69% cash, 31% UPI (154 and 69 sessions)"),
             ("Peak days handled", "No fallback to hand timing", "Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov"),
@@ -183,8 +185,9 @@ CASES = [
             "Whether the customer app changes how busy the quiet weekdays are is still unknown.",
         ],
         "learned": [
-            "Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000.",
+            "Weekends carry the week: the four highest-takings days were all Saturdays or Sundays, each above ₹7,000, while most weekdays stayed near or under ₹2,000. One exception: Monday 7 Dec took ₹6,620 from 17 sessions, and I have not yet found out why.",
             "Shipping fixes the same day bought more trust than any feature.",
+            "Next time I would time a handful of hand-billed sessions before launch, so the saving at the counter could be stated.",
         ],
         "sources": "The system's own session and daily-takings export, dated 8 Dec 2026, and the product's documentation.",
     },
@@ -196,7 +199,7 @@ CASES = [
         "title": ("A trading co-pilot,", "measured honestly."),
         "kind": "MBA capstone · Fintech",
         "year": "2026",
-        "poster": ("53%", "the true win rate, not 74%"),
+        "poster": ("74% → 53%", "the win rate after I audited my own scoring"),
         "summary": "A decision-support desk for NIFTY and SENSEX options buyers. It never places an order. The main result was finding that its own headline numbers were wrong, and rebuilding it around exits.",
         "meta": [
             ("Role", "Sole builder and product owner"),
@@ -206,9 +209,9 @@ CASES = [
             ("Built with", "Node.js, SQLite, Electron, Groww API"),
         ],
         "figures": [
-            ("53%", "true win rate, once 205K “no trade” results were no longer counted as wins"),
-            ("74%", "what the first version reported"),
-            ("487", "trades in the two-year replay of version 2, 44.1% winners"),
+            ("74%", "the win rate version 1 first reported"),
+            ("53%", "version 1's true win rate, once 205K “no trade” results were no longer counted as wins"),
+            ("44.1%", "winners among 487 trades in version 2's two-year replay: different rules, so not comparable with 53%"),
         ],
         "problem": {
             "iam": "A retail trader buying index options with a small account.",
@@ -222,9 +225,9 @@ CASES = [
             "evidence": "My own trade history, then tests on two years of stored market data.",
         },
         "jobs": [
-            "Tell me what the market is doing right now, in one screen.",
-            "Give me an instruction with a stop and a target, not just a direction.",
-            "Show me, on past days, whether following it would have made money after costs.",
+            "When the market is open, I want its state on one screen, so I am not reading five charts.",
+            "When a setup appears, I want an instruction with a stop and a target, so the exit is decided before I am in the trade.",
+            "When I doubt a rule, I want to see what it did on past days after costs, so I trust the record and not the win rate.",
         ],
         "positioning": {
             "for": "a retail options buyer with a small account",
@@ -253,7 +256,7 @@ CASES = [
             "Any claim of a guaranteed win rate.",
         ],
         "metrics": [
-            ("Honest win rate", "Counted only on trades actually taken", "53%, corrected from a reported 74%"),
+            ("Honest win rate", "Counted only on trades actually taken", "53% for version 1, corrected from a reported 74%"),
             ("Profit after costs", "Positive over an out-of-sample period", "Not proven: none of nine fitted exits held on the next six months"),
             ("Setups passing all six pass/fail checks", "At least one", "None so far"),
             ("Worst losing run at one lot", "Smaller than the account", "₹25,000 to ₹43,000 against a ₹10,000 account"),
@@ -266,6 +269,7 @@ CASES = [
         "learned": [
             "The most valuable release was the one that proved the earlier numbers wrong.",
             "A metric that can be gamed by its own definition, like win rate, should not be the headline.",
+            "Next time I would write the pass/fail checks before building the first version, not after it.",
         ],
         "sources": "The project's documentation, its lessons file, and the capstone record.",
     },
@@ -274,10 +278,10 @@ CASES = [
     {
         "slug": "kadhaisolai-studio",
         "name": "KadhaiSolai Recording Studio",
-        "title": ("Narration sessions", "that never lose a take."),
+        "title": ("Narration sessions,", "filed and checked."),
         "kind": "Internal product · Audio",
         "year": "2026",
-        "poster": ("Phase 1", "authors, books, sessions, backups"),
+        "poster": ("Not launched", "phase 1 built; live recorder check still open"),
         "summary": "A Windows desktop app that manages audiobook narration and drives Audacity: it tracks authors, books, sessions and chapter markers, and only says “Saved” after checking the file on disk.",
         "meta": [
             ("Role", "Product owner and builder"),
@@ -352,11 +356,11 @@ CASES = [
         "title": ("From a government tender", "to a quotation."),
         "kind": "Client product · Inventory",
         "year": "2026",
-        "poster": ("7 steps", "tender in, quotation out"),
+        "poster": ("Built", "awaiting its first real tender"),
         "summary": "Inventory management for a pharmaceutical distributor in Ghana. Upload a tender in almost any format and get a quotation of what can be supplied from current stock, with unavailable items highlighted.",
         "meta": [
             ("Role", "Product lead: spec and build"),
-            ("For", "A pharmaceutical distributor in Ghana"),
+            ("For", "Eskay Therapeutics, a pharmaceutical distributor in Ghana"),
             ("Timeline", "From 12 Nov 2026"),
             ("Status", "Built and packaged for installation"),
             ("Built with", "Python, React, TypeScript, SQLite, offline OCR"),
@@ -384,7 +388,7 @@ CASES = [
             "need": "a quotation built from real stock, not from memory",
             "category": "an inventory and tender quotation system",
             "benefit": "reads the tender, matches each line to the catalogue and allocates stock by expiry",
-            "unlike": "a spreadsheet",
+            "unlike": "a spreadsheet or general inventory software",
             "differ": "it never matches a different strength automatically, and it runs on one office PC with no internet",
         },
         "built": [
@@ -416,6 +420,7 @@ CASES = [
         "risks": [
             "No usage data yet. Whether it has replaced the manual process is unverified.",
             "OCR on poor scans will need a person to correct more lines.",
+            "The vehicle cost module sits outside the tender problem. It widened the first version before the core flow had run on one real tender.",
         ],
         "learned": [
             "In a regulated domain, the right role for automation is to propose, and to make the human check fast.",
@@ -427,10 +432,10 @@ CASES = [
     {
         "slug": "kadhaisolai-live",
         "name": "KadhaiSolai Live",
-        "title": ("A 24/7 radio stream", "from a free server."),
+        "title": ("An always-on radio stream,", "built for a free server."),
         "kind": "Internal product · Media",
         "year": "2026",
-        "poster": ("24/7", "live radio, PC switched off"),
+        "poster": ("Built", "a week of continuous running still to prove"),
         "summary": "A small server that keeps a Tamil audiobook channel playing as a continuous live stream on YouTube, in upload order, without downloading or storing a single file.",
         "meta": [
             ("Role", "Product owner and builder"),
@@ -473,7 +478,7 @@ CASES = [
         ],
         "decisions": [
             ("Store nothing", "Reading audio at playback speed avoids hosting a copy of the catalogue."),
-            ("Free cloud tier", "The stream uses about 1 TB of traffic a month, inside the free allowance."),
+            ("Free cloud tier", "The stream is estimated to use about 1 TB of traffic a month, inside the free allowance."),
             ("Dashboard not exposed to the internet", "It is reached through a secure tunnel, so there is no public login to attack."),
             ("Run it locally first", "The same container runs on a PC, so it can be proven before moving to a server."),
         ],
@@ -490,9 +495,12 @@ CASES = [
         "risks": [
             "It depends on the source platform continuing to serve audio links the same way.",
             "A free tier can be reclaimed or changed by the provider.",
+            "It reads audio from the platform with a third-party tool. Whether that fits the platform's terms, even for my own uploads, has to be checked before it runs unattended.",
+            "It was built before demand was checked: no listener has asked for a live stream.",
         ],
         "learned": [
             "Constraints did the design work here: no budget and no storage led directly to the architecture.",
+            "Next time I would test demand first: one evening streamed from a PC would have shown whether anyone tunes in.",
         ],
         "sources": "The product's own documentation.",
     },
@@ -504,7 +512,7 @@ CASES = [
         "title": ("One dashboard for every project", "we look after."),
         "kind": "Internal product · Operations",
         "year": "2026",
-        "poster": ("10", "projects tracked in one place"),
+        "poster": ("In daily use", "10 projects, one monthly client report so far"),
         "summary": "The tool Apex Digital Systems runs on: every project, its sites and uptime, releases, tasks, invoices and renewals in one place, with a monthly report for each client.",
         "meta": [
             ("Role", "Product owner and builder"),
@@ -514,9 +522,9 @@ CASES = [
             ("Built with", "React, TypeScript, Electron, Express, SQLite"),
         ],
         "figures": [
-            ("10", "projects tracked"),
-            ("432", "uptime checks recorded since 23 Nov 2026"),
-            ("43", "priced items in the quoting catalogue"),
+            ("10", "projects in the register"),
+            ("432", "uptime checks recorded since 23 Nov 2026, all on one client's site so far"),
+            ("1", "monthly client report produced, for November 2026"),
         ],
         "problem": {
             "iam": "The founder of a small software studio with several client products live at once.",
@@ -562,7 +570,7 @@ CASES = [
         ],
         "metrics": [
             ("Monitored uptime", "Reported monthly", "100% of 432 checks on the first monitored client"),
-            ("Monthly reports sent on time", "Every month", "First report produced for November 2026"),
+            ("Monthly reports sent on time", "Every month", "First report produced for November 2026; delivery date not recorded"),
             ("Renewals missed", "Zero", "Not measured yet"),
         ],
         "after": "The uptime figures on this portfolio's homepage are read from Apex Control.",
@@ -582,7 +590,7 @@ CASES = [
         "title": ("A command centre", "for each client we market."),
         "kind": "Internal product · Marketing",
         "year": "2026",
-        "poster": ("1 picker", "a command centre per company"),
+        "poster": ("In development", "no usage data yet"),
         "summary": "The working tool of Kronos Digital, a marketing agency: choose a company, and open its own command centre with channels, content pipeline, playbooks and brand brief.",
         "meta": [
             ("Role", "Product owner and builder"),
@@ -626,7 +634,7 @@ CASES = [
             ("Organise by company first", "The switch between clients is the moment context is lost, so it became the first screen."),
             ("Separate data per company", "One client's material should never appear in another's workspace."),
             ("Shared connections", "Setting up the same integration once per client would be wasted work."),
-            ("Design direction set by the owner", "The visual style was chosen from rendered previews, and recorded with the reason for each choice."),
+            ("Design direction chosen from rendered previews", "I picked the visual style from rendered previews and recorded the reason for each choice."),
         ],
         "out": [
             "Client-facing logins.",
@@ -653,7 +661,7 @@ CASES = [
         "title": ("A production house", "that runs on its own tools."),
         "kind": "Internal products · Film and photo",
         "year": "2026",
-        "poster": ("3 tools", "story, video and photo"),
+        "poster": ("In use", "on our own productions; nothing measured yet"),
         "summary": "Three local tools built for The Red Moon Productions: a studio that turns a story prompt into a 2D animated video, a pipeline from narration to a finished YouTube video, and a batch editor for RAW photos.",
         "meta": [
             ("Role", "Product owner and builder"),
@@ -697,7 +705,7 @@ CASES = [
             "In all three, originals are never modified.",
         ],
         "decisions": [
-            ("Offline first", "No cloud services and no paid APIs, so cost per video is the electricity."),
+            ("Offline first", "No cloud services and no paid APIs, so there is no fee per video. The costs are the machine, the electricity and my time."),
             ("Commercially licensed models only, in Production Studio", "A legal checklist is kept with the pipeline, because the output is published."),
             ("Characters as layered, riggable parts", "Parts that can be animated independently are what keep a character consistent."),
             ("Propose looks on the user's own photos", "A look is only meaningful on the pictures it will be applied to."),
@@ -708,7 +716,7 @@ CASES = [
             "Collaboration between several editors.",
         ],
         "metrics": [
-            ("Cost per finished video", "No per-use fees", "Met by design"),
+            ("Cost per finished video", "No per-use fees", "No per-use fees by design; hardware and time not costed"),
             ("Time from narration to published video", "Tracked", "Not measured yet"),
             ("Animation pipeline", "End to end, offline", "All eight milestones complete"),
         ],
@@ -718,7 +726,7 @@ CASES = [
             "Local models need a capable machine; this does not travel to a laptop.",
         ],
         "learned": [
-            "Owning the pipeline traded subscription cost for setup time, which suits a team that produces every week.",
+            "Owning the pipeline traded subscription cost for setup time, which only pays off if we produce often. I have not yet counted how often we do.",
         ],
         "sources": "Each tool's own documentation.",
     },
@@ -758,7 +766,7 @@ LIFECYCLE = {
             ("Phase 1", "Clients, bookings and the shoot-date calendar", "Shipped in 1.0.0"),
             ("Phase 2", "Money: UPI payments, PDF bills and quote cards", "Shipped in 1.0.0"),
             ("Phase 3", "Services and packages managed from the dashboard", "In the plan"),
-            ("Phase 4", "Private client galleries", "Built"),
+            ("Phase 4", "Private client galleries", "Built ahead of Phase 3"),
             ("Phase 5", "Optional paid automation, such as WhatsApp reminders", "Deferred on cost"),
         ],
         "stories": [
@@ -768,8 +776,8 @@ LIFECYCLE = {
             ("the owner", "a nightly backup I can open in Excel", "I am never locked out of my own data", "A password-protected workbook and a full database copy reach the studio's Google Drive every night."),
         ],
         "launch": {
-            "status": "Launched 14 Nov 2026",
-            "rollout": "Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026.",
+            "status": "Version 1.0.0 with the studio from 14 Nov 2026; official launch 25 Dec 2026",
+            "rollout": "Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026. The studio has used it since; the official launch is set for 25 Dec 2026.",
             "readiness": [
                 "Two-step sign-in set up for every team member.",
                 "Backups running to the studio's own Google Drive.",
@@ -780,7 +788,7 @@ LIFECYCLE = {
         },
         "changes": [
             "Uptime monitoring began on 23 Nov 2026: 432 checks since, none failed.",
-            "Audits on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.",
+            "Site audits run from Apex Control, our own monitoring tool, on 23 Nov and 18 Dec 2026 scored the website 98 out of 100, and the studio app 88 out of 100 with no failures and six warnings.",
             "A monthly report to the studio started with November 2026.",
         ],
         "feedback": "No structured feedback has been recorded yet.",
@@ -819,7 +827,7 @@ LIFECYCLE = {
         ],
         "launch": {
             "status": "In use from 15 Nov 2026",
-            "rollout": "It went straight onto the shop PC on 15 Nov 2026 and has been used on every trading day since.",
+            "rollout": "It went straight onto the shop PC on 15 Nov 2026 and recorded sessions on each of the 23 days to 7 Dec 2026.",
             "readiness": [
                 "Running on the shop PC at the counter.",
                 "The shop's data kept in its own cloud account, with exports of sessions, takings and expenses.",
@@ -872,7 +880,7 @@ LIFECYCLE = {
             ],
         },
         "changes": [
-            "Live prices moved to a different broker's data from 16 Nov 2026.",
+            "Live prices have come from Groww's API since 16 Nov 2026.",
             "Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.",
             "A lessons file now records each finding, one line at a time, only once measured.",
         ],
@@ -988,7 +996,7 @@ LIFECYCLE = {
             "rollout": "The same container runs on a PC first, then on a free cloud server.",
             "readiness": [
                 "Done: runs locally in one command.",
-                "Done: the dashboard sits behind a password.",
+                "Done: the dashboard sits behind a password and is reached through a secure tunnel, not a public address.",
                 "Still to do: a full week live without intervention.",
             ],
         },
@@ -1031,7 +1039,7 @@ LIFECYCLE = {
             ],
         },
         "changes": [
-            "Dependency checks showed known vulnerabilities rising between 23 Nov and 18 Dec 2026 on several projects, which is now tracked per project.",
+            "Dependency checks were added on 23 Nov 2026 and are tracked per project.",
             "Site audits were added: nine recorded so far.",
             "The first monthly client report was produced for November 2026.",
         ],
@@ -1039,7 +1047,7 @@ LIFECYCLE = {
         "next_kind": "proposed",
         "next": [
             "Monitor from a second machine, so an outage of ours is not mistaken for a client's.",
-            "Act on the dependency findings project by project.",
+            "Work through the dependency check results project by project.",
             "Track renewals and confirm none are missed.",
         ],
     },
@@ -1048,7 +1056,7 @@ LIFECYCLE = {
         "discovery": [
             "Each client has its own channels, brand voice and content in progress.",
             "Playbooks and tools are shared, but the work is not.",
-            "The owner asked for a window to choose which company to work on, opening that company's own command centre.",
+            "I wanted the first screen to be a choice of company, opening that company's own command centre.",
         ],
         "alternatives": [
             ("A shared content calendar", "Shows everything at once, which is the problem when working on one client."),
@@ -1114,6 +1122,7 @@ LIFECYCLE = {
         "feedback": "Internal use only; no outside feedback.",
         "next_kind": "proposed",
         "next": [
+            "Count the videos actually published with these tools.",
             "Record time from narration to published video across several productions.",
             "Decide whether any of the three is worth offering outside the studio.",
         ],
@@ -1240,3 +1249,11 @@ STACK = {
 for _c in CASES:
     _c.update(LIFECYCLE[_c["slug"]])
     _c["stack"] = STACK[_c["slug"]]
+
+# Homepage order. The first FLAGSHIP cases have a client or real data behind
+# them; the rest are internal tools or not yet launched, and are grouped apart.
+ORDER = ["crosslens", "zoro", "quantedge",
+         "apex-control", "redmoon-tools", "eskay",
+         "kadhaisolai-studio", "kadhaisolai-live", "kronos-command"]
+CASES.sort(key=lambda c: ORDER.index(c["slug"]))
+FLAGSHIP = 3

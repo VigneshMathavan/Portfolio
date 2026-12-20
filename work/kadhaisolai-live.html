@@ -47,8 +47,8 @@
     <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
       <img class="case-logo" data-reveal src="../assets/logos/kadhaisolai.png" alt="KadhaiSolai logo" />
-      <p class="eyebrow" data-reveal>Case study 06 / 09 · Internal product · Media</p>
-      <h1 data-reveal><span>A 24/7 radio stream</span> <em>from a free server.</em></h1>
+      <p class="eyebrow" data-reveal>Case study 08 / 09 · Internal product · Media</p>
+      <h1 data-reveal><span>An always-on radio stream,</span> <em>built for a free server.</em></h1>
       <p class="case-summary" data-reveal>A small server that keeps a Tamil audiobook channel playing as a continuous live stream on YouTube, in upload order, without downloading or storing a single file.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>For</dt><dd>KadhaiSolai, a Tamil audiobook channel</dd></div><div><dt>Timeline</dt><dd>From 8 Nov 2026</dd></div><div><dt>Status</dt><dd>Built; designed to run on a free cloud server</dd></div><div><dt>Built with</dt><dd>Python, Docker, React, TypeScript</dd></div></dl>
     </section>
@@ -124,7 +124,7 @@
       <p class="eyebrow" data-reveal>07 / Decisions and trade-offs</p>
       <div class="case-body">
         <h2 data-reveal><span>What I chose,</span> <em>and what it cost.</em></h2>
-        <div class="decisions"><article data-reveal><h3>Store nothing</h3><p>Reading audio at playback speed avoids hosting a copy of the catalogue.</p></article><article data-reveal><h3>Free cloud tier</h3><p>The stream uses about 1 TB of traffic a month, inside the free allowance.</p></article><article data-reveal><h3>Dashboard not exposed to the internet</h3><p>It is reached through a secure tunnel, so there is no public login to attack.</p></article><article data-reveal><h3>Run it locally first</h3><p>The same container runs on a PC, so it can be proven before moving to a server.</p></article></div></div>
+        <div class="decisions"><article data-reveal><h3>Store nothing</h3><p>Reading audio at playback speed avoids hosting a copy of the catalogue.</p></article><article data-reveal><h3>Free cloud tier</h3><p>The stream is estimated to use about 1 TB of traffic a month, inside the free allowance.</p></article><article data-reveal><h3>Dashboard not exposed to the internet</h3><p>It is reached through a secure tunnel, so there is no public login to attack.</p></article><article data-reveal><h3>Run it locally first</h3><p>The same container runs on a PC, so it can be proven before moving to a server.</p></article></div></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>08 / Success metrics</p>
@@ -160,7 +160,7 @@
         <p class="launch-status" data-reveal><span>Status</span>Built; continuous running not yet confirmed</p>
         <p class="case-after" data-reveal>The same container runs on a PC first, then on a free cloud server.</p>
         <h3 class="case-sub" data-reveal>Readiness checklist</h3>
-        <ul class="checklist" data-reveal><li class="">Done: runs locally in one command.</li><li class="">Done: the dashboard sits behind a password.</li><li class="is-todo">Still to do: a full week live without intervention.</li></ul></div>
+        <ul class="checklist" data-reveal><li class="">Done: runs locally in one command.</li><li class="">Done: the dashboard sits behind a password and is reached through a secure tunnel, not a public address.</li><li class="is-todo">Still to do: a full week live without intervention.</li></ul></div>
     </section>
     <div class="case-stage" id="after">
       <p class="eyebrow" data-reveal>Stage 3 of 3</p>
@@ -191,9 +191,9 @@
       <p class="eyebrow" data-reveal>14 / Risks and lessons</p>
       <div class="case-body">
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
-        <ul class="risks" data-reveal><li>It depends on the source platform continuing to serve audio links the same way.</li><li>A free tier can be reclaimed or changed by the provider.</li></ul>
+        <ul class="risks" data-reveal><li>It depends on the source platform continuing to serve audio links the same way.</li><li>A free tier can be reclaimed or changed by the provider.</li><li>It reads audio from the platform with a third-party tool. Whether that fits the platform&#x27;s terms, even for my own uploads, has to be checked before it runs unattended.</li><li>It was built before demand was checked: no listener has asked for a live stream.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>Constraints did the design work here: no budget and no storage led directly to the architecture.</em></li></ul></div>
+        <ul class="learned" data-reveal><li><em>Constraints did the design work here: no budget and no storage led directly to the architecture.</em></li><li><em>Next time I would test demand first: one evening streamed from a PC would have shown whether anyone tunes in.</em></li></ul></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>15 / What is next</p>
@@ -205,9 +205,9 @@
     </section>
 
     <nav class="case-nav" aria-label="More case studies">
-      <a href="eskay.html"><span class="eyebrow">Previous</span><strong>Eskay Therapeutics</strong></a>
+      <a href="kadhaisolai-studio.html"><span class="eyebrow">Previous</span><strong>KadhaiSolai Recording Studio</strong></a>
       <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
-      <a href="apex-control.html"><span class="eyebrow">Next</span><strong>Apex Control <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+      <a href="kronos-command.html"><span class="eyebrow">Next</span><strong>Kronos Command <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
     </nav>
   </main>
 

@@ -15,7 +15,7 @@ import os, re, sys
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cases import CASES, RESEARCH
+from cases import CASES, RESEARCH, FLAGSHIP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pad = lambda n: str(n).zfill(2)
@@ -342,13 +342,21 @@ def card(c, i):
 
 
 def work_block():
-    rows, start = [], 0
-    if N % 2:                               # odd count: lead with one full-width card
-        rows.append(f'      <div class="work-row work-row--feature">\n{card(CASES[0], 0)}\n      </div>')
-        start = 1
-    for i in range(start, N, 2):
-        pair = '\n'.join(card(c, i + k) for k, c in enumerate(CASES[i:i + 2]))
-        rows.append(f'      <div class="work-row">\n{pair}\n      </div>')
+    def grid(cases, base):
+        out, start = [], 0
+        if len(cases) % 2:                  # odd count: lead with one full-width card
+            out.append(f'      <div class="work-row work-row--feature">\n{card(cases[0], base)}\n      </div>')
+            start = 1
+        for i in range(start, len(cases), 2):
+            pair = '\n'.join(card(c, base + i + k) for k, c in enumerate(cases[i:i + 2]))
+            out.append(f'      <div class="work-row">\n{pair}\n      </div>')
+        return out
+    rows = grid(CASES[:FLAGSHIP], 0)
+    rows.append('''      <div class="work-sub" data-reveal>
+        <h3>Internal tools and work in progress</h3>
+        <p>Built for my own companies, or not yet in a client’s hands. Each page says what has and has not been measured.</p>
+      </div>''')
+    rows += grid(CASES[FLAGSHIP:], FLAGSHIP)
     research = '\n'.join(
         f'          <li><a href="{href}"><strong>{e(t)}</strong><span>{e(k)}</span><span>{e(y)}</span>{ARROW}</a></li>'
         for t, k, y, href in RESEARCH)
@@ -379,7 +387,7 @@ def main():
         a = s.index('<div class="work-row', sec); b = s.index('</section>', a)
         b = s.rindex('</div>', a, b) + len('</div>')
     s = s[:a] + work_block() + s[b:]
-    s = re.sub(r'Selected projects / 01 to \d+', 'Selected projects / 01 to %s' % pad(N), s)
+    s = re.sub(r'Selected projects / 01 to \d+', 'Selected projects / 01 to %s' % pad(FLAGSHIP), s)
     open(idx, 'w', encoding='utf-8', newline='\n').write(s)
     print('updated index.html work grid (%d cases, %d research links)' % (N, len(RESEARCH)))
 

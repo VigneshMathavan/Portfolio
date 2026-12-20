@@ -52,7 +52,7 @@
       <p class="case-summary" data-reveal>A decision-support desk for NIFTY and SENSEX options buyers. It never places an order. The main result was finding that its own headline numbers were wrong, and rebuilding it around exits.</p>
       <dl class="case-meta" data-reveal><div><dt>Role</dt><dd>Sole builder and product owner</dd></div><div><dt>For</dt><dd>MBA capstone; my own trading</dd></div><div><dt>Timeline</dt><dd>May 2026 to present; version 2 from Nov 2026</dd></div><div><dt>Status</dt><dd>In use; no setup yet proven</dd></div><div><dt>Built with</dt><dd>Node.js, SQLite, Electron, Groww API</dd></div></dl>
     <ul class="stats-grid case-figs" style="--cols:3" data-reveal>
-      <li><strong>53%</strong><span>true win rate, once 205K “no trade” results were no longer counted as wins</span></li><li><strong>74%</strong><span>what the first version reported</span></li><li><strong>487</strong><span>trades in the two-year replay of version 2, 44.1% winners</span></li>
+      <li><strong>74%</strong><span>the win rate version 1 first reported</span></li><li><strong>53%</strong><span>version 1&#x27;s true win rate, once 205K “no trade” results were no longer counted as wins</span></li><li><strong>44.1%</strong><span>winners among 487 trades in version 2&#x27;s two-year replay: different rules, so not comparable with 53%</span></li>
     </ul>
     </section>
     <section class="case-shots" data-count="2" aria-label="Product images">
@@ -93,7 +93,7 @@
       <p class="eyebrow" data-reveal>03 / Jobs to be done</p>
       <div class="case-body">
         <h2 data-reveal><span>What they are</span> <em>hiring it to do.</em></h2>
-        <ol class="jobs" data-reveal><li>Tell me what the market is doing right now, in one screen.</li><li>Give me an instruction with a stop and a target, not just a direction.</li><li>Show me, on past days, whether following it would have made money after costs.</li></ol></div>
+        <ol class="jobs" data-reveal><li>When the market is open, I want its state on one screen, so I am not reading five charts.</li><li>When a setup appears, I want an instruction with a stop and a target, so the exit is decided before I am in the trade.</li><li>When I doubt a rule, I want to see what it did on past days after costs, so I trust the record and not the win rate.</li></ol></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>04 / Positioning</p>
@@ -177,7 +177,7 @@
         <div class="metrics-wrap" data-reveal>
           <table class="metrics">
             <thead><tr><th scope="col">Metric</th><th scope="col">Result so far</th></tr></thead>
-            <tbody><tr><th scope="row">Honest win rate</th><td class="is-done">53%, corrected from a reported 74%</td></tr><tr><th scope="row">Profit after costs</th><td class="is-open">Not proven: none of nine fitted exits held on the next six months</td></tr><tr><th scope="row">Setups passing all six pass/fail checks</th><td class="is-open">None so far</td></tr><tr><th scope="row">Worst losing run at one lot</th><td class="is-done">₹25,000 to ₹43,000 against a ₹10,000 account</td></tr></tbody>
+            <tbody><tr><th scope="row">Honest win rate</th><td class="is-done">53% for version 1, corrected from a reported 74%</td></tr><tr><th scope="row">Profit after costs</th><td class="is-open">Not proven: none of nine fitted exits held on the next six months</td></tr><tr><th scope="row">Setups passing all six pass/fail checks</th><td class="is-open">None so far</td></tr><tr><th scope="row">Worst losing run at one lot</th><td class="is-done">₹25,000 to ₹43,000 against a ₹10,000 account</td></tr></tbody>
           </table>
         </div>
         <p class="metrics-key" data-reveal><span class="k-done">Measured</span><span class="k-design">Built in, not measured</span><span class="k-open">No evidence yet</span></p><p class="case-after" data-reveal>Version 2&#x27;s two-year replay shows 487 trades with 44.1% winners. That is a backtest on stored data, not a live result, and the page treats it that way.</p></div>
@@ -186,7 +186,7 @@
       <p class="eyebrow" data-reveal>13 / Since launch</p>
       <div class="case-body">
         <h2 data-reveal><span>What changed,</span> <em>and what I heard.</em></h2>
-        <ul class="built built--one" data-reveal><li>Live prices moved to a different broker&#x27;s data from 16 Nov 2026.</li><li>Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.</li><li>A lessons file now records each finding, one line at a time, only once measured.</li></ul>
+        <ul class="built built--one" data-reveal><li>Live prices have come from Groww&#x27;s API since 16 Nov 2026.</li><li>Filling in missing index days on 15 Nov 2026 changed the two-year replay from 458 trades to 487, and lowered its result. The page reports the later, lower figure.</li><li>A lessons file now records each finding, one line at a time, only once measured.</li></ul>
         <h3 class="case-sub" data-reveal>Feedback</h3>
         <p class="case-after" data-reveal>This has one user: me. It has not been tested with other traders.</p></div>
     </section>
@@ -196,7 +196,7 @@
         <h2 data-reveal><span>What could still</span> <em>be wrong.</em></h2>
         <ul class="risks" data-reveal><li>Backtested growth is not evidence of future profit. No setup has enough trades to be called proven.</li><li>A candle built from one price a second can miss a high or low that lasted less than a second.</li></ul>
         <h3 class="case-sub" data-reveal>What I took from it</h3>
-        <ul class="learned" data-reveal><li><em>The most valuable release was the one that proved the earlier numbers wrong.</em></li><li><em>A metric that can be gamed by its own definition, like win rate, should not be the headline.</em></li></ul></div>
+        <ul class="learned" data-reveal><li><em>The most valuable release was the one that proved the earlier numbers wrong.</em></li><li><em>A metric that can be gamed by its own definition, like win rate, should not be the headline.</em></li><li><em>Next time I would write the pass/fail checks before building the first version, not after it.</em></li></ul></div>
     </section>
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>15 / What is next</p>
@@ -210,7 +210,7 @@
     <nav class="case-nav" aria-label="More case studies">
       <a href="zoro.html"><span class="eyebrow">Previous</span><strong>Zoro Gaming</strong></a>
       <a href="../index.html#work" class="case-nav-all"><span class="eyebrow">All work</span><strong>Back to the list</strong></a>
-      <a href="kadhaisolai-studio.html"><span class="eyebrow">Next</span><strong>KadhaiSolai Recording Studio <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
+      <a href="apex-control.html"><span class="eyebrow">Next</span><strong>Apex Control <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></strong></a>
     </nav>
   </main>
 
