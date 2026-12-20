@@ -23,18 +23,18 @@ CASES = [
         "title": ("One place for every client,", "date and rupee."),
         "kind": "Client product · Payments",
         "year": "2026",
-        "poster": ("₹2.9L", "booked in its first 3 days of use"),
+        "poster": ("₹2.9L", "booked in the first 3 days of its beta test"),
         "summary": "A private dashboard for a wedding photography studio that replaced a spreadsheet, a calendar, a personal payment QR and a WhatsApp inbox with one booking-to-payment flow.",
         "meta": [
             ("Role", "Product lead: discovery, spec, build, launch"),
             ("For", "Crosslens Studio, Thoothukudi"),
-            ("Timeline", "Engagement from 25 Oct 2026; dashboard planning from 7 Nov; version 1.0.0 on 14 Nov; official launch 25 Dec 2026"),
+            ("Timeline", "Engagement from 25 Oct 2026; dashboard planning from 7 Nov; version 1.0.0 on 14 Nov, in beta test since; launch on 25 Dec 2026"),
             ("Commercial", "Paid client engagement, ₹50,000 to ₹75,000, paid in full"),
-            ("Status", "In use at the studio ahead of the official launch on 25 Dec 2026"),
+            ("Status", "In beta test at the studio; launching on 25 Dec 2026"),
             ("Built with", "Cloudflare Workers and D1, PWA, pdf-lib"),
         ],
         "figures": [
-            ("₹2.9L", "booked through the flow in its first 3 days at the studio"),
+            ("₹2.9L", "booked through the flow in the first 3 days of the beta test"),
             ("432 of 432", "uptime checks passed, 23 Nov to 18 Dec 2026"),
             ("386 ms", "average response time over those checks"),
         ],
@@ -88,9 +88,9 @@ CASES = [
             "Offline mode.",
         ],
         "metrics": [
-            ("Money moving through the flow", "Every booking in the flow, with no parallel sheet, by the official launch", "₹2.9L booked in the first 3 days of use; number of bookings not recorded"),
+            ("Money moving through the flow", "Every booking in the flow, with no parallel sheet, by launch on 25 Dec 2026", "₹2.9L booked in the first 3 days of the beta test; number of bookings not recorded"),
             ("Availability", "At least 99.5% of checks passing each month", "432 of 432 checks passed, 386 ms average"),
-            ("Double-booked dates", "Zero in the first 90 days", "Not measured yet"),
+            ("Double-booked dates", "Zero in the first 90 days after launch", "Not measured yet: counted from launch on 25 Dec 2026, first review on 25 Jan 2027"),
             ("Clients can pay without friction", "No client reports a warning on the pay link", "Not met: payment apps sometimes warn clients about the link, reported in Dec 2026"),
             ("Payments marked paid without a bank check", "Zero, by design", "Enforced by the flow; not separately counted"),
         ],
@@ -119,11 +119,11 @@ CASES = [
         "poster": ("223", "sessions timed and billed"),
         "summary": "A command centre for a gaming lounge that replaced hand-timed sessions: it starts, times and bills every station, and takes bookings from customers' phones.",
         "meta": [
-            ("Role", "Product lead: discovery, spec, build, launch"),
+            ("Role", "Product lead: discovery, spec, build, rollout"),
             ("For", "Zoro Gaming Multiverse"),
             ("Timeline", "Started 14 Nov 2026; in use from 15 Nov 2026"),
             ("Commercial", "Paid client engagement, ₹50,000 to ₹75,000"),
-            ("Status", "Live and used every day"),
+            ("Status", "In daily use at the lounge; no official launch date set"),
             ("Built with", "React, Electron, TypeScript, Cloudflare"),
         ],
         "figures": [
@@ -181,7 +181,7 @@ CASES = [
             ("Sessions billed through the system", "100% of sessions, none on paper", "223 sessions, ₹73,040"),
             ("Payment mix", "Tracked, no target", "69% cash, 31% UPI (154 and 69 sessions)"),
             ("Peak days handled", "No fallback to hand timing", "Most sessions: 31 on 22 Nov 2026. Highest takings: ₹9,400 on 28 Nov"),
-            ("Bookings from the customer app", "One session in ten booked ahead, within 60 days of the app going out", "Not measured yet"),
+            ("Bookings from the customer app", "One session in ten booked ahead, within 60 days of the app going out", "None so far: no customer booking by 8 Dec 2026. The one request on record is my own test on 6 Dec"),
             ("Problems fixed quickly", "A fix released within a day of the owner reporting it", "15 versions in 24 days; four on the first day. Time from report to fix was not logged"),
         ],
         "after": "Two problems found on the first day were fixed and shipped that day. By early December the system had reached version 1.2, driven by what the counter needed day to day.",
@@ -775,8 +775,8 @@ LIFECYCLE = {
             ("the owner", "a nightly backup I can open in Excel", "I am never locked out of my own data", "A password-protected workbook and a full database copy reach the studio's Google Drive every night."),
         ],
         "launch": {
-            "status": "Version 1.0.0 with the studio from 14 Nov 2026; official launch 25 Dec 2026",
-            "rollout": "Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026. The studio has used it since; the official launch is set for 25 Dec 2026.",
+            "status": "In beta test with the studio since version 1.0.0 on 14 Nov 2026; launching on 25 Dec 2026",
+            "rollout": "Three releases in four days. The rebuilt public website went live on 11 Nov, the studio guide and handover pack followed on 12 Nov, and the dashboard reached version 1.0.0 on 14 Nov 2026. The studio has been beta testing it on real bookings since; launch is set for 25 Dec 2026. Every figure on this page comes from the beta test.",
             "readiness": [
                 "Two-step sign-in set up for every team member.",
                 "Backups running to the studio's own Google Drive.",
@@ -830,8 +830,8 @@ LIFECYCLE = {
             ("the owner", "bookings made while the shop is closed to wait for me", "nothing is promised that I have not seen", "Bookings made while the shop is closed wait for the shop to confirm, even with instant confirmation on."),
         ],
         "launch": {
-            "status": "In use from 15 Nov 2026",
-            "rollout": "It went straight onto the shop PC on 15 Nov 2026 and recorded sessions on each of the 23 days to 7 Dec 2026.",
+            "status": "In daily use from 15 Nov 2026; no official launch date set",
+            "rollout": "It went straight onto the shop PC on 15 Nov 2026 and recorded sessions on each of the 23 days to 7 Dec 2026. There has been no official launch, and no date is set for one.",
             "readiness": [
                 "Running on the shop PC at the counter.",
                 "The shop's data kept in its own cloud account, with exports of sessions, takings and expenses.",
@@ -892,7 +892,7 @@ LIFECYCLE = {
         "next_kind": "proposed",
         "next": [
             "Find one setup that passes all six pass/fail checks.",
-            "Collect enough live trades to compare against the replay.",
+            "Log 30 live trades taken on the app's instruction, then compare them with the replay of the same days. Until then no live result is claimed.",
             "Test it with a second trader before drawing any wider conclusion.",
         ],
     },

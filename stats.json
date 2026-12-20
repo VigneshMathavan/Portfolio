@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T12:48:18Z",
+  "updated": "2026-12-20T18:51:02Z",
   "headline": [
     {
       "key": "gmv",
@@ -33,8 +33,8 @@
       "key": "live",
       "value": 3,
       "format": "int",
-      "label": "Products in daily use",
-      "source": "Crosslens, Zoro, Apex Control"
+      "label": "Products in use",
+      "source": "Zoro, Apex Control, Crosslens (beta)"
     }
   ],
   "products": {
@@ -170,7 +170,7 @@
       "as_of": "2026-12-18",
       "releases": 3,
       "booked_inr": 290000,
-      "booked_note": "booked in its first 3 days of use",
+      "booked_note": "booked in the first 3 days of its beta test",
       "launched": "2026-11-14"
     },
     "kadhaisolai": {

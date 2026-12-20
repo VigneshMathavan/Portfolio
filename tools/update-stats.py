@@ -112,7 +112,7 @@ def main():
                   'label': 'Audiobook chapters produced', 'source': 'KadhaiSolai Dashboard'})
     if manual.get('live_products'):
         H.append({'key': 'live', 'value': int(manual['live_products']), 'format': 'int',
-                  'label': 'Products in daily use', 'source': manual.get('live_products_names', 'Apex Digital Systems')})
+                  'label': 'Products in use', 'source': manual.get('live_products_names', 'Apex Digital Systems')})
 
     if z:
         stats['products']['zoro'] = z
