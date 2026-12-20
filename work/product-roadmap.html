@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Art Pipeline Roadmap — Vignesh Mathavan</title>
-  <meta name="description" content="A planning model in Google Sheets for the art team of a cross-platform zombies RPG. Change the scope, and it shows whether the schedule still holds." />
+  <meta name="description" content="A planning model for the art team of a cross-platform zombies RPG. Change the scope, and it shows whether the schedule still holds. The whole model is set out below." />
   <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,41 +48,63 @@
       <div class="case-glow glow" aria-hidden="true"></div>
       <p class="eyebrow" data-reveal>Research 05 / 05 · Roadmapping · Capacity planning · 2025</p>
       <h1 data-reveal><span>A game&#x27;s art roadmap,</span> <em>planned as a capacity problem.</em></h1>
-      <p class="case-summary" data-reveal>A planning model in Google Sheets for the art team of a cross-platform zombies RPG. Change the scope, and it shows whether the schedule still holds.</p>
-      <dl class="case-meta" data-reveal><div><dt>Type</dt><dd>Planning model</dd></div><div><dt>Format</dt><dd>Google Sheets, five tabs</dd></div><div><dt>Evidence</dt><dd>Scope and capacity assumptions set in the sheet</dd></div><div><dt>Covers</dt><dd>Art assets, production, timeline and a risk stress test</dd></div></dl>
-      <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://docs.google.com/spreadsheets/d/1sodWwFE0D0F70gw6u4Fkr4AZknyqXh8WBcRlkdgirBo/edit?gid=0#gid=0" target="_blank" rel="noopener"><span data-roll>Open the roadmap</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p>
+      <p class="case-summary" data-reveal>A planning model for the art team of a cross-platform zombies RPG. Change the scope, and it shows whether the schedule still holds. The whole model is set out below.</p>
+      <dl class="case-meta" data-reveal><div><dt>Type</dt><dd>Planning model</dd></div><div><dt>Built in</dt><dd>A five-tab spreadsheet</dd></div><div><dt>Evidence</dt><dd>Scope and capacity assumptions set in the model</dd></div><div><dt>Covers</dt><dd>Scope, assets, team capacity, timeline and a stress test</dd></div></dl>
+      <ul class="stats-grid case-figs" style="--cols:4" data-reveal>
+        <li><strong>427</strong><span>art assets in the launch scope</span></li><li><strong>141</strong><span>assets a month the team can produce</span></li><li><strong>61</strong><span>assets a month the schedule needs</span></li><li><strong>Healthy</strong><span>the model&#x27;s schedule verdict</span></li>
+      </ul>
     </section>
 
     <section class="case-sec ">
       <p class="eyebrow" data-reveal>01 / The question</p>
       <div class="case-body">
         <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
-        <p class="positioning" data-reveal>If the scope of the game changes, does the art team still make the launch date?</p></div>
+        <p class="positioning" data-reveal>If the scope of the game changes, does the art team still make the launch date?</p>
+        <p class="case-after" data-reveal>A roadmap is only credible if scope is an input that can be changed, not a fixed list. This model takes the game&#x27;s scope, works out every art asset it implies, compares that with what the team can produce each month, and gives a verdict on the schedule.</p></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>02 / The argument</p>
+      <p class="eyebrow" data-reveal>02 / Tab 1: control panel</p>
       <div class="case-body">
-        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
-        <ol class="jobs" data-reveal><li>A roadmap is only credible if scope is an input that can be changed, not a fixed list.</li><li>The useful comparison is assets needed per month against what the team can produce per month.</li><li>Reuse is a lever: at the sheet&#x27;s current inputs, 70% of environment assets are reused when a biome is added.</li><li>Scope changes should be tested before they are agreed, so their cost in assets is visible.</li></ol></div>
+        <h2 data-reveal><span>The scope,</span> <em>as inputs.</em></h2>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:2"><thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Months to soft launch</th><td>9</td></tr><tr><th scope="row">Months of live operations</th><td>6</td></tr><tr><th scope="row">Biomes at launch</th><td>1</td></tr><tr><th scope="row">Playable legends (sharing one humanoid rig)</th><td>3</td></tr><tr><th scope="row">Skins per legend</th><td>3</td></tr><tr><th scope="row">Zombie types</th><td>6</td></tr><tr><th scope="row">Weapons</th><td>12</td></tr><tr><th scope="row">Levels of detail per asset</th><td>4</td></tr><tr><th scope="row">Environment modules per biome</th><td>40</td></tr><tr><th scope="row">Props per biome</th><td>65</td></tr><tr><th scope="row">Environment assets reused in a new biome</th><td>70%</td></tr></tbody></table></div>
+        <h3 class="case-sub" data-reveal>What the inputs produce</h3>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:2"><thead><tr><th scope="col">Projection</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Total art assets, launch scope</th><td>427</td></tr><tr><th scope="row">Monthly asset capacity</th><td>141</td></tr><tr><th scope="row">Assets required per month</th><td>61</td></tr><tr><th scope="row">Schedule health</th><td>Healthy</td></tr><tr><th scope="row">Art team size</th><td>13</td></tr><tr><th scope="row">Additional assets from scope changes</th><td>79</td></tr><tr><th scope="row">Overall project risk</th><td>Low</td></tr><tr><th scope="row">Adjusted total assets, with risk</th><td>506</td></tr></tbody></table></div>
+        <h3 class="case-sub" data-reveal>Key assumptions</h3>
+        <ul class="built built--one" data-reveal><li>Shared humanoid rigs.</li><li>70% reuse between biomes.</li><li>Conservative artist throughput.</li><li>One level-of-detail strategy across platforms.</li></ul></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>03 / What is inside</p>
+      <p class="eyebrow" data-reveal>03 / Tab 2: art assets</p>
       <div class="case-body">
-        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
-        <dl class="alts" data-reveal><div><dt>Control panel</dt><dd>Scope inputs such as launch months, playable characters, skins, enemy types, weapons and environment modules, with the projections they produce.</dd></div><div><dt>Art assets</dt><dd>The asset list those inputs generate.</dd></div><div><dt>Production</dt><dd>Team capacity against the assets required.</dd></div><div><dt>Timeline</dt><dd>The schedule, and whether it is feasible.</dd></div><div><dt>Testing</dt><dd>A stress test for scope changes.</dd></div></dl></div>
+        <h2 data-reveal><span>Every asset</span> <em>the scope implies.</em></h2>
+        <p class="case-after" data-reveal>Total assets are base quantity times multiplier times levels of detail.</p>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:6"><thead><tr><th scope="col">Category</th><th scope="col">Asset type</th><th scope="col">Base</th><th scope="col">Multiplier</th><th scope="col">Levels of detail</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Characters</th><td>Hero base</td><td>3</td><td>1</td><td>4</td><td>12</td></tr><tr><th scope="row">Character cosmetics</th><td>Hero skins</td><td>3</td><td>3</td><td>4</td><td>36</td></tr><tr><th scope="row">Enemies</th><td>Zombie modular parts</td><td>6</td><td>6</td><td>1</td><td>36</td></tr><tr><th scope="row">Weapons</th><td>Firearms</td><td>12</td><td>2</td><td>4</td><td>96</td></tr><tr><th scope="row">Environment</th><td>Modules</td><td>1</td><td>40</td><td>1</td><td>40</td></tr><tr><th scope="row">Environment</th><td>Props</td><td>1</td><td>65</td><td>1</td><td>65</td></tr><tr><th scope="row">User interface</th><td></td><td></td><td></td><td></td><td>92</td></tr><tr><th scope="row">Visual effects</th><td></td><td></td><td></td><td></td><td>50</td></tr><tr class="is-total"><th scope="row">Total</th><td></td><td></td><td></td><td></td><td>427</td></tr></tbody></table></div></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>04 / Where it lands</p>
+      <p class="eyebrow" data-reveal>04 / Tab 3: production</p>
       <div class="case-body">
-        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
-        <ul class="built built--one" data-reveal><li>At the current inputs the model shows 427 launch assets, 61 needed per month against a capacity of 141, and a healthy schedule.</li><li>Its stress test adds 79 assets for scope changes, for an adjusted total of 506, and still rates the risk as low.</li></ul></div>
+        <h2 data-reveal><span>What the team</span> <em>can make.</em></h2>
+        <p class="case-after" data-reveal>Monthly output is the number of artists times their average assets per month.</p>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:4"><thead><tr><th scope="col">Role</th><th scope="col">Artists</th><th scope="col">Assets a month each</th><th scope="col">Monthly output</th></tr></thead><tbody><tr><th scope="row">Character artist</th><td>4</td><td>6</td><td>24</td></tr><tr><th scope="row">Environment artist</th><td>4</td><td>15</td><td>60</td></tr><tr><th scope="row">Weapon artist</th><td>2</td><td>10</td><td>20</td></tr><tr><th scope="row">UI artist</th><td>1</td><td>25</td><td>25</td></tr><tr><th scope="row">VFX artist</th><td>1</td><td>12</td><td>12</td></tr><tr><th scope="row">Technical artist</th><td>1</td><td>0</td><td>0</td></tr><tr class="is-total"><th scope="row">Total</th><td>13</td><td></td><td>141</td></tr></tbody></table></div></div>
     </section>
     <section class="case-sec ">
-      <p class="eyebrow" data-reveal>05 / How far to trust it</p>
+      <p class="eyebrow" data-reveal>05 / Tab 4: timeline</p>
       <div class="case-body">
-        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
-        <ul class="risks" data-reveal><li>The inputs are planning assumptions set in the sheet, not production actuals.</li><li>It models art production only: engineering, design and testing capacity are outside it.</li><li>It is a capacity plan. It does not prioritise features against user evidence.</li></ul>
-        <p class="case-cta" data-reveal><a class="btn btn--blue" href="https://docs.google.com/spreadsheets/d/1sodWwFE0D0F70gw6u4Fkr4AZknyqXh8WBcRlkdgirBo/edit?gid=0#gid=0" target="_blank" rel="noopener"><span data-roll>Open the roadmap</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-ne"/></svg></a></p></div>
+        <h2 data-reveal><span>Whether the schedule</span> <em>holds.</em></h2>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:3"><thead><tr><th scope="col">Phase</th><th scope="col">Months</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row">Pre-production</th><td>2</td><td>Art direction, concepts, blockouts</td></tr><tr><th scope="row">Production</th><td>7</td><td>Asset creation</td></tr><tr><th scope="row">Integration and polish</th><td>2</td><td>Optimisation, levels of detail, fixes</td></tr><tr><th scope="row">Live operations</th><td>6</td><td>Skins, events, variants</td></tr></tbody></table></div>
+        <p class="case-after" data-reveal>427 assets over seven months of production is 61 a month, against a capacity of 141. The model compares the two and flags the schedule as healthy, tight or unachievable. Here it is healthy: this is the main go or no-go signal.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>06 / Tab 5: stress test</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What a scope change</span> <em>costs.</em></h2>
+        <div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:4"><thead><tr><th scope="col">Scenario</th><th scope="col">Change</th><th scope="col">Extra assets</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Add a hero</th><td>1</td><td>16</td><td>Outsource skins, or add half a character artist</td></tr><tr><th scope="row">Add a biome</th><td>2</td><td>63</td><td>Reuse 70% of assets, build 30% new</td></tr><tr><th scope="row">Add a level of detail</th><td>0</td><td>0</td><td>A technical-art pass and texture downscaling</td></tr><tr class="is-total"><th scope="row">Total</th><td></td><td>79</td><td></td></tr></tbody></table></div>
+        <p class="case-after" data-reveal>With those changes the total rises from 427 to 506 assets, and the model still rates the project risk as low.</p></div>
+    </section>
+    <section class="case-sec ">
+      <p class="eyebrow" data-reveal>07 / How far to trust it</p>
+      <div class="case-body">
+        <h2 data-reveal><span>What the model</span> <em>does not cover.</em></h2>
+        <ul class="risks" data-reveal><li>The inputs are planning assumptions, not production actuals.</li><li>It models art production only. Engineering, design and testing capacity are outside it.</li><li>The timeline&#x27;s first three phases add up to 11 months, while the control panel sets soft launch at 9. The model does not say how the two relate.</li><li>It is a capacity plan. It does not prioritise features against user evidence.</li></ul></div>
     </section>
 
     <nav class="case-nav" aria-label="More research">

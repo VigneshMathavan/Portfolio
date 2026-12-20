@@ -333,3 +333,14 @@
 /* Link out to a research piece */
 .case-cta { margin-top: 40px; }
 .case-cta .btn svg { width: 14px; height: 14px; margin-left: 10px; }
+
+/* Data tables on the research pages */
+.metrics--data { min-width: calc(var(--cols, 3) * 92px); }
+.metrics-wrap { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.metrics--data th, .metrics--data td { font-size: 14px; padding: 14px 14px 14px 0; }
+.metrics--data thead th { font-size: 10px; }
+.metrics--data tbody th { width: auto; }
+.metrics--data td { font-variant-numeric: tabular-nums; }
+.metrics--data tr.is-total th, .metrics--data tr.is-total td { color: var(--cyan); font-weight: 500; border-top-color: var(--cyan); }
+.case-body > * + .metrics-wrap, .case-body > * + .decisions, .case-body > * + .alts,
+.case-body > * + .jobs, .case-body > * + .built, .case-body > * + .case-after { margin-top: 28px; }

@@ -139,38 +139,65 @@ def shell(title, desc, body):
 '''
 
 
+def blocks(items):
+    li = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
+    out = []
+    for b in items:
+        k = b[0]
+        if k == 'p':
+            out.append(f'<p class="case-after" data-reveal>{e(b[1])}</p>')
+        elif k == 'lead':
+            out.append(f'<p class="positioning" data-reveal>{e(b[1])}</p>')
+        elif k == 'list':
+            out.append(f'<ol class="jobs" data-reveal>{li(b[1])}</ol>')
+        elif k == 'checks':
+            out.append(f'<ul class="built built--one" data-reveal>{li(b[1])}</ul>')
+        elif k == 'risks':
+            out.append(f'<ul class="risks" data-reveal>{li(b[1])}</ul>')
+        elif k == 'alts':
+            out.append('<dl class="alts" data-reveal>%s</dl>' % ''.join(
+                f'<div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in b[1]))
+        elif k == 'cards':
+            out.append('<div class="decisions">%s</div>' % ''.join(
+                f'<article data-reveal><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in b[1]))
+        elif k == 'table':
+            head = ''.join(f'<th scope="col">{e(h)}</th>' for h in b[1])
+            rows = ''.join(
+                '<tr%s><th scope="row">%s</th>%s</tr>' % (
+                    ' class="is-total"' if r[0] == 'Total' else '', e(r[0]),
+                    ''.join(f'<td>{e(c)}</td>' for c in r[1:]))
+                for r in b[2])
+            out.append(f'<div class="metrics-wrap" data-reveal><table class="metrics metrics--data" style="--cols:{len(b[1])}">'
+                       f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+        elif k == 'sub':
+            out.append(f'<h3 class="case-sub" data-reveal>{e(b[1])}</h3>')
+        elif k == 'note':
+            out.append(f'<p class="case-note" data-reveal><b>{e(b[1])}</b> {e(b[2])}</p>')
+    return '\n        '.join(out)
+
+
 def research_page(r, i):
     P = len(PAGES)
     prev_r, next_r = PAGES[i - 1], PAGES[(i + 1) % P]
-    li = lambda items: ''.join(f'<li>{e(x)}</li>' for x in items)
     meta = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in r['meta'])
-    label, href = r['link']
     t1, t2 = r['title']
+    figs = ''
+    if r.get('figures'):
+        figs = f"""
+      <ul class="stats-grid case-figs" style="--cols:{len(r['figures'])}" data-reveal>
+        {''.join(f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in r['figures'])}
+      </ul>"""
     secs = [
-        section(1, 'The question', f"""
-        <h2 data-reveal><span>What it set out</span> <em>to answer.</em></h2>
-        <p class="positioning" data-reveal>{e(r['question'])}</p>"""),
-        section(2, 'The argument', f"""
-        <h2 data-reveal><span>What it</span> <em>argues.</em></h2>
-        <ol class="jobs" data-reveal>{li(r['argument'])}</ol>"""),
-        section(3, 'What is inside', f"""
-        <h2 data-reveal><span>How the piece</span> <em>is built.</em></h2>
-        <dl class="alts" data-reveal>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in r['inside'])}</dl>"""),
-        section(4, 'Where it lands', f"""
-        <h2 data-reveal><span>What it</span> <em>concludes.</em></h2>
-        <ul class="built built--one" data-reveal>{li(r['recommend'])}</ul>"""),
-        section(5, 'How far to trust it', f"""
-        <h2 data-reveal><span>What the evidence</span> <em>does not cover.</em></h2>
-        <ul class="risks" data-reveal>{li(r['limits'])}</ul>
-        <p class="case-cta" data-reveal><a class="btn btn--blue" href="{e(href)}" target="_blank" rel="noopener"><span data-roll>{e(label)}</span>{ARROW}</a></p>"""),
-    ]
+        section(n + 1, label, f"""
+        <h2 data-reveal><span>{e(h[0])}</span> <em>{e(h[1])}</em></h2>
+        {blocks(items)}""")
+        for n, (label, h, items) in enumerate(r['sections'])]
     body = f"""    <section class="case-hero">
       <div class="case-glow glow" aria-hidden="true"></div>
       <p class="eyebrow" data-reveal>Research {pad(i + 1)} / {pad(P)} · {e(r['kind'])} · {e(r['year'])}</p>
       <h1 data-reveal><span>{e(t1)}</span> <em>{e(t2)}</em></h1>
       <p class="case-summary" data-reveal>{e(r['summary'])}</p>
-      <dl class="case-meta" data-reveal>{meta}</dl>
-      <p class="case-cta" data-reveal><a class="btn btn--blue" href="{e(href)}" target="_blank" rel="noopener"><span data-roll>{e(label)}</span>{ARROW}</a></p>
+      <dl class="case-meta" data-reveal>{meta}</dl>{figs}
     </section>
 {''.join(secs)}
 

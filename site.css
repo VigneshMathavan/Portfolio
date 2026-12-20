@@ -1051,3 +1051,6 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 .work-sub p { margin: 0; max-width: 56ch; font-size: 15px; color: var(--muted); }
 .work-sub + .work-row { margin-top: 0; }
 @media (max-width: 900px) { .work-sub { margin: 72px 0 40px; } }
+
+/* Approach preview: the brand's logo plate, shown whole */
+.expertise-frame--logo { background-size: cover; background-position: center; filter: none; -webkit-mask-image: none; mask-image: none; }
