@@ -97,9 +97,9 @@
 
   /* ── Magnetic controls ── */
   if (finePointer && !reduceMotion && hasGsap) {
-    $$('.site-cta, .social-rail a, .hero-copy .btn, .about-body .btn, .expertise-list .btn, .footer-invitation svg, .dock button')
+    $$('.site-cta, .social-rail a, .hero-copy .btn, .about-body .btn, .expertise-list .btn, .footer-invitation svg')
       .forEach(el => {
-        const strength = el.matches('.social-rail a, .dock button') ? 0.38 : 0.26;
+        const strength = el.matches('.social-rail a') ? 0.38 : 0.26;
         const x = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' });
         const y = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' });
         const host = el.closest('a, button') || el;
@@ -222,26 +222,9 @@
   new MutationObserver(() => { if (root.classList.contains('pt-leave')) sound.whoosh(); })
     .observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  /* ── Dock: sound toggle + palette hint ── */
-  const dock = document.createElement('div');
-  dock.className = 'dock';
-  dock.innerHTML =
-    '<button type="button" class="dock-sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="dock-label">Sound off</span></button>' +
-    '<button type="button" class="dock-kbar" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>';
-  document.body.appendChild(dock);
-  // step aside for the footer's bottom row, which the dock would otherwise cover
-  const footBottom = $('.footer-bottom');
-  if (footBottom && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => dock.classList.toggle('is-hidden', es[0].isIntersecting)).observe(footBottom);
-  }
-  const soundBtn = $('.dock-sound', dock);
-  const paintSound = () => {
-    soundBtn.setAttribute('aria-pressed', String(sound.on));
-    soundBtn.classList.toggle('is-on', sound.on);
-    $('.dock-label', soundBtn).textContent = sound.on ? 'Sound on' : 'Sound off';
-  };
-  paintSound();
-  soundBtn.addEventListener('click', () => { sound.set(!sound.on); paintSound(); });
+  // (The on-screen sound / Ctrl+K dock was removed. Sound is toggled from the
+  // command palette, which still opens with Ctrl/Cmd+K.)
+  const paintSound = () => {};
 
   /* ── Command palette ── */
   const goSection = id => { const a = $(`.site-nav a[href="#${id}"]`); if (a) a.click(); };
@@ -326,7 +309,6 @@
     if (li) { active = +li.dataset.i; runActive(); }
   });
   kbar.addEventListener('pointerdown', e => { if (e.target === kbar) closeKbar(); });
-  $('.dock-kbar', dock).addEventListener('click', openKbar);
 
   /* ── Keys: Ctrl/Cmd+K, Esc, and the easter egg ── */
   let typed = '';
