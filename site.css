@@ -1059,3 +1059,80 @@ html.egg { --cyan: #e2b84f; --blue: #6b4d12; }
 .ventures--one { grid-template-columns: minmax(0, 1fr); }
 .ventures--one li > span:last-child { max-width: 62ch; }
 .ventures--one + .ventures { margin-top: 0; }
+
+/* ─────────────────────────────
+   Hero: "MaDDy" set in the logo's face (outlines only, no font file)
+───────────────────────────── */
+h1 .maddy {
+  display: inline-block; height: 0.74em; width: auto; aspect-ratio: 4032 / 719;
+  vertical-align: -0.02em; margin-left: 0.1em; color: #fff; overflow: visible;
+}
+
+/* ─────────────────────────────
+   Loading screen
+───────────────────────────── */
+.loader { display: none; }
+html.is-loading { overflow: hidden; }
+.is-loading .loader {
+  --p: 0;
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
+  background: var(--surface); overflow: hidden;
+}
+/* the tiles wait, fully covering, until the loader hands over */
+.is-loading .transition-tile > span,
+.is-loading .transition-brand { animation-play-state: paused; }
+
+.loader-glow {
+  position: absolute; left: 50%; top: 50%; width: min(70vw, 720px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(36, 174, 255, 0.34), rgba(36, 174, 255, 0.08) 55%, transparent 72%);
+  opacity: calc(0.25 + var(--p) * 0.0075); scale: calc(0.7 + var(--p) * 0.003);
+  filter: blur(18px);
+}
+/* Same box as the transition mark, so the hand-over is seamless once it settles. */
+.loader-mark {
+  position: absolute; top: 50%; left: 50%; width: 78.6px; height: 50.9px;
+  translate: -50% -50%; scale: 2.6; overflow: visible;
+  transition: scale 0.6s var(--ease);
+}
+.loader-mark path { fill: none; }
+.lm-ghost { fill: rgba(255, 255, 255, 0.05) !important; }
+.lm-fill  { fill: #fff !important; clip-path: inset(calc(100% - var(--p) * 1%) 0 0 0); }
+.lm-line {
+  stroke: var(--cyan); stroke-width: 0.28; stroke-linejoin: miter;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 1.2px rgba(36, 174, 255, 0.9));
+  animation: lm-draw 1.5s var(--ease) 0.1s forwards;
+}
+@keyframes lm-draw { to { stroke-dashoffset: 0; } }
+
+.loader-label, .loader-count { position: absolute; bottom: clamp(26px, 5vh, 54px); margin: 0; }
+.loader-label {
+  left: var(--margin); display: grid; gap: 6px;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  animation: loader-rise 0.7s var(--ease) 0.15s both;
+}
+.loader-label span:first-child { color: #fff; }
+.loader-count {
+  right: var(--margin); display: flex; align-items: flex-start; gap: 6px;
+  font-weight: 700; letter-spacing: -0.05em; line-height: 0.8; color: #fff;
+  font-size: clamp(64px, 11vw, 150px); font-variant-numeric: tabular-nums;
+  animation: loader-rise 0.7s var(--ease) 0.15s both;
+}
+.loader-count i { font-style: normal; font-size: 0.22em; letter-spacing: 0; color: var(--cyan); margin-top: 0.3em; }
+@keyframes loader-rise { from { opacity: 0; transform: translateY(18px); } }
+
+.loader-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.07); }
+.loader-bar i {
+  display: block; height: 100%; background: var(--cyan); transform-origin: left center;
+  transform: scaleX(calc(var(--p) / 100)); box-shadow: 0 0 14px rgba(36, 174, 255, 0.8);
+}
+
+/* Done: everything but the mark leaves, and the mark settles to the size of
+   the transition mark underneath it. Then the tiles lift. */
+.loader.is-done .loader-mark { scale: 1; }
+.loader.is-done .lm-line { transition: opacity 0.3s ease; opacity: 0; }
+.loader.is-done .loader-label,
+.loader.is-done .loader-count,
+.loader.is-done .loader-bar,
+.loader.is-done .loader-glow { transition: opacity 0.35s ease; opacity: 0; }

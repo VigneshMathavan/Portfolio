@@ -43,7 +43,7 @@
   (function headline() {
     const h1 = $('.hero-copy h1');
     if (!h1 || !hasGsap || reduceMotion) return;
-    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    h1.setAttribute('aria-label', h1.dataset.label || h1.textContent.replace(/\s+/g, ' ').trim());
     const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     const texts = [];
     while (walker.nextNode()) texts.push(walker.currentNode);
@@ -70,8 +70,11 @@
     const rest  = $$('.hero-copy p, .hero-copy .btn');
     gsap.set(chars, { opacity: 0, y: 26, filter: 'blur(12px)' });
     gsap.set(rest,  { opacity: 0, y: 14 });
-    gsap.timeline({ delay: 0.55 })
-      .to(chars, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.032 })
+    // With the loading screen up, hold the headline until it has lifted.
+    const waiting = root.classList.contains('is-loading');
+    const tl = gsap.timeline({ delay: waiting ? 0.35 : 0.55, paused: waiting });
+    if (waiting) window.addEventListener('site:ready', () => tl.play(), { once: true });
+    tl.to(chars, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.032 })
       .to(rest,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.12 }, '-=0.55')
       .add(() => gsap.set(chars.concat(rest), { clearProps: 'filter,transform' }));
   })();

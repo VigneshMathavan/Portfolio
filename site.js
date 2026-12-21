@@ -32,6 +32,36 @@
     root.style.setProperty('--sig-mask', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
   })();
 
+  /* ── Loading screen: count up while the page loads, then hand over to the tiles ── */
+  (function loader() {
+    const el = document.querySelector('.loader');
+    const ready = () => window.dispatchEvent(new Event('site:ready'));
+    if (!el || !root.classList.contains('is-loading')) return;
+    const count = document.getElementById('loaderCount');
+    const MIN = 2100, MAX = 6000;            // shortest and longest the screen may stay up
+    const t0 = performance.now();
+    let p = 0, loaded = document.readyState === 'complete', done = false;
+    window.addEventListener('load', () => { loaded = true; }, { once: true });
+    function finish() {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('vm-seen', '1'); } catch (e) {}
+      el.classList.add('is-done');
+      setTimeout(() => { root.classList.remove('is-loading'); ready(); }, 620);
+    }
+    // Driven by the clock, not by frames, so a slow device takes no longer.
+    const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+    let tFull = 0, pFull = 0;
+    function frame(now) {
+      const t = now - t0;
+      if (!tFull && ((loaded && t >= MIN) || t >= MAX)) { tFull = t; pFull = p; }
+      p = tFull ? pFull + (100 - pFull) * ease((t - tFull) / 450) : 92 * ease(t / MIN);
+      el.style.setProperty('--p', p.toFixed(2));
+      count.textContent = String(Math.round(p)).padStart(2, '0');
+      if (p < 99.95) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* ── Live numbers: render stats.json, counting up when the tiles come into view ── */
   (function liveStats() {
     const grid = document.getElementById('statsGrid');
