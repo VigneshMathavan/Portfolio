@@ -57,7 +57,6 @@
       p = tFull ? pFull + (100 - pFull) * ease((t - tFull) / 450) : 92 * ease(t / MIN);
       el.style.setProperty('--p', p.toFixed(2));
       count.textContent = String(Math.round(p)).padStart(2, '0');
-      el.dataset.stage = Math.min(3, Math.floor(p / 25));          // which of the four stages is lit
       if (p < 99.95) requestAnimationFrame(frame); else finish();
     }
     requestAnimationFrame(frame);
