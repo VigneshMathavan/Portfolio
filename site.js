@@ -38,7 +38,7 @@
     const ready = () => window.dispatchEvent(new Event('site:ready'));
     if (!el || !root.classList.contains('is-loading')) return;
     const count = document.getElementById('loaderCount');
-    const MIN = 2100, MAX = 6000;            // shortest and longest the screen may stay up
+    const MIN = 1150, MAX = 2600;            // shortest and longest the screen may stay up
     const t0 = performance.now();
     let p = 0, loaded = document.readyState === 'complete', done = false;
     window.addEventListener('load', () => { loaded = true; }, { once: true });
@@ -121,12 +121,12 @@
 
         if (reduceMotion || typeof gsap === 'undefined' || !('IntersectionObserver' in window)) return;
         const nums = [...grid.querySelectorAll('strong')];
-        nums.forEach(el => { el.textContent = fmt(0, el.dataset.f); });
         const io = new IntersectionObserver(es => {
           if (!es[0].isIntersecting) return;
           io.disconnect();
           nums.forEach((el, i) => {
             const o = { v: 0 }, end = +el.dataset.v, f = el.dataset.f;
+            el.setAttribute('aria-label', fmt(end, f));
             gsap.to(o, { v: end, duration: 1.6, delay: i * 0.09, ease: 'power2.out',
               onUpdate: () => { el.textContent = fmt(o.v, f); },
               onComplete: () => { el.textContent = fmt(end, f); } });
@@ -140,12 +140,15 @@
   /* ── Roll text: split a label into letters that roll up on hover ── */
   document.querySelectorAll('[data-roll]').forEach(el => {
     const text = el.textContent.trim();
+    // The words stay in the page as one piece of real text (for screen readers,
+    // copying and anything that reads the page). The rolling letters are drawn
+    // from attributes only, so they add no text of their own.
     const letters = [...text].map((ch, i) => {
       const safe = ch === '"' ? '&quot;' : ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch;
-      return `<span class="roll-l" data-l="${safe}" style="--d:${i * 16}ms">${safe}</span>`;
+      return `<span class="roll-l" data-l="${safe}" style="--d:${i * 16}ms"></span>`;
     }).join('');
-    el.innerHTML = `<span class="roll" aria-hidden="true">${letters}</span>`;
-    el.setAttribute('aria-label', text);
+    const safeText = text.replace(/[&<]/g, c => (c === '&' ? '&amp;' : '&lt;'));
+    el.innerHTML = `<span class="roll"><span class="roll-text">${safeText}</span><span class="roll-ls" aria-hidden="true">${letters}</span></span>`;
     const host = el.closest('a, button');
     if (host && !host.getAttribute('aria-label')) host.setAttribute('aria-label', host.textContent.trim() || text);
   });

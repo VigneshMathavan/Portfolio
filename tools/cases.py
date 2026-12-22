@@ -1256,9 +1256,10 @@ for _c in CASES:
 
 # Homepage order. The first FLAGSHIP cases have a client or real data behind
 # them; the rest are internal tools or not yet launched, and are grouped apart.
-ORDER = ["crosslens", "zoro", "quantedge",
-         "apex-control", "redmoon-tools", "eskay",
-         "kadhaisolai-studio", "kadhaisolai-live", "kronos-command"]
+ORDER = ["crosslens", "zoro", "quantedge", "apex-control"]
+# Written up but not published: redmoon-tools, eskay, kadhaisolai-studio,
+# kronos-command (unfinished or unmeasured) and kadhaisolai-live (on hold).
+CASES = [c for c in CASES if c["slug"] in ORDER]
 CASES.sort(key=lambda c: ORDER.index(c["slug"]))
 FLAGSHIP = 3
 

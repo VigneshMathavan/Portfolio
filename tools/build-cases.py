@@ -431,8 +431,8 @@ def work_block():
         return out
     rows = grid(CASES[:FLAGSHIP], 0)
     rows.append('''      <div class="work-sub" data-reveal>
-        <h3>Internal tools and work in progress</h3>
-        <p>Built for my own companies, or not yet in a client’s hands. Each page says what has and has not been measured.</p>
+        <h3>Internal tool</h3>
+        <p>Built to run Apex’s own client work. The page says what has and has not been measured.</p>
       </div>''')
     rows += grid(CASES[FLAGSHIP:], FLAGSHIP)
     research = '\n'.join(

@@ -169,6 +169,10 @@ main > section > :not(.glow):not(.hero-stage),
   transition: transform 0.5s var(--ease) var(--d, 0ms);
 }
 .roll-l::after { content: attr(data-l); position: absolute; left: 0; top: 100%; }
+.roll-l::before { content: attr(data-l); }
+.roll { position: relative; }
+.roll-ls { display: inline-flex; }
+.roll-text { position: absolute; left: 0; top: 0; white-space: nowrap; color: transparent; }
 a:hover .roll-l, a:focus-visible .roll-l, button:hover .roll-l { transform: translateY(-100%); }
 
 /* ─────────────────────────────
@@ -1102,7 +1106,7 @@ html.is-loading { overflow: hidden; }
   stroke: var(--cyan); stroke-width: 0.28; stroke-linejoin: miter;
   stroke-dasharray: 1; stroke-dashoffset: 1;
   filter: drop-shadow(0 0 1.2px rgba(36, 174, 255, 0.9));
-  animation: lm-draw 1.5s var(--ease) 0.1s forwards;
+  animation: lm-draw 0.9s var(--ease) 0.05s forwards;
 }
 @keyframes lm-draw { to { stroke-dashoffset: 0; } }
 
@@ -1150,3 +1154,6 @@ html.is-loading { overflow: hidden; }
 .lg img[src$="quantedge.png"]   { --h: 38px; }
 .lg { gap: 12px; }
 @media (max-width: 800px) { .lg { --lg-scale: 0.76; } .lg img { height: calc(var(--h, 40px) * var(--lg-scale, 1)); } }
+
+/* the logo strip now repeats four times; each copy moves one copy-width */
+.ventures--one + .ventures--one { border-top: 1px solid var(--line-strong); }

@@ -104,9 +104,12 @@ def main():
     if z:
         H.append({'key': 'sessions', 'value': z['sessions'], 'format': 'int',
                   'label': 'Gaming sessions timed and billed', 'source': 'Zoro Gaming'})
-    if cx:
-        H.append({'key': 'uptime', 'value': cx['uptime_pct'], 'format': 'pct',
-                  'label': 'Of %s uptime checks passed' % f"{cx['checks']:,}", 'source': 'Crosslens Studio'})
+    if z:
+        d0, d1 = (datetime.strptime(z[k], '%Y-%m-%d') for k in ('first_day', 'as_of'))
+        every = (d1 - d0).days + 1 == z['days_open']
+        H.append({'key': 'days', 'value': z['days_open'], 'format': 'int',
+                  'label': 'Days in a row Zoro has been used, none missed' if every else 'Days Zoro has been used',
+                  'source': 'Zoro Gaming'})
     if manual.get('kadhaisolai_chapters'):
         H.append({'key': 'chapters', 'value': int(manual['kadhaisolai_chapters']), 'format': 'int',
                   'label': 'Audiobook chapters produced', 'source': 'KadhaiSolai Dashboard'})

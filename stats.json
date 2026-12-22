@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:51:02Z",
+  "updated": "2026-12-22T14:11:34Z",
   "headline": [
     {
       "key": "gmv",
@@ -16,11 +16,11 @@
       "source": "Zoro Gaming"
     },
     {
-      "key": "uptime",
-      "value": 100.0,
-      "format": "pct",
-      "label": "Of 432 uptime checks passed",
-      "source": "Crosslens Studio"
+      "key": "days",
+      "value": 23,
+      "format": "int",
+      "label": "Days in a row Zoro has been used, none missed",
+      "source": "Zoro Gaming"
     },
     {
       "key": "chapters",
