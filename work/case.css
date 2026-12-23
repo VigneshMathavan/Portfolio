@@ -351,3 +351,10 @@
   .metrics:not(.metrics--data) th, .metrics:not(.metrics--data) td { font-size: 14px; padding: 14px 12px 14px 0; }
   .metrics:not(.metrics--data) tbody th { width: 36%; }
 }
+
+/* Summary strip: lay the items out in even rows of three once there are six,
+   so nothing wraps to a row of its own. */
+@media (min-width: 901px) {
+  .case-meta:has(> div:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .case-meta:has(> div:nth-child(6)) > div:nth-child(3n + 1) { margin-left: 0; padding-left: 0; border-left: 0; }
+}

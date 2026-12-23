@@ -1190,3 +1190,9 @@ html.is-loading { overflow: hidden; }
   .resume-fab span { display: none; }
 }
 @media print { .resume-fab { display: none; } }
+
+.resume-fab { transition: background-color 0.3s ease, color 0.3s ease, width 0.35s var(--ease), opacity 0.4s ease, visibility 0.4s; }
+.resume-fab.is-hidden { opacity: 0; visibility: hidden; }
+/* case and research pages have no rail: the button sits alone, centred on the edge */
+.resume-fab--solo { translate: 0 -50%; }
+@media (max-width: 1100px) { .resume-fab--solo { translate: none; } }

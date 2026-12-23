@@ -177,10 +177,11 @@
 
   /* ── Social rail steps aside for the footer, which it would otherwise sit on ── */
   (function railVsFooter() {
-    const rail = document.querySelector('.social-rail');
+    // The resume button steps aside with it; the footer carries its own resume link.
+    const side = [...document.querySelectorAll('.social-rail, .resume-fab')];
     const footer = document.querySelector('.site-footer');
-    if (!rail || !footer || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(es => rail.classList.toggle('is-hidden', es[0].isIntersecting),
+    if (!side.length || !footer || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => side.forEach(el => el.classList.toggle('is-hidden', es[0].isIntersecting)),
       { rootMargin: '0px 0px -35% 0px' }).observe(footer);
   })();
 
