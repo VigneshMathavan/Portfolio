@@ -1157,3 +1157,36 @@ html.is-loading { overflow: hidden; }
 
 /* the logo strip now repeats four times; each copy moves one copy-width */
 .ventures--one + .ventures--one { border-top: 1px solid var(--line-strong); }
+
+/* ─────────────────────────────
+   Resume download: always at the side
+───────────────────────────── */
+.resume-fab {
+  position: fixed; left: var(--margin); top: 50%; z-index: 21;
+  translate: 0 calc(118px + 40px - 46px);          /* directly under the three rail links */
+  width: 52px; height: 52px; display: grid; place-items: center;
+  background: var(--cyan); color: #00121c; border: 1px solid var(--cyan);
+  transition: background-color 0.3s ease, color 0.3s ease, width 0.35s var(--ease);
+  overflow: hidden;
+}
+.resume-fab svg { width: 20px; height: 20px; grid-area: 1 / 1; transition: translate 0.35s var(--ease); }
+.resume-fab span {
+  grid-area: 1 / 1; justify-self: end; padding-right: 16px; white-space: nowrap;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.resume-fab:hover, .resume-fab:focus-visible { width: 132px; background: #fff; border-color: #fff; }
+.resume-fab:hover svg, .resume-fab:focus-visible svg { translate: -38px 0; }
+.resume-fab:hover span, .resume-fab:focus-visible span { opacity: 1; }
+/* the rail moves up so the four squares sit centred together */
+.social-rail { translate: 0 calc(-50% - 46px); }
+.is-loading .resume-fab { visibility: hidden; }
+
+/* no rail on smaller screens or on the case pages: the button sits alone at the left edge */
+@media (max-width: 1100px) {
+  .resume-fab { left: auto; right: var(--margin); top: auto; bottom: 88px; translate: none; width: 48px; height: 48px; }
+  .resume-fab:hover, .resume-fab:focus-visible { width: 48px; }
+  .resume-fab:hover svg, .resume-fab:focus-visible svg { translate: none; }
+  .resume-fab span { display: none; }
+}
+@media print { .resume-fab { display: none; } }

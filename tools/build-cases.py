@@ -111,6 +111,11 @@ def shell(title, desc, body):
     <a href="../index.html#contact" class="btn btn--blue site-cta"><span data-roll>Get in touch</span></a>
   </header>
 
+  <a class="resume-fab" href="../assets/Vignesh_Mathavan_Resume.pdf" download aria-label="Download resume (PDF)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+    <span>Resume</span>
+  </a>
+
   <main id="case" tabindex="-1">
 {body}  </main>
 

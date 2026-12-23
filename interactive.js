@@ -15,7 +15,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   const EMAIL  = 'vigneshmathavan72@gmail.com';
-  const RESUME = 'https://drive.google.com/file/d/1qEQWZFeB4kqhSEeli-U86kwmDEi0Qqmx/view?usp=sharing';
+  const RESUME = 'assets/Vignesh_Mathavan_Resume.pdf';
 
   /* ── Toast ── */
   const toastEl = document.createElement('div');
